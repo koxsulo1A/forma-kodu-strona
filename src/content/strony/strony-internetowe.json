@@ -479,33 +479,33 @@
       },
       {
         "tytul": "Zakres i cena",
-        "my_robimy": "[co robimy na tym etapie]",
+        "my_robimy": "Dobieramy pakiet do Twojego problemu i rozpisujemy, co wchodzi w zakres prac.",
         "ty_robisz": "Wybierasz wariant.",
-        "ty_dostajesz": "[co dostajesz na tym etapie]"
+        "ty_dostajesz": "Zakres, cenę i termin na piśmie, przed startem prac."
       },
       {
         "tytul": "Szkic",
-        "my_robimy": "[co robimy na tym etapie]",
+        "my_robimy": "Układamy kolejność informacji na podstronach i pokazujemy pierwszy wygląd strony.",
         "ty_robisz": "Akceptujesz kolejność informacji albo ją zmieniasz.",
-        "ty_dostajesz": "[co dostajesz na tym etapie]"
+        "ty_dostajesz": "Szkic strony do obejrzenia na komputerze i telefonie."
       },
       {
         "tytul": "Budowa",
-        "my_robimy": "[co robimy na tym etapie]",
+        "my_robimy": "Budujemy stronę etapami i każdą wersję wystawiamy pod adresem testowym.",
         "ty_robisz": "Zgłaszasz uwagi w trakcie i zatwierdzasz etap.",
-        "ty_dostajesz": "[co dostajesz na tym etapie]"
+        "ty_dostajesz": "Adres testowy z aktualną wersją strony."
       },
       {
         "tytul": "Kontrola i start",
-        "my_robimy": "[co robimy na tym etapie]",
+        "my_robimy": "Sprawdzamy szybkość, dostępność, SEO i formularze, a potem podpinamy domenę.",
         "ty_robisz": "Decydujesz o publikacji.",
-        "ty_dostajesz": "[co dostajesz na tym etapie]"
+        "ty_dostajesz": "Działającą stronę pod Twoją domeną, dostęp do panelu treści i opis jego obsługi na piśmie."
       },
       {
         "tytul": "Po starcie",
-        "my_robimy": "[co robimy na tym etapie]",
+        "my_robimy": "Proponujemy opiekę: aktualizacje, kopie zapasowe i drobne zmiany treści.",
         "ty_robisz": "Wybierasz, czy i w jakim zakresie z nich korzystasz.",
-        "ty_dostajesz": "[co dostajesz na tym etapie]"
+        "ty_dostajesz": "Wycenę opieki na piśmie. Strona należy do Ciebie także bez niej."
       }
     ]
   },

@@ -38,7 +38,7 @@
   },
   "dostepnosc": {
     "osoba_kontaktowa": "Kacper Przychodzień",
-    "metoda_oceny": "[samoocena / audyt zewnętrzny]",
+    "metoda_oceny": "samoocena: obsługa wyłącznie klawiaturą, czytnik ekranu, automatyczny test axe, powiększenie tekstu do 200% i szerokość ekranu 320 px",
     "czas_odpowiedzi_dni": "24 godzin"
   },
   "przetwarzanie": {
