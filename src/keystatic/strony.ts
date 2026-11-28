@@ -74,7 +74,7 @@ const cennik = (label: string) => seg(label, {
       etykieta: t('Etykieta w pasku', 40, true), nazwa: t('Nazwa (H3)', 50, true), opis: a('Opis', 140),
       cena: cenaRel(), podpis_ceny: a('Podpis pod ceną (przy pustej cenie)', 120),
       polecany: fields.checkbox({ label: 'Polecany pakiet', defaultValue: false }),
-      zawiera: lista('Zawiera', t('Pozycja', 60), 1, 6), nie_zawiera: lista('Nie zawiera', t('Pozycja', 60), 0, 6),
+      zawiera: lista('Zawiera', t('Pozycja', 60), 1, 6),
       cta: t('Przycisk', 30),
     }), 3, 3, 'nazwa'),
     koszty_naglowek: t('Nagłówek kosztów stałych', 60),

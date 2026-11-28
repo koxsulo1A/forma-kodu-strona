@@ -3,11 +3,11 @@
 // Złożony: pod spodem pierwsza warstwa, na wierzchu ostatnia, między nimi przycisk „+N warstwy” z nazwami ról środkowych warstw.
 // Bez JS (i po kliknięciu) stos jest zwykłą listą wszystkich warstw. Pakiet może mieć 2 warianty (Kacper 28.11: od A do Z = WordPress / Kod od zera) z przełącznikiem; bez JS widać oba. Makieta: „WordPress (headless)”, kod: Keystatic (decyzja CMS 24.11).
 import S10Stos from './S10Stos.astro';
-interface Props { t: any }
-const { t } = Astro.props;
+interface Props { t: any; nr?: string }
+const { t, nr = 'S10' } = Astro.props;
 const warstwy = (n: number) => (n === 1 ? 'warstwa' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'warstwy' : 'warstw');
 ---
-<section class="s10 baza segment" id="technologie" data-segment="S10 Technologie" aria-labelledby="s10-h">
+<section class="s10 baza segment" id="technologie" data-segment={`${nr} Technologie`} aria-labelledby="s10-h">
   <div class="kontener s10-wnetrze">
     <header class="s10-naglowek">
       <p class="t-etykieta akcentowy">{t.etykieta}</p>
