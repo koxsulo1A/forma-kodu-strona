@@ -1,5 +1,5 @@
 ---
-// 28 S6 Pakiety i cennik (Figma 203:953): biała baza W2, trzy karty jako wycięcia w bazie (przez nie widać kratkę W1), nagłówek wyśrodkowany. Ceny są niżej, w S14 (jeden cennik).
+// 28 S6 Pakiety i cennik (Figma 203:953): baza W2, trzy karty w ciemnej satynie (kafel 6, Kacper 28.11), nagłówek wyśrodkowany. Ceny są niżej, w S14 (jeden cennik).
 // Telefon: jedna karta swipe ze wskaźnikiem od 01.
 interface Props { t: any }
 const { t } = Astro.props;
@@ -9,7 +9,7 @@ const { t } = Astro.props;
     <h2 id="s6-h" class="t-h2 naglowkowy s6-naglowek">{t.naglowek}</h2>
     <ul role="list" class="pakiety swipe" data-swipe="s6-wskaznik">
       {t.pakiety.map((p: any) => (
-        <li class="w1 wyciecie">
+        <li class="wyciecie satyna">
           <h3 class="t-h3 naglowkowy">{p.nazwa}</h3>
           <p class="t-tresc">{p.opis}</p>
           <ul role="list" class="zakres">{p.zawiera.map((z: string) => <li class="t-tresc">{z}</li>)}</ul>
@@ -29,6 +29,11 @@ const { t } = Astro.props;
   .pakiety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .s6-naglowek { text-align: center; }
   .pakiety > li { display: grid; gap: 20px; align-content: start; padding: 32px; }
+  .satyna {
+    background: radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.07), transparent 55%), var(--fk-grad-kafel-6);
+    color: var(--fk-kafel-6-tekst); border-color: var(--fk-kafel-6-obrys);
+  }
+  .satyna h3 { color: inherit; }
   .zakres { display: grid; gap: 12px; }
   .zakres li { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 12px; align-items: baseline; }
   .zakres li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--fk-sukces); transform: translateY(-1px); }
