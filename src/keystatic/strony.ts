@@ -15,7 +15,7 @@ const a = (label: string, max: number, wymagane = false) =>
 // „rt” z makiet: akapit z **pogrubieniem** i [linkiem](/adres) w składni Markdown (renderuje src/lib/tresc.ts).
 const rt = (label: string, max: number, wymagane = false) =>
   fields.text({ label: `${label} (≤ ${max}; **pogrubienie**, [link](/adres))`, multiline: true, validation: { length: { min: wymagane ? 1 : 0, max } } });
-const warstwa = () => fields.object({ narzedzie: t('Narzędzie', 30, true), rola: t('Rola', 20), ograniczenie: a('Czego nie robi (wymagane)', 120, true) });
+const warstwa = () => fields.object({ narzedzie: t('Narzędzie', 30, true), rola: t('Rola', 20) });
 const lista = <T extends Parameters<typeof fields.array>[0]>(label: string, el: T, min: number, max: number, pole?: string) =>
   fields.array(el, {
     label: `${label} (${min === max ? min : `${min}–${max}`})`,

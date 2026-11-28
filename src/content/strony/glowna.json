@@ -456,7 +456,7 @@
   "s10_technologie": {
     "etykieta": "Technologie",
     "naglowek": "Co pracuje pod spodem każdej strony",
-    "podpis": "Przy każdej technologii piszemy też, czego nie robi, żebyś wiedział, za co płacisz.",
+    "podpis": "Każdą z tych technologii dobieramy do Twojej firmy i omawiamy przed startem, żebyś wiedział, za co płacisz.",
     "pakiety": [
       {
         "nazwa": "Strona podstawowa",
@@ -465,28 +465,23 @@
         "warstwy": [
           {
             "narzedzie": "Domena i SSL",
-            "rola": "adres i HTTPS",
-            "ograniczenie": "Domenę trzeba odnawiać co roku, inaczej strona przestaje działać pod swoim adresem."
+            "rola": "adres i HTTPS"
           },
           {
             "narzedzie": "Hosting z PHP 8.3+",
-            "rola": "hosting",
-            "ograniczenie": "WordPress potrzebuje serwera z PHP i bazą danych, więc hosting to osobna, stała opłata."
+            "rola": "hosting"
           },
           {
             "narzedzie": "WordPress",
-            "rola": "panel treści",
-            "ograniczenie": "Rdzeń trzeba regularnie aktualizować, inaczej strona z czasem staje się mniej bezpieczna."
+            "rola": "panel treści"
           },
           {
             "narzedzie": "Wtyczki WordPress",
-            "rola": "SEO, cache, kopie",
-            "ograniczenie": "Każda wtyczka to osobny kod do aktualizacji, a część funkcji jest płatna w wersjach Pro."
+            "rola": "SEO, cache, kopie"
           },
           {
             "narzedzie": "Motyw dobrany do branży",
-            "rola": "wygląd strony",
-            "ograniczenie": "Większe zmiany układu robi programista, bo panel zmienia treść, a nie budowę strony."
+            "rola": "wygląd strony"
           }
         ],
         "warianty": []
@@ -498,33 +493,27 @@
         "warstwy": [
           {
             "narzedzie": "Domena i SSL",
-            "rola": "adres i HTTPS",
-            "ograniczenie": "Domenę trzeba odnawiać co roku, inaczej strona przestaje działać pod swoim adresem."
+            "rola": "adres i HTTPS"
           },
           {
             "narzedzie": "Hosting z PHP 8.3+",
-            "rola": "hosting",
-            "ograniczenie": "WordPress potrzebuje serwera z PHP i bazą danych, więc hosting to osobna, stała opłata."
+            "rola": "hosting"
           },
           {
             "narzedzie": "WordPress",
-            "rola": "panel treści",
-            "ograniczenie": "Rdzeń trzeba regularnie aktualizować, inaczej strona z czasem staje się mniej bezpieczna."
+            "rola": "panel treści"
           },
           {
             "narzedzie": "Wtyczki WordPress",
-            "rola": "SEO, cache, kopie",
-            "ograniczenie": "Każda wtyczka to osobny kod do aktualizacji, a część funkcji jest płatna w wersjach Pro."
+            "rola": "SEO, cache, kopie"
           },
           {
             "narzedzie": "Figma",
-            "rola": "projekt graficzny",
-            "ograniczenie": "Projekt w Figmie to plan strony, a nie działająca strona: każdą zmianę przenosimy do motywu."
+            "rola": "projekt graficzny"
           },
           {
             "narzedzie": "Własny motyw z Figmy",
-            "rola": "wygląd strony",
-            "ograniczenie": "Motyw powstaje tylko dla Twojej firmy, więc większe zmiany układu robi programista, a nie kreator."
+            "rola": "wygląd strony"
           }
         ],
         "warianty": []
@@ -541,38 +530,31 @@
             "warstwy": [
               {
                 "narzedzie": "Domena i SSL",
-                "rola": "adres i HTTPS",
-                "ograniczenie": "Domenę trzeba odnawiać co roku, inaczej strona przestaje działać pod swoim adresem."
+                "rola": "adres i HTTPS"
               },
               {
                 "narzedzie": "Hosting PHP + Cloudflare",
-                "rola": "hosting i CDN",
-                "ograniczenie": "WordPress potrzebuje serwera z PHP i bazą danych, a Cloudflare przyspiesza go, ale go nie zastępuje."
+                "rola": "hosting i CDN"
               },
               {
                 "narzedzie": "Cloudflare Email lub Resend",
-                "rola": "e-maile z formularzy",
-                "ograniczenie": "Cloudflare za darmo wysyła tylko na zweryfikowane adresy, a Resend Pro to 20 USD/mies. za 50 000 e-maili."
+                "rola": "e-maile z formularzy"
               },
               {
                 "narzedzie": "Plausible Analytics",
-                "rola": "statystyki",
-                "ograniczenie": "Liczy odwiedziny bez cookies, ale ma mniej raportów niż Google Analytics i jest płatny po 30 dniach próby."
+                "rola": "statystyki"
               },
               {
                 "narzedzie": "Wtyczki WordPress",
-                "rola": "SEO, cache, kopie",
-                "ograniczenie": "Tylko sprawdzone i niezbędne, bo każda wtyczka to osobny kod do aktualizacji."
+                "rola": "SEO, cache, kopie"
               },
               {
                 "narzedzie": "WordPress + Gutenberg",
-                "rola": "panel treści",
-                "ograniczenie": "Rdzeń trzeba regularnie aktualizować, a nowy rodzaj bloku dodaje programista."
+                "rola": "panel treści"
               },
               {
                 "narzedzie": "Motyw blokowy od zera",
-                "rola": "wygląd strony",
-                "ograniczenie": "Motyw jest tylko Twój, więc nie ma gotowego wsparcia autora: zmiany układu robi programista."
+                "rola": "wygląd strony"
               }
             ]
           },
@@ -582,33 +564,27 @@
             "warstwy": [
               {
                 "narzedzie": "Cloudflare",
-                "rola": "hosting i SSL",
-                "ograniczenie": "SSL jest w cenie, plan darmowy ma 100 000 zapytań dziennie, a domenę kupujesz osobno i odnawiasz co roku."
+                "rola": "hosting i SSL"
               },
               {
                 "narzedzie": "Cloudflare Email lub Resend",
-                "rola": "e-maile z formularzy",
-                "ograniczenie": "Cloudflare za darmo wysyła tylko na zweryfikowane adresy, a Resend Pro to 20 USD/mies. za 50 000 e-maili."
+                "rola": "e-maile z formularzy"
               },
               {
                 "narzedzie": "Plausible Analytics",
-                "rola": "statystyki",
-                "ograniczenie": "Liczy odwiedziny bez cookies, ale ma mniej raportów niż Google Analytics i jest płatny po 30 dniach próby."
+                "rola": "statystyki"
               },
               {
                 "narzedzie": "Figma",
-                "rola": "projekt UI i UX",
-                "ograniczenie": "Projekt w Figmie to plan strony, a nie działająca strona: każdą zmianę przenosimy do kodu."
+                "rola": "projekt UI i UX"
               },
               {
                 "narzedzie": "Sanity / Storyblok / Keystatic",
-                "rola": "panel treści",
-                "ograniczenie": "Keystatic jest darmowy, a rola redaktora kosztuje w Sanity 15 USD za osobę, w Storyblok od 99 USD/mies."
+                "rola": "panel treści"
               },
               {
                 "narzedzie": "Next.js lub Astro",
-                "rola": "front end",
-                "ograniczenie": "To nie kreator: zmiana układu wymaga programisty, a framework regularnych aktualizacji."
+                "rola": "front end"
               }
             ]
           }

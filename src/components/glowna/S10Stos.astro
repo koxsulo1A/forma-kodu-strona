@@ -11,7 +11,6 @@ const srodek = w.slice(1, -1);
     {w.map((x: any, i: number) => (
       <li class:list={['karta', { pierwsza: i === 0, ostatnia: i === w.length - 1, srodkowa: i > 0 && i < w.length - 1 }]}>
         <p class="karta-gora"><span class="t-przycisk naglowkowy">{x.narzedzie}</span><span class="t-etykieta pomocniczy">{x.rola}</span></p>
-        <p class="t-maly">Ograniczenie: {x.ograniczenie}</p>
       </li>
     ))}
   </ul>
@@ -42,6 +41,7 @@ const srodek = w.slice(1, -1);
   .stos:global(.zlozony) .pierwsza { margin-inline: 12px; background: var(--fk-tlo-podniesione); }
   .stos:global(.zlozony) .ostatnia { margin-top: 96px; position: relative; z-index: 2; box-shadow: 0 -6px 16px rgb(14 17 23 / 0.06); }
   .stos:global(.zlozony) .stos-przycisk { position: absolute; left: 6px; right: 6px; top: 40px; z-index: 1; padding-bottom: 28px; }
+  .stos:global(.zlozony) [data-stos-podpis] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .stos:global(.w-ruchu) .karta { animation: rozloz var(--fk-czas-rozwiniecie) var(--fk-krzywa-wejscie) both; }
   @keyframes rozloz { from { opacity: 0; transform: translateY(-16px); } }
 </style>
