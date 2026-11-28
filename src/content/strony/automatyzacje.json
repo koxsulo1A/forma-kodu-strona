@@ -241,10 +241,6 @@
   "s10_zamkniecie": {
     "naglowek": "Którą czynność powtarzasz najczęściej? Napisz, sprawdzimy ją.",
     "cta": "Opisz swój projekt",
-    "atuty": [
-      "Ograniczenia na piśmie",
-      "Twoje treści",
-      "Człowiek obsługuje wyjątki"
-    ]
+    "atuty": []
   }
 }
