@@ -1,6 +1,7 @@
 ---
 // 27 S8 Cennik (wariant E zmodyfikowany: małe bloki, wspólna dolna krawędź). Ceny z jednego cennika (kolekcja „Ceny”, relacja w panelu).
-// Klik w „Co zawiera i czego nie zawiera” w dowolnym pakiecie rozwija listy we wszystkich trzech (decyzja Kacpra 23.11).
+// Klik w „Co zawiera” w dowolnym pakiecie rozwija listy we wszystkich trzech (decyzja Kacpra 23.11). Bez listy „Nie zawiera” (Kacper 28.11).
+// Kolory pakietów (Kacper 28.11): pasek nagłówka i ramka ceny w barwach kafli z S2 (morski, fiolet, granat).
 // Wygląd 1:1 z makietą 165:1213 (Kacper 25.11): pasek nagłówka (numer w kółku, etykieta, ikona), tytuł, opis, wcięta tabliczka ceny,
 // stopka „Co zawiera… +”; po rozwinięciu listy Zawiera / Nie zawiera i przycisk „Zapytaj o ten pakiet” (240 ms, grid-rows 0fr → 1fr, treść 160 ms).
 // „Zapytaj o ten pakiet” otwiera sheet „Opisz projekt” z wpisaną nazwą pakietu (data-opis).
@@ -24,7 +25,7 @@ const pakiety = t.pakiety.map((p: any, i: number) => {
     <div class="pakiety-ramka" data-rozwin-grupa>
       <ul role="list" class="pakiety swipe" data-swipe="s8-wskaznik">
         {pakiety.map((p: any, i: number) => (
-          <li class:list={['pakiet', 'w1', { polecany: p.polecany, jasny: i === 2 }]}>
+          <li class:list={['pakiet', 'w1', `kolor-${i % 3}`, { polecany: p.polecany, jasny: i === 2 }]}>
             {p.polecany && <p class="znacznik-polecany t-etykieta">Polecany pakiet</p>}
             <div class="pakiet-pasek">
               <span class="nr t-etykieta" aria-hidden="true">{p.nr}</span>
@@ -44,12 +45,11 @@ const pakiety = t.pakiety.map((p: any, i: number) => {
               <div class="rozwijane" id={`s8-lista-${p.nr}`}>
                 <div class="listy">
                   <div class="podlista"><p class="t-etykieta">Zawiera</p><ul role="list" class="t-maly">{p.zawiera.map((z: string) => <li class="tak">{z}</li>)}</ul></div>
-                  <div class="podlista"><p class="t-etykieta">Nie zawiera</p><ul role="list" class="t-maly">{p.nie_zawiera.map((z: string) => <li class="nie">{z}</li>)}</ul></div>
                 </div>
               </div>
             </div>
             <button type="button" class="rozwin t-nawigacja" data-rozwin={`s8-lista-${p.nr} s8-cta-${p.nr}`}>
-              <span>Co zawiera i czego nie zawiera</span>
+              <span>Co zawiera</span>
               <svg class="plus" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8H12M8 12V4" /></svg>
             </button>
             <div class="rozwijane" id={`s8-cta-${p.nr}`}>
@@ -118,7 +118,6 @@ const pakiety = t.pakiety.map((p: any, i: number) => {
   .podlista li { position: relative; padding-left: 26px; }
   .podlista li::before { position: absolute; left: 0; top: 0; width: 16px; text-align: center; font-weight: 700; }
   .tak::before { content: '✓'; color: var(--fk-sukces); }
-  .nie::before { content: '–'; color: var(--fk-tekst-pomocniczy); }
   /* Zwinięte rozwijane części nie mogą zostawiać pustego miejsca: odstęp treści (20 px) i odstępy stopki
      pojawiają się dopiero po rozwinięciu, razem z animacją wysokości. */
   .pakiet-tresc > .rozwijane { margin-top: -20px; transition: grid-template-rows 240ms cubic-bezier(0.2, 0, 0.2, 1), margin-top 240ms cubic-bezier(0.2, 0, 0.2, 1); }
@@ -130,6 +129,16 @@ const pakiety = t.pakiety.map((p: any, i: number) => {
   .kwoty { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 0; }
   .kwoty div { display: grid; gap: 4px; align-content: start; }
   .kwoty dd { margin: 0; }
+  /* Kolory pakietów: pasek z gradientem kafla, tabliczka ceny z obrysem w tym samym kolorze. */
+  .kolor-0 { --pakiet-grad: var(--fk-grad-kafel-7); --pakiet-tekst: var(--fk-kafel-7-tekst); --pakiet-obrys: var(--fk-kafel-7-obrys); }
+  .kolor-1 { --pakiet-grad: var(--fk-grad-kafel-4); --pakiet-tekst: var(--fk-kafel-4-tekst); --pakiet-obrys: var(--fk-kafel-4-obrys); }
+  .kolor-2 { --pakiet-grad: var(--fk-grad-kafel-2); --pakiet-tekst: var(--fk-kafel-2-tekst); --pakiet-obrys: var(--fk-kafel-2-obrys); }
+  .pakiet .pakiet-pasek { background: var(--pakiet-grad); color: var(--pakiet-tekst); border-bottom-color: var(--pakiet-obrys); border-radius: calc(var(--radius-card) - 2px) calc(var(--radius-card) - 2px) 0 0; }
+  .pakiet .pakiet-pasek .etykieta { color: var(--pakiet-tekst); }
+  .pakiet .pakiet-pasek .nr { border-color: var(--pakiet-tekst); }
+  .pakiet .tabliczka { border-color: var(--pakiet-obrys); border-width: 1.5px; }
+  .pakiet.polecany { border-color: var(--pakiet-obrys); }
+  .tak::before { color: var(--pakiet-obrys); }
   @media (prefers-reduced-motion: reduce) { .rozwijane, .rozwijane > *, .plus { transition: none; } }
   @media (max-width: 1023.98px) {
     .pakiety { padding-top: 16px; }

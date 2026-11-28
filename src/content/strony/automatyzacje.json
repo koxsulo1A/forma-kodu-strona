@@ -1,10 +1,6 @@
 {
   "s1_hero": {
-    "atuty": [
-      "Ograniczenia na piśmie",
-      "Twoje treści",
-      "Człowiek obsługuje wyjątki"
-    ],
+    "atuty": [],
     "h1": "Znowu odpisujesz na to samo pytanie? Niech zrobi to bot.",
     "lead": "Pokazujesz nam czynność, która co dzień zabiera Ci czas. Sprawdzamy, czy da się ją zautomatyzować, i mówimy wprost, czego rozwiązanie nie zrobi.",
     "cta_1": "Opisz swój projekt",
@@ -245,10 +241,6 @@
   "s10_zamkniecie": {
     "naglowek": "Którą czynność powtarzasz najczęściej? Napisz, sprawdzimy ją.",
     "cta": "Opisz swój projekt",
-    "atuty": [
-      "Ograniczenia na piśmie",
-      "Twoje treści",
-      "Człowiek obsługuje wyjątki"
-    ]
+    "atuty": []
   }
 }
