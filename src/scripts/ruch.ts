@@ -182,13 +182,20 @@ function kurtyna() {
   if (!panel || ograniczRuch()) return;
   const stopka = panel.parentElement!;
   stopka.classList.add('kurtyna');
-  let ramka = 0;
+  let ramka = 0, fokus = false;
   const licz = () => {
     ramka = 0;
     const r = stopka.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / Math.min(r.height, innerHeight)));
+    const p = fokus ? 1 : Math.min(1, Math.max(0, (innerHeight - r.top) / Math.min(r.height, innerHeight)));
     panel.style.transform = p >= 1 ? '' : `translate3d(0, ${(1 - p) * -30}%, 0)`;
   };
+  // Klawiatura (WCAG 2.4.11): przesunięty panel jest przycięty, więc link z fokusem mógłby być schowany pod segmentem wyżej.
+  // Gdy fokus wchodzi do stopki, panel staje na swoim miejscu, a element z fokusem przewija się na ekran.
+  stopka.addEventListener('focusin', (e) => {
+    fokus = true; licz();
+    (e.target as HTMLElement).scrollIntoView({ block: 'nearest' });
+  });
+  stopka.addEventListener('focusout', (e) => { if (!stopka.contains(e.relatedTarget as Node)) { fokus = false; licz(); } });
   addEventListener('scroll', () => { if (!ramka) ramka = requestAnimationFrame(licz); }, { passive: true });
   addEventListener('resize', licz);
   licz();
@@ -454,6 +461,19 @@ function pasyRealizacji(lista = '#realizacje .kafle', element = '.kafel', rzedy 
       przycisk.textContent = stop ? 'Wznów przesuwanie' : 'Zatrzymaj przesuwanie';
     });
     pasy.append(przycisk);
+    // Klawiatura (WCAG 2.4.11): pas stoi, gdy fokus jest w środku (CSS :focus-within), ale kafel z fokusem mógł akurat
+    // być poza pasem. Ustawiamy fazę animacji tak, żeby kafel z fokusem stał przy lewej krawędzi pasa.
+    pasy.addEventListener('focusin', (e) => {
+      const li = (e.target as HTMLElement).closest<HTMLElement>('.pas-tor > li');
+      const tor = li?.parentElement as HTMLElement | null;
+      if (!li || !tor) return;
+      const polowa = tor.scrollWidth / 2;
+      const postep = Math.min(0.999, Math.max(0, (li.offsetLeft - 40) / polowa));
+      const czas = parseFloat(tor.style.getPropertyValue('--czas')) || 40;
+      // pas wsteczny: animacja odwrócona, a pełny okres (faza 1) przeskoczyłby na kopię kafla, stąd granica 0,999
+      const faza = tor.closest('.pas--wstecz') ? Math.min(0.999, 1 - postep) : postep;
+      tor.style.animationDelay = `${-faza * czas}s`;
+    });
     ul.before(pasy);
     new IntersectionObserver((w) => pasy.classList.toggle('poza', !w[0].isIntersecting)).observe(pasy);
     zbudowane = { pasy, powrot };
@@ -604,6 +624,11 @@ function krokiPrzypiete() {
       removeEventListener('scroll', naScroll);
       removeEventListener('resize', naResize);
     };
+    // WCAG 2.4.7 / 2.4.11: Tab na elemencie z ukrytego kroku pokazuje ten krok (i wcześniejsze), żeby fokus nie trafiał w niewidoczne.
+    seg.addEventListener('focusin', (e) => {
+      const k = Number((e.target as HTMLElement).closest<HTMLElement>('[data-krok]')?.dataset.krok ?? 0);
+      if (wlaczony && k > Math.max(przewiniety, auto)) { auto = k; pokaz(); }
+    });
     if (komputer.matches) wlacz();
     document.fonts?.ready.then(() => { if (wlaczony) naResize(); });
     komputer.addEventListener('change', () => (komputer.matches ? wlacz() : wylacz()));

@@ -341,6 +341,8 @@ document.querySelectorAll<HTMLElement>('[data-swipe]').forEach((tor) => {
       clearTimeout(stop);
       stop = window.setTimeout(() => {
         if (!mobile.matches || !szerZestawu) return;
+        // Fokus na karcie (Tab): bez przeskoku, bo oryginał z fokusem uciekłby z ekranu, a na jego miejscu stanęłaby kopia.
+        if (tor.contains(document.activeElement) && document.activeElement !== tor) return;
         if (tor.scrollLeft < szerZestawu * 0.5) tor.scrollLeft += szerZestawu;
         else if (tor.scrollLeft >= szerZestawu * 1.5) tor.scrollLeft -= szerZestawu;
       }, 140);
