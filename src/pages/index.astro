@@ -10,7 +10,7 @@ import OpinieWidzety from '../components/opinie/OpinieWidzety.astro';
 import S4Oferta from '../components/glowna/S4Oferta.astro';
 import S5Realizacje from '../components/glowna/S5Realizacje.astro';
 import S6Benefity from '../components/glowna/S6Benefity.astro';
-import S7Proces from '../components/glowna/S7Proces.astro';
+import ProcesPasek from '../components/sekcje/ProcesPasek.astro';
 import S8Cennik from '../components/glowna/S8Cennik.astro';
 import S9MalaRzecz from '../components/glowna/S9MalaRzecz.astro';
 import S10Technologie from '../components/glowna/S10Technologie.astro';
@@ -29,7 +29,7 @@ if (!t) throw new Error('Brak treści strony głównej: src/content/strony/glown
   <S4Oferta t={t.s4_oferta} />
   <S5Realizacje t={t.s5_realizacje} />
   <S6Benefity t={t.s6_benefity} />
-  <S7Proces t={t.s7_proces} />
+  <ProcesPasek t={t.s7_proces} nr="S7" />
   <S8Cennik t={t.s8_cennik} />
   <S9MalaRzecz t={t.s9_mala_rzecz} />
   <S10Technologie t={t.s10_technologie} />

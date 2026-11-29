@@ -3,7 +3,7 @@
 //  - Bez JS i przy „ogranicz ruch” (system albo przełącznik dostępności) treść jest widoczna od razu, w stanie końcowym.
 //  - Animujemy tylko transform i opacity (bez skoków układu, CLS 0).
 //  - Style ustawiamy przez element.style (CSSOM), co CSP strony dopuszcza; atrybutu style w HTML nie używamy.
-// Spis: 1 kaskada odsłaniania segmentów, 2 stopka-kurtyna, 3 zmiana słów w H1 (27 S1), 4 oś procesu (27 S7),
+// Spis: 1 kaskada odsłaniania segmentów, 2 stopka-kurtyna, 3 zmiana słów w H1 (27 S1), 4 (usunięte 29.11: proces = segment bazowy ProcesPasek),
 //       6 bloki zmieniane przewijaniem (29 S4), 9 kroki w przypiętym segmencie (30 S3, S6), 10 nagłówek wzdłuż treści (30 S4). Przycisk „Wysyłanie… → Wysłano!” jest w strona.ts (punkt 6).
 
 const html = document.documentElement;
@@ -325,42 +325,6 @@ function terminale() {
   });
 }
 
-// ---------- 4. 27 S7: oś procesu ----------
-// Linia akcentu rośnie ze scrollem 0 → 100%; węzeł robi się aktywny (200 ms), gdy linia go dosięgnie;
-// klik / Enter rozwija krok (280 ms), jeden naraz. Bez ruchu: linia pełna, wszystkie węzły aktywne, krok 1 rozwinięty.
-function osProcesu() {
-  const os = document.querySelector<HTMLElement>('[data-os-procesu]');
-  if (!os) return;
-  const kroki = [...os.querySelectorAll<HTMLElement>('[data-krok-procesu]')];
-  kroki.forEach((k) => {
-    const przycisk = k.querySelector<HTMLButtonElement>('[data-krok-przycisk]');
-    przycisk?.addEventListener('click', () => {
-      if (os.closest('.stos-krokow')) return; // komputer: wszystkie etapy rozwinięte w stosie (punkt 8)
-      const otworz = !k.classList.contains('rozwiniety');
-      kroki.forEach((x) => {
-        const wl = x === k && otworz;
-        x.classList.toggle('rozwiniety', wl);
-        x.querySelector('[data-krok-przycisk]')?.setAttribute('aria-expanded', String(wl));
-      });
-    });
-  });
-  if (ograniczRuch()) { os.classList.add('pelna'); kroki.forEach((k) => k.classList.add('aktywny')); return; }
-  const wezly = kroki.map((k) => k.querySelector<HTMLElement>('.wezel'));
-  let ramka = 0;
-  const licz = () => {
-    ramka = 0;
-    const r = os.getBoundingClientRect();
-    const linia = innerHeight * 0.6; // linia „dosięga” punktu na 60% wysokości ekranu
-    const p = Math.min(1, Math.max(0, (linia - r.top) / r.height));
-    os.style.setProperty('--postep-osi', String(p));
-    wezly.forEach((w, i) => { if (w) kroki[i].classList.toggle('aktywny', w.getBoundingClientRect().top + w.offsetHeight / 2 <= linia); });
-  };
-  addEventListener('scroll', () => { if (!ramka) ramka = requestAnimationFrame(licz); }, { passive: true });
-  addEventListener('resize', licz);
-  licz();
-}
-
-
 // ---------- 6. 29 S4: blok zmienia się przy przewijaniu (od 1024 px) ----------
 // Kacper 25.11 16:06: wcześniej blok zmieniał się zbyt łatwo. Teraz każdy blok ma 0,9 wysokości ekranu przewijania,
 // a zmiana wymaga wyjścia 6% poza granicę odcinka (histereza), więc drobny ruch kółkiem nie przełącza bloków.
@@ -488,83 +452,6 @@ function pasyRealizacji(lista = '#realizacje .kafle', element = '.kafel', rzedy 
   komputer.addEventListener('change', () => { zbuduj(); rozbierz(); });
 }
 
-// ---------- 8. 27 S7: etapy nakładane od dołu, na końcu blok „Start” (plansza 443:5802, Kacper 23.11 17:31) ----------
-// Komputer: sekcja przyklejona na czas sekwencji. Każdy krok przewinięcia wsuwa od dołu kolejny etap (y +420 → 0, 500 ms)
-// na wierzch poprzedniego; poprzednie wystają po 14 px. Po etapie 6 stos złącza się w jeden (300 ms), a w jego miejscu
-// pojawia się „Start” (zanik 240 ms). Telefon i „ogranicz ruch”: zwykła lista etapów pod sobą (bez przyklejania).
-function stosProcesu() {
-  const sekcja = document.querySelector<HTMLElement>('[data-segment="S7 Proces"]');
-  const os = sekcja?.querySelector<HTMLElement>('[data-os-procesu]');
-  if (!sekcja || !os || ograniczRuch()) return;
-  const etapy = [...os.querySelectorAll<HTMLElement>('[data-krok-procesu]')];
-  const start = os.querySelector<HTMLElement>('.krok.start');
-  const przyciski = etapy.map((k) => k.querySelector<HTMLButtonElement>('[data-krok-przycisk]'));
-  const stanyPoczatkowe = etapy.map((k) => k.classList.contains('rozwiniety'));
-  const kroki = etapy.length + 1; // etapy + „Start”
-  const wnetrze = sekcja.querySelector<HTMLElement>('.s7-wnetrze') ?? os;
-  let wlaczony = false, ramka = 0, koniec = innerHeight;
-  const licz = () => {
-    ramka = 0;
-    const zakres = sekcja.offsetHeight - koniec;
-    const p = Math.min(0.9999, Math.max(0, -sekcja.getBoundingClientRect().top / Math.max(1, zakres)));
-    const stan = Math.floor(p * kroki);
-    const wierzch = Math.min(stan, etapy.length - 1);
-    etapy.forEach((k, i) => {
-      k.classList.toggle('na-stosie', i <= stan);
-      k.classList.toggle('na-wierzchu', i === wierzch && stan < etapy.length);
-      k.style.setProperty('--glebia', String(Math.max(0, wierzch - i)));
-    });
-    sekcja.classList.toggle('zlaczone', stan >= etapy.length);
-  };
-  const naScroll = () => { if (!ramka) ramka = requestAnimationFrame(licz); };
-  const wymiary = () => {
-    os.style.removeProperty('--wys-karty');
-    const wys = Math.max(...[...etapy, start].filter(Boolean).map((k) => k!.querySelector<HTMLElement>('.tresc')!.offsetHeight));
-    os.style.setProperty('--wys-karty', `${wys}px`);
-    sekcja.style.setProperty('--kroki', String(kroki));
-    // Kacper 25.11: pusta przestrzeń pod przyklejoną kartą o połowę mniejsza, żeby na końcu było widać kawałek S8.
-    // Wolne miejsce = ekran − odstęp od góry − wnętrze − dolny padding sekcji; sekcja kończy się w połowie tego miejsca.
-    const gora = parseFloat(getComputedStyle(wnetrze).top) || 0;
-    const dol = parseFloat(getComputedStyle(sekcja).paddingBottom) || 0;
-    const wolne = Math.max(0, innerHeight - gora - wnetrze.offsetHeight - dol);
-    // Następny segment zaczyna się od własnego paddingu; odejmujemy go, żeby w połowie wolnego miejsca było widać treść S8, nie pusty margines.
-    const nast = sekcja.nextElementSibling as HTMLElement | null;
-    const nastPad = nast ? parseFloat(getComputedStyle(nast).paddingTop) || 0 : 0;
-    koniec = Math.max(gora + wnetrze.offsetHeight + dol, innerHeight - wolne / 2 - nastPad);
-    sekcja.style.height = `${Math.round(koniec + kroki * 0.6 * innerHeight)}px`;
-  };
-  const wlacz = () => {
-    if (wlaczony) return;
-    wlaczony = true;
-    sekcja.classList.add('stos-krokow');
-    etapy.forEach((k, i) => { k.classList.add('rozwiniety'); k.style.zIndex = String(i + 1); });
-    if (start) start.style.zIndex = String(kroki + 1);
-    przyciski.forEach((b) => { b?.setAttribute('aria-expanded', 'true'); b?.setAttribute('tabindex', '-1'); });
-    wymiary();
-    licz();
-    addEventListener('scroll', naScroll, { passive: true });
-    addEventListener('resize', wymiary);
-  };
-  const wylacz = () => {
-    if (!wlaczony) return;
-    wlaczony = false;
-    removeEventListener('scroll', naScroll);
-    removeEventListener('resize', wymiary);
-    sekcja.classList.remove('stos-krokow', 'zlaczone');
-    sekcja.style.removeProperty('height');
-    etapy.forEach((k, i) => {
-      k.classList.remove('na-stosie', 'na-wierzchu');
-      k.classList.toggle('rozwiniety', stanyPoczatkowe[i]);
-      k.style.removeProperty('--glebia'); k.style.zIndex = '';
-      przyciski[i]?.setAttribute('aria-expanded', String(stanyPoczatkowe[i]));
-      przyciski[i]?.removeAttribute('tabindex');
-    });
-    if (start) start.style.zIndex = '';
-  };
-  if (komputer.matches) wlacz();
-  komputer.addEventListener('change', () => (komputer.matches ? wlacz() : wylacz()));
-}
-
 // ---------- 9. 30 S3 i S6: segment przypięty, każdy odcinek przewijania pokazuje kolejny krok (Figma 513:934, 513:1038) ----------
 // Elementy z data-krok="n" są widoczne, gdy stan >= n (0 = od razu). Wygląd „czekania” i przejście opisuje CSS komponentu (klasa .czeka).
 // Stan rośnie co 0,6 wysokości ekranu przewijania; pierwszy krok, gdy góra segmentu minie 15% ekranu. Ruch w obie strony (przewijanie w górę cofa).
@@ -685,9 +572,7 @@ kaskady();
 kurtyna();
 zmianaSlow();
 terminale();
-osProcesu();
 blokiPrzewijane();
 krokiPrzypiete();
 naglowekWzdluz();
 pasyRealizacji();
-stosProcesu();

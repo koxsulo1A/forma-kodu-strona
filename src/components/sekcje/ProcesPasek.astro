@@ -1,5 +1,6 @@
 ---
-// 28 S13 Proces, wariant D (Kacper 29.11, Figma 227:712, telefon 469:2534, plansza animacji 702:2644):
+// Segment bazowy „Proces współpracy”, wariant D (Kacper 29.11, Figma: zestaw komponentów 705:2752, plansza animacji 702:2644).
+// Używany na stronie głównej (S7) i na Stronach internetowych (S13):
 // sześć etapów współpracy jako jeden pasek postępu. Każdy etap: numer, odcinek paska, nazwa, jedno zdanie.
 // Kolor odcinków gęstnieje w stronę publikacji, etap opcjonalny (opieka) ma odcinek przerywany.
 // Ruch: odcinki zapalają się od lewej, gdy segment przesuwa się w górę ekranu (przewijanie w górę cofa).
@@ -16,7 +17,7 @@ const dwa = (i: number) => String(i).padStart(2, '0');
       <h2 id={`${p}-h`} class="t-h2 naglowkowy">{t.naglowek}</h2>
       {t.lead && <p class="t-tresc-l pomocniczy">{t.lead}</p>}
     </div>
-    <div class="karta w1 wyciecie">
+    <div class="karta">
       <ol role="list" class="pasek" data-pasek-procesu>
         {t.etapy.map((e, i) => (
           <li class:list={['etap', { opcja: e.opcjonalny }]}>
@@ -57,10 +58,11 @@ const dwa = (i: number) => String(i).padStart(2, '0');
 
 <style>
   .proces { padding-block: clamp(48px, 5vw, 70px) clamp(40px, 4vw, 53px); }
-  .proces-wnetrze { display: grid; gap: clamp(32px, 6vw, 98px); }
+  .proces-wnetrze { display: grid; gap: clamp(24px, 4vw, 48px); }
   .naglowek { display: grid; gap: 12px; max-width: 860px; }
   .naglowek p { margin: 0; }
-  .karta { padding: 40px; }
+  /* Kacper 29.11: bez wycięcia w bazie, karta to zwykła ramka na tle segmentu. */
+  .karta { padding: 40px; border: 1px solid var(--fk-obrys); border-radius: 16px; background: var(--fk-tlo); }
   .pasek { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
   .etap { display: grid; grid-template-areas: 'numer' 'odcinek' 'tytul' 'opis'; row-gap: 14px; align-content: start; }
   .etap h3 { grid-area: tytul; margin: 0; }
