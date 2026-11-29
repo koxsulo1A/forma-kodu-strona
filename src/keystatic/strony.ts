@@ -33,6 +33,13 @@ const wybor = (label: string, opcje: string[]) =>
 // Koszty stałe po stronie klienta: bez pól źródła i daty (Kacper 28.11). Kwoty są zmiennymi koszt_*_zakres (panel „Zmienne”).
 // Ceny: tylko relacja do kolekcji „Ceny” (jedno źródło, Kacper 24.11). Puste = „wycena indywidualna”.
 const cenaRel = (label = 'Cena z cennika (puste = „wycena indywidualna”)') => fields.relationship({ label, collection: 'ceny' });
+// Segment bazowy „Proces współpracy” (Kacper 29.11, Figma: zestaw komponentów 705:2752): 6 etapów jako pasek postępu.
+// Ten sam układ na stronie głównej (S7) i na Stronach internetowych (S13); treść każda strona ma swoją.
+const procesPasek = (nazwa: string) => seg(`${nazwa} (segment bazowy: pasek postępu z 6 odcinków, wypełnia się przy przewijaniu)`, {
+  naglowek: t('Nagłówek H2', 70, true),
+  lead: a('Zdanie pod nagłówkiem', 160),
+  etapy: lista('Etapy', fields.object({ tytul: t('Nazwa etapu', 30, true), opis: a('Jedno zdanie', 120, true), opcjonalny: fields.checkbox({ label: 'Etap opcjonalny (odcinek paska przerywany)', defaultValue: false }) }), 6, 6, 'tytul'),
+});
 
 // Pola wspólne każdego segmentu (etykieta, H2, lead, CTA).
 const wspolne = (cta = false) => ({
@@ -125,11 +132,7 @@ export const strony = {
         }), 1, 3, 'tytul'),
       }), 3, 6, 'nazwa'),
     }),
-    s7_proces: seg('S7 Proces (pionowa oś, krok 1 rozwinięty)', {
-      naglowek: t('Nagłówek H2', 70, true), lead: a('Lead', 200),
-      etapy: lista('Etapy', fields.object({ tytul: t('Tytuł', 40, true), my_robimy: a('My robimy', 120), ty_robisz: a('Ty robisz', 120), ty_dostajesz: a('Ty dostajesz', 120) }), 6, 6, 'tytul'),
-      efekt: fields.object({ tytul: t('Tytuł', 40, true), opis: a('Opis', 160), cta: t('Przycisk', 24) }, { label: 'Krok końcowy (efekt)' }),
-    }),
+    s7_proces: procesPasek('S7 Proces'),
     s8_cennik: cennik('S8 Cennik: pakiety i koszty stałe'),
     s9_mala_rzecz: seg('S9 Zacznij od jednej małej rzeczy (schody)', {
       naglowek: t('Nagłówek H2', 70, true), lead: t('Podtytuł (H3)', 100), cta: t('Przycisk na pierwszym stopniu', 24),
@@ -216,10 +219,7 @@ export const strony = {
       nie_robimy: fields.object({ naglowek: t('Nagłówek', 50, true), pozycje: lista('Pozycje', tytulOpis(60, 80), 2, 4, 'tytul') }, { label: 'Czego nie robimy (ciemny blok)' }),
     }),
     s12_realizacje: seg('S12 Realizacje (pierwsza = duża karta; wybór ręczny z kolekcji „Realizacje”)', { naglowek: t('Nagłówek H2', 70, true), lead: a('Lead', 240), realizacje: realizacjeWybor(1, 3) }),
-    s13_proces: seg('S13 Proces (oś pozioma, 6 etapów z paginacją)', {
-      naglowek: t('Nagłówek H2', 70, true),
-      etapy: lista('Etapy', fields.object({ tytul: t('Tytuł', 30, true), my_robimy: a('My robimy', 140), ty_robisz: a('Ty robisz', 140), ty_dostajesz: a('Ty dostajesz', 140) }), 6, 6, 'tytul'),
-    }),
+    s13_proces: procesPasek('S13 Proces'),
     s14_kalkulator: cennik('S14 Kalkulator zakresu (układ jak 27 S8)'),
     s15_opinie: seg('S15 Opinie (jak 27 S3: widżety po zgodzie, przed zgodą linki do profili; brak profili = segment ukryty)', { naglowek: t('Nagłówek H2', 70, true) }),
     s16_faq: seg('S16 FAQ: pytania dodajesz w „Treści wspólne → FAQ” (zaznacz tę stronę)', { naglowek: t('Nagłówek H2', 70, true) }),

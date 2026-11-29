@@ -277,51 +277,40 @@
     ]
   },
   "s7_proces": {
-    "naglowek": "Sześć etapów, sześć Twoich decyzji",
-    "lead": "Najpierw rozmawiamy o Twojej firmie. Na końcu masz działającą stronę albo automatyzację. Pierwszy krok to krótki opis na dole strony.",
+    "naglowek": "Sześć etapów współpracy",
+    "lead": "Od pierwszej rozmowy do publikacji. Opieka po starcie jest dla chętnych.",
     "etapy": [
       {
-        "tytul": "Poznanie firmy",
-        "my_robimy": "Pytamy, co dziś zabiera Ci czas albo klientów.",
-        "ty_robisz": "Opowiadasz i wybierasz, od którego problemu zaczynamy.",
-        "ty_dostajesz": "Opis problemu Twoimi słowami. Możesz go poprawić."
+        "tytul": "Rozmowa i wycena",
+        "opis": "Poznajemy potrzeby i budżet, dobieramy zakres i podajemy cenę.",
+        "opcjonalny": false
       },
       {
-        "tytul": "Zakres i cena",
-        "my_robimy": "",
-        "ty_robisz": "Wybierasz wariant.",
-        "ty_dostajesz": ""
+        "tytul": "Makieta i szkic",
+        "opis": "Pokazujemy układ i wygląd strony, zanim zaczniemy budowę.",
+        "opcjonalny": false
       },
       {
-        "tytul": "Szkic",
-        "my_robimy": "",
-        "ty_robisz": "Akceptujesz kolejność informacji albo ją zmieniasz.",
-        "ty_dostajesz": ""
+        "tytul": "Budowa strony",
+        "opis": "Budujemy stronę według zatwierdzonej makiety.",
+        "opcjonalny": false
       },
       {
-        "tytul": "Budowa",
-        "my_robimy": "",
-        "ty_robisz": "Zgłaszasz uwagi w trakcie i zatwierdzasz etap.",
-        "ty_dostajesz": ""
+        "tytul": "Weryfikacja i testy",
+        "opis": "Sprawdzamy założenia, szybkość, dostępność i SEO.",
+        "opcjonalny": false
       },
       {
-        "tytul": "Kontrola i start",
-        "my_robimy": "",
-        "ty_robisz": "Decydujesz o publikacji.",
-        "ty_dostajesz": ""
+        "tytul": "Publikacja",
+        "opis": "Podpinamy domenę i strona startuje.",
+        "opcjonalny": false
       },
       {
-        "tytul": "Po starcie",
-        "my_robimy": "",
-        "ty_robisz": "Wybierasz, czy i w jakim zakresie z nich korzystasz.",
-        "ty_dostajesz": ""
+        "tytul": "Opieka (opcjonalnie)",
+        "opis": "Aktualizacje i drobne zmiany, jeśli ich potrzebujesz.",
+        "opcjonalny": true
       }
-    ],
-    "efekt": {
-      "tytul": "Start",
-      "opis": "Zaczynamy dopiero, gdy zgodzisz się na zakres.",
-      "cta": "Opisz projekt"
-    }
+    ]
   },
   "s8_cennik": {
     "naglowek": "Wybierz pakiet na start",

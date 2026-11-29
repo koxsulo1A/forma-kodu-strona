@@ -12,7 +12,7 @@ Obowiązuje od: {{data_publikacji|slownie}}.
 ## 1. Kto jest administratorem
 {{nazwa_prawna}} (jednoosobowa działalność gospodarcza), {{adres}}.
 Kontakt w sprawach danych: {{email_dane_osobowe}}, {{adres}}.
-[Jeśli wyznaczono inspektora ochrony danych: imię, nazwisko, e-mail. Jeśli nie: usuń.]
+Nie wyznaczyliśmy inspektora ochrony danych (IOD).
 
 ## 2. Jakie dane zbieramy i po co
 
@@ -32,9 +32,7 @@ Kontakt w sprawach danych: {{email_dane_osobowe}}, {{adres}}.
 - Apple Distribution International Ltd., Irlandia (iCloud+): skrzynka e-mail {{email}}, na którą trafiają zgłoszenia z formularzy;
 - Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlandia: Google Analytics 4, tylko jeśli zgodzisz się na analitykę;
 - Trustpilot A/S, Dania: widżet opinii, tylko jeśli zgodzisz się na treści zewnętrzne (Trustpilot przetwarza te dane jako osobny administrator, według własnej polityki prywatności);
-- [dostawca widżetu opinii Google: nazwa, kraj]: tylko jeśli zgodzisz się na treści zewnętrzne;
-- [biuro rachunkowe, gdy dojdzie do umowy];
-- [inni, np. CRM].
+- [dostawca widżetu opinii Google: nazwa, kraj]: tylko jeśli zgodzisz się na treści zewnętrzne.
 
 Podmioty te działają na podstawie umów powierzenia. Danych nie sprzedajemy.
 

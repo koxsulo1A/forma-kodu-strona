@@ -97,12 +97,23 @@ const WERSJA = '2'; // 2 = dodana kategoria „treści zewnętrzne” (24.11): w
     if (pole('zgoda-analityka')) pole('zgoda-analityka')!.checked = !!z?.analityka;
     if (pole('zgoda-zewnetrzne')) pole('zgoda-zewnetrzne')!.checked = !!z?.zewnetrzne;
     el.hidden = false;
+    odsun();
   };
+  // WCAG 2.4.11 (fokus niezasłonięty): okienko stoi na dole ekranu, więc dopóki jest widoczne, przeglądarka przewija
+  // element z fokusem tak, żeby kończył się nad okienkiem (scroll-padding-bottom = wysokość okienka + odstęp).
+  const odsun = () => {
+    if (!el) return;
+    const odstep = el.hidden ? '' : `${Math.ceil(el.getBoundingClientRect().height) + 32}px`;
+    document.documentElement.style.scrollPaddingBottom = odstep;
+    // Tyle samo miejsca pod stopką: ostatnie linki strony też da się wtedy przewinąć nad okienko.
+    document.body.style.paddingBottom = odstep;
+  };
+  if (el && 'ResizeObserver' in window) new ResizeObserver(odsun).observe(el);
 
   const zastosuj = (w: Wybor) => {
     const poprzednio = czytaj();
     zapisz(w);
-    if (el) el.hidden = true;
+    if (el) { el.hidden = true; odsun(); }
     if (w.analityka && el?.dataset.ga4) wlaczGA(el.dataset.ga4);
     // wycofanie zgody: kod zewnętrzny nie może dalej działać na tej stronie
     if ((!w.analityka && poprzednio?.analityka) || (!w.zewnetrzne && poprzednio?.zewnetrzne)) { usunCookiesGA(); location.reload(); return; }

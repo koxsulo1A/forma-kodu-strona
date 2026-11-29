@@ -30,11 +30,10 @@ ustawy z 4 kwietnia 2019 r., która dotyczy podmiotów publicznych.
 - Formularze działają także bez JavaScriptu, a błędy są opisane tekstem przy polu.
 
 ## Znane ograniczenia
-- [element, na czym polega problem, planowany termin poprawy]
-- [albo: „Nie znamy obecnie barier. Jeśli trafisz na jakąś, daj znać.”]
+- Nie znamy obecnie barier. Jeśli trafisz na jakąś, daj znać, a poprawimy ją jak najszybciej.
 
 ## Skróty klawiszowe
-[lista albo: „Strona nie używa własnych skrótów klawiszowych.”]
+Strona nie używa własnych skrótów klawiszowych. Zakładki obsługują standardowo strzałki, Home i End, a klawisz Escape zamyka otwarte menu i okna.
 
 ## Zgłoś problem
 Napisz: {{email}}. Odpowiadamy w ciągu {{czas_odpowiedzi}}.

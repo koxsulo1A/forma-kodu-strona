@@ -49,6 +49,8 @@ const { strona, nazwaStrony, okruszki, podstrona, noindex } = Astro.props;
   </head>
   <body class="kratka">
     <a class="pomin" href="#tresc">Przejdź do treści</a>
+    <!-- Okienko zgód zaraz po „Przejdź do treści”: z klawiatury dochodzi się do niego od razu, a nie po całej stronie. -->
+    <BanerZgod />
     <Nawigacja />
     {okruszki && okruszki.length > 1 && (
       <div class="okruszki-pas">
@@ -65,7 +67,6 @@ const { strona, nazwaStrony, okruszki, podstrona, noindex } = Astro.props;
     <SheetDostepnosci />
     <SheetProjekt />
     <SheetPowiadom />
-    <BanerZgod />
     <script>
       import '../scripts/strona';
       import '../scripts/ruch';
