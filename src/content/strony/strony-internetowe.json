@@ -469,43 +469,38 @@
     ]
   },
   "s13_proces": {
-    "naglowek": "Sześć etapów, sześć Twoich decyzji",
+    "naglowek": "Sześć etapów współpracy",
+    "lead": "Od pierwszej rozmowy do publikacji. Opieka po starcie jest dla chętnych.",
     "etapy": [
       {
-        "tytul": "Poznanie firmy",
-        "my_robimy": "Pytamy, co dziś zabiera Ci czas albo klientów.",
-        "ty_robisz": "Opowiadasz i decydujesz, od którego problemu zaczynamy.",
-        "ty_dostajesz": "Zapis problemu własnymi słowami, do poprawienia."
+        "tytul": "Rozmowa i wycena",
+        "opis": "Poznajemy potrzeby i budżet, dobieramy zakres i podajemy cenę.",
+        "opcjonalny": false
       },
       {
-        "tytul": "Zakres i cena",
-        "my_robimy": "Dobieramy pakiet do Twojego problemu i rozpisujemy, co wchodzi w zakres prac.",
-        "ty_robisz": "Wybierasz wariant.",
-        "ty_dostajesz": "Zakres, cenę i termin na piśmie, przed startem prac."
+        "tytul": "Makieta i szkic",
+        "opis": "Pokazujemy układ i wygląd strony, zanim zaczniemy budowę.",
+        "opcjonalny": false
       },
       {
-        "tytul": "Szkic",
-        "my_robimy": "Układamy kolejność informacji na podstronach i pokazujemy pierwszy wygląd strony.",
-        "ty_robisz": "Akceptujesz kolejność informacji albo ją zmieniasz.",
-        "ty_dostajesz": "Szkic strony do obejrzenia na komputerze i telefonie."
+        "tytul": "Budowa strony",
+        "opis": "Budujemy stronę według zatwierdzonej makiety.",
+        "opcjonalny": false
       },
       {
-        "tytul": "Budowa",
-        "my_robimy": "Budujemy stronę etapami i każdą wersję wystawiamy pod adresem testowym.",
-        "ty_robisz": "Zgłaszasz uwagi w trakcie i zatwierdzasz etap.",
-        "ty_dostajesz": "Adres testowy z aktualną wersją strony."
+        "tytul": "Weryfikacja i testy",
+        "opis": "Sprawdzamy założenia, szybkość, dostępność i SEO.",
+        "opcjonalny": false
       },
       {
-        "tytul": "Kontrola i start",
-        "my_robimy": "Sprawdzamy szybkość, dostępność, SEO i formularze, a potem podpinamy domenę.",
-        "ty_robisz": "Decydujesz o publikacji.",
-        "ty_dostajesz": "Działającą stronę pod Twoją domeną, dostęp do panelu treści i opis jego obsługi na piśmie."
+        "tytul": "Publikacja",
+        "opis": "Podpinamy domenę i strona startuje.",
+        "opcjonalny": false
       },
       {
-        "tytul": "Po starcie",
-        "my_robimy": "Proponujemy opiekę: aktualizacje, kopie zapasowe i drobne zmiany treści.",
-        "ty_robisz": "Wybierasz, czy i w jakim zakresie z nich korzystasz.",
-        "ty_dostajesz": "Wycenę opieki na piśmie. Strona należy do Ciebie także bez niej."
+        "tytul": "Opieka (opcjonalnie)",
+        "opis": "Aktualizacje i drobne zmiany, jeśli ich potrzebujesz.",
+        "opcjonalny": true
       }
     ]
   },

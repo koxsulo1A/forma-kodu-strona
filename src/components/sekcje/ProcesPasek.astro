@@ -1,0 +1,98 @@
+---
+// 28 S13 Proces, wariant D (Kacper 29.11, Figma 227:712, telefon 469:2534, plansza animacji 702:2644):
+// sześć etapów współpracy jako jeden pasek postępu. Każdy etap: numer, odcinek paska, nazwa, jedno zdanie.
+// Kolor odcinków gęstnieje w stronę publikacji, etap opcjonalny (opieka) ma odcinek przerywany.
+// Ruch: odcinki zapalają się od lewej, gdy segment przesuwa się w górę ekranu (przewijanie w górę cofa).
+// Bez JS albo przy „ogranicz ruch”: pełny pasek od razu. Telefon: pasek pionowy po lewej stronie listy.
+interface Etap { tytul: string; opis: string; opcjonalny?: boolean }
+interface Props { t: { naglowek: string; lead?: string; etapy: readonly Etap[] }; nr: string; id?: string }
+const { t, nr, id = 'proces' } = Astro.props;
+const p = nr.toLowerCase();
+const dwa = (i: number) => String(i).padStart(2, '0');
+---
+<section class="proces baza segment" id={id} data-segment={`${nr} Proces`} aria-labelledby={`${p}-h`}>
+  <div class="kontener proces-wnetrze">
+    <div class="naglowek">
+      <h2 id={`${p}-h`} class="t-h2 naglowkowy">{t.naglowek}</h2>
+      {t.lead && <p class="t-tresc-l pomocniczy">{t.lead}</p>}
+    </div>
+    <div class="karta w1 wyciecie">
+      <ol role="list" class="pasek" data-pasek-procesu>
+        {t.etapy.map((e, i) => (
+          <li class:list={['etap', { opcja: e.opcjonalny }]}>
+            <span class="numer t-etykieta" aria-hidden="true">{dwa(i + 1)}</span>
+            <span class="odcinek" aria-hidden="true"><span class="wypelnienie"></span></span>
+            <h3 class="t-h4 naglowkowy">{e.tytul}</h3>
+            <p class="t-tresc pomocniczy">{e.opis}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Odcinki zapalają się po kolei: 0 zapalonych, gdy góra karty jest na 85% wysokości ekranu, wszystkie przy 50%.
+  const ograniczRuch = () => document.documentElement.classList.contains('bez-ruchu') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-pasek-procesu]').forEach((ol) => {
+    if (ograniczRuch()) return;
+    const etapy = [...ol.children] as HTMLElement[];
+    const pelne = etapy.filter((e) => !e.classList.contains('opcja')).length || etapy.length;
+    ol.classList.add('w-ruchu');
+    let ramka = 0;
+    const licz = () => {
+      ramka = 0;
+      const top = ol.getBoundingClientRect().top;
+      const postep = Math.min(1, Math.max(0, (innerHeight * 0.85 - top) / (innerHeight * 0.35)));
+      const ile = Math.round(postep * pelne);
+      etapy.forEach((e, i) => e.classList.toggle('zapalony', i < ile || (ile >= pelne && e.classList.contains('opcja'))));
+    };
+    // Fokus z klawiatury w środku listy: od razu pełny pasek (nic nie czeka na przewinięcie).
+    ol.addEventListener('focusin', () => etapy.forEach((e) => e.classList.add('zapalony')));
+    addEventListener('scroll', () => { if (!ramka) ramka = requestAnimationFrame(licz); }, { passive: true });
+    addEventListener('resize', licz);
+    licz();
+  });
+</script>
+
+<style>
+  .proces { padding-block: clamp(48px, 5vw, 70px) clamp(40px, 4vw, 53px); }
+  .proces-wnetrze { display: grid; gap: clamp(32px, 6vw, 98px); }
+  .naglowek { display: grid; gap: 12px; max-width: 860px; }
+  .naglowek p { margin: 0; }
+  .karta { padding: 40px; }
+  .pasek { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .etap { display: grid; grid-template-areas: 'numer' 'odcinek' 'tytul' 'opis'; row-gap: 14px; align-content: start; }
+  .etap h3 { grid-area: tytul; margin: 0; }
+  .etap p { grid-area: opis; margin: -6px 0 0; }
+  .numer { grid-area: numer; color: var(--fk-zielen-przycisk); }
+  /* Odcinek = tor; wypełnienie = kolor etapu. Kolor gęstnieje w stronę publikacji (Figma: krycie 30 / 47,5 / 65 / 82,5 / 100%). */
+  .odcinek { grid-area: odcinek; display: block; height: 10px; border-radius: 5px; overflow: hidden; }
+  .wypelnienie {
+    display: block; width: 100%; height: 100%; background: var(--fk-zielen-przycisk);
+    transform-origin: left center; transition: transform 450ms var(--fk-krzywa-wejscie);
+  }
+  .etap:nth-child(1) .wypelnienie { opacity: 0.3; }
+  .etap:nth-child(2) .wypelnienie { opacity: 0.475; }
+  .etap:nth-child(3) .wypelnienie { opacity: 0.65; }
+  .etap:nth-child(4) .wypelnienie { opacity: 0.825; }
+  /* Etap opcjonalny (opieka): odcinek przerywany, bez wypełnienia. */
+  .opcja .odcinek { border: 1.5px dashed var(--fk-zielen-przycisk); transition: opacity 450ms var(--fk-krzywa-wejscie); }
+  .opcja .wypelnienie { display: none; }
+  /* Ruch: niezapalony odcinek to pusty szary tor, zapalanie = wjazd koloru od lewej. */
+  .w-ruchu .etap:not(.opcja) .odcinek { background: var(--fk-obrys); }
+  .w-ruchu .etap:not(.zapalony) .wypelnienie { transform: scaleX(0); }
+  .w-ruchu .opcja:not(.zapalony) .odcinek { opacity: 0.35; }
+  @media (prefers-reduced-motion: reduce) { .wypelnienie, .opcja .odcinek { transition: none; } }
+  @media (max-width: 1023.98px) {
+    .karta { padding: 24px 20px; }
+    .pasek { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    /* Telefon (Figma 469:2534): pasek pionowy po lewej, numer obok nazwy, zdanie pod spodem. */
+    .etap { grid-template-columns: 8px auto minmax(0, 1fr); grid-template-areas: 'odcinek numer tytul' 'odcinek opis opis'; column-gap: 10px; row-gap: 4px; padding-bottom: 10px; }
+    .odcinek { width: 8px; height: auto; border-radius: 4px; margin-right: 6px; }
+    .numer { align-self: center; }
+    .etap p { margin: 0; }
+    .wypelnienie { transform-origin: center top; }
+    .w-ruchu .etap:not(.zapalony) .wypelnienie { transform: scaleY(0); }
+  }
+</style>

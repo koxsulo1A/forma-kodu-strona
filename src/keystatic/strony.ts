@@ -216,9 +216,10 @@ export const strony = {
       nie_robimy: fields.object({ naglowek: t('Nagłówek', 50, true), pozycje: lista('Pozycje', tytulOpis(60, 80), 2, 4, 'tytul') }, { label: 'Czego nie robimy (ciemny blok)' }),
     }),
     s12_realizacje: seg('S12 Realizacje (pierwsza = duża karta; wybór ręczny z kolekcji „Realizacje”)', { naglowek: t('Nagłówek H2', 70, true), lead: a('Lead', 240), realizacje: realizacjeWybor(1, 3) }),
-    s13_proces: seg('S13 Proces (oś pozioma, 6 etapów z paginacją)', {
+    s13_proces: seg('S13 Proces (wariant D, Kacper 29.11: pasek postępu z 6 odcinków, wypełnia się przy przewijaniu)', {
       naglowek: t('Nagłówek H2', 70, true),
-      etapy: lista('Etapy', fields.object({ tytul: t('Tytuł', 30, true), my_robimy: a('My robimy', 140), ty_robisz: a('Ty robisz', 140), ty_dostajesz: a('Ty dostajesz', 140) }), 6, 6, 'tytul'),
+      lead: a('Zdanie pod nagłówkiem', 160),
+      etapy: lista('Etapy', fields.object({ tytul: t('Nazwa etapu', 30, true), opis: a('Jedno zdanie', 120, true), opcjonalny: fields.checkbox({ label: 'Etap opcjonalny (odcinek paska przerywany)', defaultValue: false }) }), 6, 6, 'tytul'),
     }),
     s14_kalkulator: cennik('S14 Kalkulator zakresu (układ jak 27 S8)'),
     s15_opinie: seg('S15 Opinie (jak 27 S3: widżety po zgodzie, przed zgodą linki do profili; brak profili = segment ukryty)', { naglowek: t('Nagłówek H2', 70, true) }),
