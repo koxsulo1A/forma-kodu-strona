@@ -6,8 +6,6 @@ data_przegladu: "{{data_publikacji}}"
 zatwierdzone_przez_prawnika: false
 ---
 
-**Szkic do weryfikacji. Ten regulamin jeszcze nie obowiązuje.**
-
 Obowiązuje od: {{data_publikacji|slownie}}.
 
 ## 1. Kto prowadzi stronę
