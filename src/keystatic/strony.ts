@@ -314,7 +314,7 @@ export const strony = {
     }),
     s2_kategorie: seg('S2 Wybierz kategorię', {
       ...wspolne(),
-      plakietka: t('Plakietka pod leadem (np. „przykładowy stan miejsc”; puste = bez)', 40),
+      plakietka: t('Plakietka pod leadem (puste = bez plakietki)', 40),
       kategorie: lista('Kategorie', fields.object({
         nazwa: t('Nazwa', 40, true),
         opis: a('Opis', 160, true),

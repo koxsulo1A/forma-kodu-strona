@@ -1,7 +1,7 @@
 ---
 // 32 S2 Wybierz kategorię: 6 kart w 2 rzędach po 3. Pierścień = wolne miejsca (zielony łuk), „?” = kategoria wkrótce (karta z przerywaną ramką).
 // Przycisk zależy od statusu: nabór → „Zapytaj o pilotaż” (do formularza), komplet → „Zapisz się na listę”, wkrótce → „Powiadom mnie” (oba: sheet „Powiadom mnie”).
-// Liczby miejsc to PRZYKŁAD (plakietka „przykładowy stan miejsc” z panelu). Telefon: jedna karta swipe ze wskaźnikiem od 01.
+// Liczby miejsc ustawia Kacper w panelu; plakietka pod leadem jest pusta (zasada 25.11: bez dopisków „przykładowe dane”). Telefon: jedna karta swipe ze wskaźnikiem od 01.
 interface Props { t: any }
 const { t } = Astro.props;
 const luk = (k: any) => { const p = k.miejsca ? k.wolne / k.miejsca : 0; return [0, 33, 67, 100].reduce((a, b) => (Math.abs(b - p * 100) < Math.abs(a - p * 100) ? b : a)); };
