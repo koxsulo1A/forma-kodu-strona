@@ -21,7 +21,6 @@ const wszystkie = lista.length + t.puste.length;
     <ul role="list" class="karty swipe" data-swipe="s8-wskaznik" data-petla>
       {lista.map((r) => (
         <li class="karta">
-          <div class="zrzut"><p class="t-etykieta">Miejsce na zrzut z projektu</p><p class="t-maly pomocniczy">{r.entry.naglowek}</p></div>
           <p class="t-etykieta pomocniczy">{r.entry.kategoria}</p>
           <p><span class="t-etykieta plak">{typ(r.entry)} · {status(r.entry)}</span></p>
           <h3 class="t-h3 naglowkowy">{r.entry.typ === 'przykład układu' ? r.entry.naglowek : <a href={`/realizacje/${r.slug}`}>{r.entry.naglowek}</a>}</h3>
@@ -30,8 +29,6 @@ const wszystkie = lista.length + t.puste.length;
       ))}
       {t.puste.map((p: any) => (
         <li class="karta pusta">
-          <div class="zrzut"><p class="t-etykieta">Miejsce na pierwszą realizację</p><p class="t-maly pomocniczy">Brak realizacji</p></div>
-          <p><span class="t-etykieta plak">Brak realizacji</span></p>
           <h3 class="t-h3 naglowkowy"><a href="/pilotaze">{p.tytul}<span class="sr-only">: zapytaj o pilotaż</span></a></h3>
           <p class="t-tresc">{p.opis}</p>
         </li>

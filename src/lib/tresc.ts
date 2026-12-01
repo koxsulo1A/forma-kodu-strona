@@ -33,7 +33,8 @@ export async function realizacjeWybrane(slugi: readonly (string | null)[] | null
   for (const slug of slugi ?? []) {
     if (!slug) continue;
     const entry = await czytnik.collections.realizacje.read(slug);
-    if (entry) wynik.push({ slug, entry });
+    // „Przykład układu” to wymyślony wpis z makiety, nie realizacja: bez znaczników nie pokazujemy go wcale (Kacper 01.12).
+    if (entry && entry.typ !== 'przykład układu') wynik.push({ slug, entry });
   }
   return wynik;
 }
