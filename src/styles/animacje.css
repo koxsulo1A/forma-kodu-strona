@@ -84,7 +84,8 @@ html:not(.bez-ruchu) .przewijane [role=tabpanel]:not([hidden]) { animation: fk-w
 
 /* 27 S5: dwa paski realizacji w pętli (ruch.ts, punkt 7). */
 .pasy { display: grid; gap: 20px; }
-.pas { overflow: hidden; padding-block: 4px; mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+/* Tylko pas wewnątrz taśmy: sama klasa .pas jest też w hero strony głównej i nie może dostawać wygaszanych brzegów. */
+.pasy > .pas { overflow: hidden; padding-block: 4px; mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
 .pas-tor { display: flex; width: max-content; animation: fk-pas var(--czas, 40s) linear infinite; }
 .pas-tor > li { flex: 0 0 var(--szer-kafla, 424px); margin-right: 20px; }
 .pas--wstecz .pas-tor { animation-direction: reverse; }

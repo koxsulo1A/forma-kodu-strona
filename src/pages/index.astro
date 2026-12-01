@@ -6,12 +6,12 @@ import { trescStrony } from '../lib/tresc';
 import S1Hero from '../components/glowna/S1Hero.astro';
 import S2Dlaczego from '../components/glowna/S2Dlaczego.astro';
 import DaneBadan from '../components/sekcje/DaneBadan.astro';
-import OpinieWidzety from '../components/opinie/OpinieWidzety.astro';
+import Opinie from '../components/opinie/Opinie.astro';
 import S4Oferta from '../components/glowna/S4Oferta.astro';
 import S5Realizacje from '../components/glowna/S5Realizacje.astro';
-import S6Benefity from '../components/glowna/S6Benefity.astro';
 import ProcesPasek from '../components/sekcje/ProcesPasek.astro';
 import S8Cennik from '../components/glowna/S8Cennik.astro';
+import S7Koszta from '../components/strony-internetowe/S7Koszta.astro';
 import S9MalaRzecz from '../components/glowna/S9MalaRzecz.astro';
 import S10Technologie from '../components/glowna/S10Technologie.astro';
 import S11ACoJesli from '../components/glowna/S11ACoJesli.astro';
@@ -20,17 +20,20 @@ import S13SzczegolowaOferta from '../components/glowna/S13SzczegolowaOferta.astr
 
 const t = await trescStrony('strona-glowna');
 if (!t) throw new Error('Brak treści strony głównej: src/content/strony/glowna.json');
+// Koszta po stronie klienta (Kacper 01.12): ta sama treść co na /strony-internetowe (jedno źródło: „Strony internetowe” → S7).
+const internetowe = await trescStrony('strona-strony-internetowe');
+if (!internetowe) throw new Error('Brak treści strony: src/content/strony/strony-internetowe.json');
 ---
 <Uklad strona="glowna" nazwaStrony="Strona główna">
   <S1Hero t={t.s1_hero} />
   <DaneBadan t={t.s2b_badania} id="badania" />
   <S2Dlaczego t={t.s2_dlaczego} />
-  <OpinieWidzety naglowek={t.s3_opinie.naglowek} id="opinie" />
+  <Opinie naglowek={t.s3_opinie.naglowek} id="opinie" />
   <S4Oferta t={t.s4_oferta} />
   <S5Realizacje t={t.s5_realizacje} />
-  <S6Benefity t={t.s6_benefity} />
   <ProcesPasek t={t.s7_proces} nr="S7" />
-  <S8Cennik t={t.s8_cennik} />
+  <S8Cennik t={t.s8_cennik} kosztyStale={false} />
+  <S7Koszta t={internetowe.s7_koszta} nr="S8b" />
   <S9MalaRzecz t={t.s9_mala_rzecz} />
   <S10Technologie t={t.s10_technologie} />
   <S11ACoJesli t={t.s11_a_co_jesli} />

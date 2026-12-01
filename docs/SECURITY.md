@@ -8,6 +8,8 @@
 - Klucze tylko jako sekrety Cloudflare (`BREVO_API_KEY`, 3 klucze Keystatic). Nic tajnego w repozytorium.
 - Brak zewnętrznych skryptów bez zgody: GA4 i widżety opinii ładują się dopiero po zgodzie (`src/lib/zgody.ts`), dziś nieużywane.
 - `/.well-known/security.txt` z kontaktem.
+- Dependabot (`.github/dependabot.yml`): cotygodniowe propozycje aktualizacji bibliotek (działa po wejściu na `main`).
+- Sentry (`src/scripts/bledy.ts`): wyłączone bez `PUBLIC_SENTRY_DSN`; DSN nie jest sekretem, a jego adres trafia do CSP tylko, gdy jest ustawiony. Przed włączeniem: polityka prywatności (PRODUCT.md, „Przed publikacją”).
 
 ## Brakuje (decyzje)
 

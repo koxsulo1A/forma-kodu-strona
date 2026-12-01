@@ -34,6 +34,11 @@ const { t } = Astro.props;
     color: var(--fk-kafel-6-tekst); border-color: var(--fk-kafel-6-obrys);
   }
   .satyna h3 { color: inherit; }
+  /* Każdy pakiet: ciemna satyna i własny gradient z góry (wariant 1 z impeccable live, natężenie 0,5; 01.12). */
+  .pakiety > li:nth-child(1) { --k: color-mix(in srgb, var(--fk-kafel-7-tlo) 70%, var(--fk-panel-czern)); }
+  .pakiety > li:nth-child(2) { --k: color-mix(in srgb, var(--fk-akcent) 70%, var(--fk-panel-czern)); }
+  .pakiety > li:nth-child(3) { --k: color-mix(in srgb, var(--fk-przelamanie) 70%, var(--fk-panel-czern)); }
+  .pakiety > li.satyna { background: radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.1), transparent 55%), linear-gradient(180deg, var(--k), var(--fk-panel-czern) 70%); }
   .zakres { display: grid; gap: 12px; }
   .zakres li { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 12px; align-items: baseline; }
   .zakres li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--fk-sukces); transform: translateY(-1px); }

@@ -576,3 +576,5 @@ blokiPrzewijane();
 krokiPrzypiete();
 naglowekWzdluz();
 pasyRealizacji();
+// 27 S3 i 28 S15: opinie w jednej linii, ten sam mechanizm.
+pasyRealizacji('#opinie ul.karty-opinii.swipe', '.opinia', 1, 400);

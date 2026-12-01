@@ -1,10 +1,9 @@
 ---
-// 32 S2 Wybierz kategorię: 6 kart w 2 rzędach po 3. Pierścień = wolne miejsca (zielony łuk), „?” = kategoria wkrótce (karta z przerywaną ramką).
+// 32 S2 Wybierz kategorię: 6 kart w 2 rzędach po 3. „Miejsca” obok nazwy: wolne zielone, zajęte przerywane; kategoria wkrótce ma kartę z przerywaną ramką, bez miejsc.
 // Przycisk zależy od statusu: nabór → „Zapytaj o pilotaż” (do formularza), komplet → „Zapisz się na listę”, wkrótce → „Powiadom mnie” (oba: sheet „Powiadom mnie”).
 // Liczby miejsc ustawia Kacper w panelu; plakietka pod leadem jest pusta (zasada 25.11: bez dopisków „przykładowe dane”). Telefon: jedna karta swipe ze wskaźnikiem od 01.
 interface Props { t: any }
 const { t } = Astro.props;
-const luk = (k: any) => { const p = k.miejsca ? k.wolne / k.miejsca : 0; return [0, 33, 67, 100].reduce((a, b) => (Math.abs(b - p * 100) < Math.abs(a - p * 100) ? b : a)); };
 const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce}`.trim()
   : k.status === 'komplet' || k.wolne === 0 ? `Komplet: 0 z ${k.miejsca}. Możesz zapisać się na listę oczekujących.`
   : `${k.wolne === 1 ? 'Wolne miejsce' : 'Wolne miejsca'}: ${k.wolne} z ${k.miejsca}`;
@@ -24,8 +23,8 @@ const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce
         return (
           <li class:list={['karta', { wkrotce }]}>
             <div class="gora">
-              <span class:list={['pierscien', `p${wkrotce ? 0 : luk(k)}`]} aria-hidden="true"><span class="t-h4">{wkrotce ? '?' : k.wolne}</span></span>
               <h3 class="t-h4 naglowkowy">{k.nazwa}</h3>
+              {!wkrotce && <span class="miejsca" aria-hidden="true">{Array.from({ length: k.miejsca }, (_, i) => <i class={i < k.wolne ? 'wolne' : 'zajete'}></i>)}</span>}
             </div>
             <p class="t-tresc">{k.opis}</p>
             <p class:list={['t-etykieta', 'stan', wkrotce ? 'akcentowy' : komplet ? 'pomocniczy' : 'zielony']}>{tekst(k)}</p>
@@ -51,9 +50,10 @@ const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce
   .karta { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); border: 1px solid var(--fk-obrys); }
   .wkrotce { background: var(--fk-tlo-podniesione); border: 1px dashed var(--fk-obrys-kontrolka); }
   .gora { display: flex; align-items: center; gap: 16px; }
-  .pierscien { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--fk-zielen-srednia) var(--luk), var(--fk-obrys) 0); }
-  .pierscien > span { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--fk-tlo-powierzchnia); color: var(--fk-tekst-naglowek); }
-  .p0 { --luk: 0%; } .p33 { --luk: 33%; } .p67 { --luk: 67%; } .p100 { --luk: 100%; }
+  /* Trzy „miejsca” zamiast pierścienia (wariant 1 „Delight” z impeccable live, 01.12). */
+  .miejsca { display: flex; gap: 8px; margin-left: auto; }
+  .miejsca i { width: 22px; height: 28px; border-radius: 11px 11px 6px 6px; border: 2px dashed var(--fk-obrys-kontrolka); }
+  .miejsca i.wolne { border: 2px solid var(--fk-zielen-srednia); background: var(--fk-sukces-jasne-tlo); }
   .zielony { color: var(--fk-zielen-srednia); }
   /* Ciemny motyw: #2a6e45 na #0e0e10 ma kontrast 3,1:1 (axe 26.11), jaśniejsza zieleń sukcesu spełnia 4,5:1. */
   :global(:root[data-theme='dark']) .zielony { color: var(--fk-sukces); }

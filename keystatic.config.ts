@@ -49,6 +49,7 @@ const STRONY = {
   pilotaze: 'Pilotaże',
   'polityka-prywatnosci': 'Polityka prywatności',
   dostepnosc: 'Dostępność',
+  regulamin: 'Regulamin',
   kontakt: 'Kontakt (formularz „Opisz projekt” bez JS)',
 } as const;
 const singletonySeo = Object.fromEntries(
@@ -83,7 +84,7 @@ export default config({
       'Treść stron': Object.keys(strony),
       'Dane firmy i ustawienia': ['firma', 'zmienne', 'seoGlobalne'],
       'SEO stron': Object.keys(singletonySeo),
-      'Dokumenty prawne': ['politykaPrywatnosci', 'dostepnosc'],
+      'Dokumenty prawne': ['politykaPrywatnosci', 'regulamin', 'dostepnosc'],
       'Treści wspólne': ['faq', 'realizacje', 'ceny', 'opinieUstawienia'],
       'Przygotowane (jeszcze bez stron)': ['artykuly', 'caseStudy', 'mediaONas', 'dlaMediow'],
     },
@@ -176,23 +177,24 @@ export default config({
         ga4_retencja_miesiecy: fields.select({ label: 'Przechowywanie danych w GA4 (miesiące)', options: [{ label: '2', value: '2' }, { label: '14', value: '14' }], defaultValue: '2' }),
       },
     }),
-    // Decyzja Kacpra 24.11 (wariant B): opinie tylko z widżetów Trustpilot i Google, bez własnej kolekcji opinii.
-    // Widżet ładuje się dopiero po zgodzie na „treści zewnętrzne” w okienku zgód; przed zgodą widać linki do profili (firma → profile).
+    // Opinie (Kacper 01.12): jeden komponent z Google i Trustpilot. Wpisujemy tylko prawdziwe opinie, słowo w słowo, z linkiem.
     opinieUstawienia: singleton({
-      label: 'Ustawienia: opinie (widżety)',
+      label: 'Opinie klientów (Google i Trustpilot)',
       path: 'src/content/ustawienia/opinie',
       format: { data: 'json' },
       schema: {
         pokaz_segment: fields.checkbox({ label: 'Pokazuj segment opinii (27 S3, 28 S15)', defaultValue: false }),
-        widzet_trustpilot: fields.object({
-          business_unit_id: fields.text({ label: 'Business Unit ID (z panelu Trustpilot → TrustBox)' }),
-          template_id: fields.text({ label: 'Template ID szablonu TrustBox' }),
-        }, { label: 'Widżet Trustpilot (puste = brak)' }),
-        widzet_google: fields.object({
-          dostawca: fields.text({ label: 'Dostawca widżetu (Google nie ma oficjalnego widżetu opinii; np. Elfsight)' }),
-          skrypt_url: fields.text({ label: 'Adres skryptu dostawcy (https://…; domenę trzeba dopisać do CSP w astro.config)' }),
-          klasa_elementu: fields.text({ label: 'Klasa elementu z kodu dostawcy (np. elfsight-app-…)' }),
-        }, { label: 'Widżet opinii Google (puste = brak)' }),
+        opinie: fields.array(
+          fields.object({
+            autor: fields.text({ label: 'Autor (jak w źródle)', validation: { isRequired: true } }),
+            ocena: fields.integer({ label: 'Ocena 1–5', defaultValue: 5, validation: { isRequired: true, min: 1, max: 5 } }),
+            tekst: fields.text({ label: 'Treść opinii (słowo w słowo)', multiline: true, validation: { isRequired: true } }),
+            zrodlo: fields.select({ label: 'Źródło', options: [{ label: 'Google', value: 'google' }, { label: 'Trustpilot', value: 'trustpilot' }], defaultValue: 'google' }),
+            data: fields.date({ label: 'Data opinii' }),
+            link: fields.url({ label: 'Link do opinii w źródle' }),
+          }),
+          { label: 'Opinie (tylko prawdziwe, za zgodą autora)', itemLabel: (p) => `${p.fields.autor.value || '?'} · ${p.fields.zrodlo.value} · ${p.fields.ocena.value ?? ''}★` },
+        ),
       },
     }),
     ...strony,
@@ -200,6 +202,7 @@ export default config({
     ...singletonySeo,
     politykaPrywatnosci: dokument('polityka-prywatnosci', 'Polityka prywatności'),
     dostepnosc: dokument('dostepnosc', 'Deklaracja dostępności'),
+    regulamin: dokument('regulamin', 'Regulamin strony'),
   },
   collections: {
     ...przygotowaneKolekcje,

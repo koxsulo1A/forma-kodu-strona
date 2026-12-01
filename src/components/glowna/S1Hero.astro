@@ -16,7 +16,7 @@ const reszta = poz < 0 ? '' : t.h1.slice(poz + slowa[0].length);
 <section class="s1 baza segment" id="start" data-segment="S1 Hero" aria-labelledby="s1-h">
   <div class="kontener s1-podzial">
     <div class="s1-tekst">
-      <h1 id="s1-h" class="t-display">{poz < 0 ? t.h1 : (
+      <h1 id="s1-h" class="t-display h-lekki">{poz < 0 ? t.h1 : (
         <>{t.h1.slice(0, poz)}<span class="sr-only">{slowa[0]}</span><span class="slowo-zmienne" data-slowa={JSON.stringify(slowa)} aria-hidden="true">{slowa[0]}</span>{reszta}</>
       )}</h1>
       <p class="t-tresc-l">{t.lead}</p>
@@ -76,11 +76,11 @@ const reszta = poz < 0 ? '' : t.h1.slice(poz + slowa[0].length);
     </div>
   </div>
   <div class="kontener">
-    <div class="pas kratka">
+    <div class="pas">
       <h2 class="t-h4 pas-naglowek">{t.pas_naglowek}</h2>
-      <ul role="list" class="pas-lista">
-        {t.pas_zakresu.map((p: any) => (
-          <li><h3 class="t-przycisk naglowkowy">{p.tytul}</h3><p class="t-maly pomocniczy">{p.opis}</p></li>
+      <ul role="list" class="pas-lista w1 wyciecie">
+        {t.pas_zakresu.map((p: any, i: number) => (
+          <li><span class={`rys rys-${i}`} aria-hidden="true"><i></i><i></i><i></i></span><h3 class="t-przycisk naglowkowy">{p.tytul}</h3><p class="t-maly pomocniczy">{p.opis}</p></li>
         ))}
       </ul>
     </div>
@@ -92,13 +92,47 @@ const reszta = poz < 0 ? '' : t.h1.slice(poz + slowa[0].length);
   .s1-podzial { display: grid; grid-template-columns: minmax(0, 712fr) minmax(0, 512fr); gap: 88px; align-items: center; min-height: 643px; padding-block: 28px 20px; }
   .s1-tekst .t-tresc-l { max-width: 660px; }
   .s1-tekst { display: grid; gap: 28px; }
+  /* H1: lekka całość, ciężar tylko na zmiennym słowie (wariant 3 z impeccable live, 01.12). */
+  .h-lekki { font-size: calc(var(--fk-font-display) * 1.08); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
+  .h-lekki .slowo-zmienne { font-weight: 800; }
   .s1-akcje { display: flex; flex-wrap: wrap; gap: 16px; }
-  .pas {
-    margin-top: 48px; display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 28px 32px;
-    border: 1px solid var(--fk-obrys); border-radius: var(--radius-card);
-  }
-  .pas-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px; }
-  .pas-lista li { display: grid; gap: 8px; align-content: start; padding-left: 32px; border-left: 1px solid var(--fk-obrys); }
+  /* Nagłówek na białej bazie, pod nim jedno wycięcie podzielone liniami na cztery pola (wariant 3 z impeccable live, 01.12). */
+  .pas { margin-top: 48px; display: grid; gap: 20px; }
+  .pas-naglowek { font-size: var(--fk-font-h3); }
+  .pas-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; overflow: hidden; border-radius: 16px; }
+  /* Kafle z małym rysunkiem: telefon, suwaki, kartka, słupki (wariant 2 z impeccable live, 01.12). */
+  .pas-lista li { display: grid; gap: 8px; align-content: start; padding: 32px 28px; transition: background-color 250ms; }
+  .pas-lista li:hover { background: var(--fk-tlo); }
+  @media (min-width: 1024px) { .pas-lista li + li { border-left: 1px solid var(--fk-obrys); } }
+  .rys { position: relative; display: block; height: 76px; margin-bottom: 8px; }
+  .rys i, .rys i::after { position: absolute; display: block; transition: all 450ms var(--fk-krzywa-wejscie); }
+  .rys-0 i:nth-child(1) { left: 0; top: 0; width: 44px; height: 76px; border: 3px solid var(--fk-przelamanie); border-radius: 10px; }
+  .rys-0 i:nth-child(2) { left: 9px; top: 50px; width: 26px; height: 10px; border-radius: 5px; background: var(--fk-zielen-przycisk); }
+  .rys-0 i:nth-child(3) { left: 12px; top: 45px; width: 20px; height: 20px; border: 2px solid var(--fk-zielen-przycisk); border-radius: 50%; opacity: 0; }
+  li:hover .rys-0 i:nth-child(3) { opacity: 1; scale: 1.7; }
+  .rys-1 i { left: 0; width: 96px; height: 14px; border-radius: 7px; background: var(--fk-tlo-podniesione); }
+  .rys-1 i::after { content: ''; top: -3px; width: 20px; height: 20px; border-radius: 50%; background: var(--fk-przelamanie); }
+  .rys-1 i:nth-child(1) { top: 4px; }
+  .rys-1 i:nth-child(2) { top: 31px; }
+  .rys-1 i:nth-child(3) { top: 58px; }
+  .rys-1 i:nth-child(1)::after { left: 14px; }
+  .rys-1 i:nth-child(2)::after { left: 62px; background: var(--fk-zielen-przycisk); }
+  .rys-1 i:nth-child(3)::after { left: 34px; }
+  li:hover .rys-1 i:nth-child(1)::after { left: 66px; }
+  li:hover .rys-1 i:nth-child(2)::after { left: 18px; }
+  li:hover .rys-1 i:nth-child(3)::after { left: 76px; }
+  .rys-2 i { top: 0; left: 0; width: 58px; height: 74px; padding: 4px 8px 8px; border: 2px solid var(--fk-przelamanie); border-radius: 6px; background: repeating-linear-gradient(var(--fk-tlo) 0 11px, var(--fk-obrys) 11px 14px) content-box, var(--fk-tlo); }
+  li:hover .rys-2 i:nth-child(1) { left: 40px; rotate: 10deg; }
+  li:hover .rys-2 i:nth-child(2) { left: 20px; rotate: 3deg; }
+  li:hover .rys-2 i:nth-child(3) { rotate: -5deg; }
+  .rys-3 i { bottom: 0; width: 24px; border-radius: 5px 5px 0 0; background: var(--fk-przelamanie); }
+  .rys-3 i:nth-child(1) { left: 0; height: 24px; opacity: 0.45; }
+  .rys-3 i:nth-child(2) { left: 32px; height: 36px; opacity: 0.7; }
+  .rys-3 i:nth-child(3) { left: 64px; height: 50px; background: var(--fk-zielen-przycisk); }
+  li:hover .rys-3 i:nth-child(1) { height: 34px; }
+  li:hover .rys-3 i:nth-child(2) { height: 54px; }
+  li:hover .rys-3 i:nth-child(3) { height: 76px; }
+  @media (prefers-reduced-motion: reduce) { .pas-lista li, .rys i, .rys i::after { transition: none; } }
 
   /* Ilustracja (40%, makieta 107:48: 512 × 643; okno u góry, pod nim czat 273 × 300 i wykres 224, odstęp 16 px) */
   .s1-ilustracja { position: relative; display: grid; grid-template-columns: 273fr 224fr; gap: 16px 15px; align-items: start; }
@@ -169,9 +203,12 @@ const reszta = poz < 0 ? '' : t.h1.slice(poz + slowa[0].length);
     .s1-akcje .przycisk { flex: 1; }
     .s1-ilustracja { max-width: 512px; grid-template-columns: 1fr; }
     .wykres { margin-top: 0; }
-    .pas { grid-template-columns: 1fr; gap: 0; padding: 28px 24px; margin-top: 32px; }
-    .pas-naglowek { padding-bottom: 28px; }
-    .pas-lista { grid-template-columns: 1fr; gap: 0; }
-    .pas-lista li { padding: 28px 0; border-left: 0; border-top: 1px solid var(--fk-obrys); }
+    .pas { gap: 16px; margin-top: 32px; }
+    .pas-lista li + li { border-top: 1px solid var(--fk-obrys); }
+    .pas-lista li { padding: 24px 20px; }
+    .pas-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 599.98px) {
+    .pas-lista { grid-template-columns: 1fr; }
   }
 </style>

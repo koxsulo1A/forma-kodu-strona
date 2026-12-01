@@ -48,7 +48,8 @@ const kolory = ['bialy', 'zielen', 'khaki', 'fiolet'];
   .mozaika { display: grid; grid-template-columns: 520fr 734fr; gap: 24px; }
   .kafel { border-radius: var(--radius-card); padding: 32px; display: grid; gap: 12px; align-content: start; }
   .wyrozniony { background: var(--fk-grad-przelamanie); color: var(--fk-tekst-na-akcencie); grid-template-rows: auto auto 1fr auto; min-height: 507px; }
-  .pytanie { grid-row: 4; display: grid; gap: 8px; padding: 20px 24px; border: 1px solid currentColor; border-radius: var(--radius-control); }
+  /* Blok pytania biały z czarnym tekstem (Kacper przez impeccable live, 01.12). */
+  .pytanie { grid-row: 4; display: grid; gap: 8px; padding: 20px 24px; background: var(--fk-tlo); color: var(--fk-tekst-naglowek); border-radius: var(--radius-control); }
   .pozostale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-areas: 'a a a a a a b b b b' 'c c c c d d d d d d'; gap: 24px; }
   .pozostale > :nth-child(1) { grid-area: a; } .pozostale > :nth-child(2) { grid-area: b; }
   .pozostale > :nth-child(3) { grid-area: c; } .pozostale > :nth-child(4) { grid-area: d; }
@@ -57,6 +58,17 @@ const kolory = ['bialy', 'zielen', 'khaki', 'fiolet'];
   .khaki { background: var(--fk-grad-kafel-5); color: var(--fk-kafel-5-tekst); border: 1.5px solid var(--fk-kafel-5-obrys); }
   .fiolet { background: var(--fk-grad-kafel-4); color: var(--fk-kafel-4-tekst); border: 1px solid var(--fk-kafel-4-obrys); }
   .pasek { display: grid; grid-template-columns: auto 1fr; gap: 64px; align-items: baseline; padding-top: 32px; border-top: 1px solid var(--fk-obrys); }
+
+  /* Komputer: nagłówek z boku (zostaje przy przewijaniu), kafle w kolumnie po prawej (wariant 2 z impeccable live, 01.12). */
+  @media (min-width: 1024px) {
+    .s2-wnetrze { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 64px; row-gap: 32px; align-items: start; }
+    .s2-naglowek { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: calc(var(--fk-wys-paska) + 32px); }
+    .mozaika { grid-column: 2; grid-template-columns: 1fr; }
+    .wyrozniony { min-height: 0; }
+    .pozostale { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: none; }
+    .pozostale > li.kafel:nth-child(n) { grid-area: auto; }
+    .pasek { grid-column: 2; grid-template-columns: 1fr; gap: 8px; }
+  }
 
   @media (max-width: 1023.98px) {
     .mozaika { grid-template-columns: 1fr; gap: 16px; }

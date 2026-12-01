@@ -1,0 +1,129 @@
+---
+// Opinie: 27 S3 i 28 S15. Jeden komponent z opiniami z Google i Trustpilot naraz (kierunek Kacpra 01.12, DESIGN.md „Opinie”):
+// pasek zaufania, jedna linia kart w pętli bez końca (jak pas realizacji: staje po najechaniu, fokusie i przyciskiem),
+// karta: inicjał, gwiazdki, ocena liczbą, pigułka źródła, treść, autor, data, link do źródła.
+// Tylko prawdziwe opinie z panelu („Ustawienia: opinie”). Bez opinii: stan pusty z zarysem kart, bez wymyślonych treści.
+// Telefon: jedna karta swipe w pętli ze wskaźnikiem. Bez JS i przy „ogranicz ruch”: zwykła siatka.
+import { getEntry } from 'astro:content';
+interface Props { naglowek?: string; id?: string; nr?: string }
+const { naglowek = 'Opinie klientów', id = 'opinie', nr = 'S3' } = Astro.props;
+const op = (await getEntry('opinieUstawienia', 'opinie'))!.data;
+const profile = (await getEntry('firma', 'firma'))!.data.profile ?? {};
+const lista = op.opinie;
+const pusty = lista.length === 0;
+const srodek = pusty ? 0 : lista.reduce((a, o) => a + o.ocena, 0) / lista.length;
+const ocenaTekst = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n = lista.length;
+const ileOpinii = `${n} ${n === 1 ? 'opinia' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'opinie' : 'opinii'}`;
+const nazwy = { google: 'Google', trustpilot: 'Trustpilot' } as const;
+const kiedy = (d: string) => new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
+const linki = [
+  profile.google_firma && { nazwa: 'Opinie w Google', url: profile.google_firma },
+  profile.trustpilot && { nazwa: 'Opinie na Trustpilot', url: profile.trustpilot },
+].filter(Boolean) as { nazwa: string; url: string }[];
+const gwiazdki = [1, 2, 3, 4, 5];
+---
+{op.pokaz_segment && (
+  <section id={id} class="opinie baza segment" data-segment={`${nr} Opinie`} aria-labelledby={`${id}-h`}>
+    <div class="kontener opinie-wnetrze">
+      <header class="opinie-naglowek">
+        <h2 id={`${id}-h`} class="t-h2 naglowkowy">{naglowek}</h2>
+        {pusty ? (
+          <p class="t-tresc-l">Tu pojawią się prawdziwe opinie z Google i Trustpilot, z autorem, datą i linkiem do źródła.</p>
+        ) : (
+          <p class="zaufanie t-tresc-l">
+            <span class="gwiazdki" aria-hidden="true">{gwiazdki.map((g) => <i class={g <= Math.round(srodek) ? 'pelna' : 'pusta'}>★</i>)}</span>
+            <strong>{ocenaTekst(srodek)}</strong><span class="sr-only"> na 5</span>
+            <span>{ileOpinii}</span>
+            <span>Tyle osób nam zaufało</span>
+          </p>
+        )}
+      </header>
+
+      {pusty ? (
+        <div class="stan-pusty">
+          <ul class="karty-opinii zarys" aria-hidden="true">
+            {['google', 'trustpilot', 'google'].map((z) => (
+              <li class="opinia">
+                <p class="gora"><span class="inicjal"></span><span class:list={['zrodlo', 't-etykieta', z]}>{nazwy[z as keyof typeof nazwy]}</span></p>
+                <p class="gwiazdki">{gwiazdki.map(() => <i class="pusta">★</i>)}</p>
+                <span class="kreska"></span><span class="kreska"></span><span class="kreska krotka"></span>
+              </li>
+            ))}
+          </ul>
+          <div class="komunikat">
+            <h3 class="t-h4 naglowkowy">Jeszcze nie mamy opinii klientów</h3>
+            <p class="t-maly">Gdy pierwsi klienci wyrażą zgodę, ich opinie pojawią się tutaj w całości. Dziś ich jeszcze nie ma, więc niczego nie zmyślamy.</p>
+          </div>
+        </div>
+      ) : (
+        <div>
+          <ul role="list" class="karty-opinii swipe" data-swipe={`${id}-wskaznik`} data-petla>
+            {lista.map((o) => (
+              <li class="opinia">
+                <p class="gora">
+                  <span class="inicjal" aria-hidden="true">{o.autor.trim().charAt(0).toUpperCase()}</span>
+                  <span class:list={['zrodlo', 't-etykieta', o.zrodlo]}>{nazwy[o.zrodlo]}</span>
+                </p>
+                <p class="ocena">
+                  <span class="gwiazdki" aria-hidden="true">{gwiazdki.map((g) => <i class={g <= o.ocena ? 'pelna' : 'pusta'}>★</i>)}</span>
+                  <strong>{ocenaTekst(o.ocena)}</strong><span class="sr-only"> na 5</span>
+                </p>
+                <blockquote class="t-tresc">{o.tekst}</blockquote>
+                <p class="autor t-maly">
+                  <strong>{o.autor}</strong>
+                  {o.data && <span class="pomocniczy">{kiedy(o.data)}</span>}
+                  {o.link && <a href={o.link} rel="noopener" target="_blank">Zobacz w {nazwy[o.zrodlo]}<span class="sr-only">: {o.autor}</span></a>}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div class="wskaznik-swipe" id={`${id}-wskaznik`} aria-hidden="true">
+            <ol>{lista.map((_, i) => <li aria-current={String(i === 0)}></li>)}</ol>
+            <span data-licznik>1 z {n}</span>
+          </div>
+        </div>
+      )}
+
+      {linki.length > 0 && (
+        <ul class="opinie-linki">
+          {linki.map((l) => <li><a href={l.url} rel="noopener" target="_blank">{l.nazwa}</a></li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  .opinie { padding-block: clamp(40px, 5vw, 72px); }
+  .opinie-wnetrze { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .opinie-naglowek { display: grid; gap: 12px; max-width: 880px; }
+  .zaufanie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0; }
+  .gwiazdki { display: inline-flex; gap: 2px; margin: 0; font-size: 20px; line-height: 1; }
+  .gwiazdki i { font-style: normal; }
+  .gwiazdki .pelna { color: var(--fk-gwiazdki, #f2b01a); }
+  .gwiazdki .pusta { color: var(--fk-obrys); }
+  .karty-opinii { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  /* position: relative trzyma ukryte teksty (sr-only) w karcie: bez tego rozpychają stronę w bok na telefonie. */
+  .opinia { position: relative; display: grid; gap: 14px; align-content: start; padding: 24px; border: 1px solid var(--fk-obrys); border-radius: var(--radius-card); background: var(--fk-tlo); }
+  .opinia p, .opinia blockquote { margin: 0; }
+  .gora { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .inicjal { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--fk-przelamanie); color: #fff; font-weight: 700; }
+  .zrodlo { padding: 4px 12px; border-radius: var(--radius-pill); }
+  .zrodlo.google { background: var(--fk-tlo-podniesione); color: var(--fk-tekst-naglowek); }
+  .zrodlo.trustpilot { background: var(--fk-sukces-jasne-tlo); color: var(--fk-sukces-jasne-tekst); }
+  .ocena { display: flex; align-items: center; gap: 10px; }
+  .autor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .stan-pusty { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .zarys .opinia { border-style: dashed; border-color: var(--fk-obrys-kontrolka); background: var(--fk-tlo-powierzchnia); }
+  .zarys .inicjal { background: var(--fk-tlo-podniesione); }
+  .kreska { display: block; height: 10px; border-radius: 5px; background: var(--fk-tlo-podniesione); }
+  .kreska.krotka { width: 55%; }
+  .komunikat { display: grid; gap: 8px; justify-items: center; text-align: center; }
+  .opinie-linki { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 1023.98px) {
+    .karty-opinii.swipe { display: flex; gap: 12px; }
+    .zarys { grid-template-columns: minmax(0, 1fr); }
+    .zarys .opinia:nth-child(n + 3) { display: none; }
+  }
+</style>

@@ -98,7 +98,10 @@ Sześć etapów (Kacper 29.11), ten sam segment na stronie głównej (S7) i na S
 - Spam: ukryte pole i sprawdzanie źródła zgłoszenia. Cloudflare Turnstile dopiero, gdy pojawi się spam (Kacper 28.11).
 - Okienko zgód cookies (pełne, 2C) pokazuje się tylko wtedy, gdy w panelu jest ID GA4 albo widżet opinii. Przycisk „Ustawienia cookies” w stopce.
 - Zakazy treści: bez wymyślonych opinii, liczb i klientów, bez dopisków „przykładowe dane” w komponentach, bez obietnic wyników.
-- Niezdecydowane: data publikacji, dane do zaślepek, źródło danych dla komponentu opinii.
+- Aktualizacje bibliotek (Kacper 01.12): Dependabot (`.github/dependabot.yml`) co tydzień proponuje pull requesty; nic nie scala sam.
+- Zgłaszanie błędów (Kacper 01.12): Sentry (`src/scripts/bledy.ts`) działa tylko, gdy przy budowaniu ustawiono `PUBLIC_SENTRY_DSN`. Biblioteka ładuje się dopiero po pierwszym błędzie, bez cookies, nagrywania sesji i treści formularzy. Błędy po stronie serwera (Worker) nie są jeszcze zgłaszane.
+- Opinie (Kacper 01.12): jeden komponent `src/components/opinie/Opinie.astro` z opiniami Google i Trustpilot, wpisywanymi w panelu (słowo w słowo, z linkiem). Zastępuje widżety zewnętrzne. Przed wpisaniem pierwszej opinii: zgoda autora i sprawdzenie warunków Google i Trustpilot co do przytaczania opinii poza ich widżetami; poprawić zapisy o widżetach w polityce prywatności (§2, §3, §8).
+- Niezdecydowane: data publikacji, dane do zaślepek, miejsce paska zaufania (dziś pod nagłówkiem opinii).
 
 ## Prawo
 
@@ -146,3 +149,8 @@ Standard WCAG 2.2 AA. Obsługa klawiaturą bez własnych skrótów (strzałki pr
 3. Skill impeccable na każdej makiecie i segmencie.
 4. Przegląd treści przez Fable 5.2 (effort High) w roli potencjalnego klienta, potem poprawki treści i segmentów.
 5. Komponent opinii, uzupełnione zaślepki, test na iPhonie, data publikacji (`npm run ustaw-date`) i „publikuj”.
+6. Dependabot (Kacper 01.12): zacznie działać po trafieniu `.github/dependabot.yml` na gałąź `main`. W GitHubie włączyć też „Dependabot alerts” i „security updates” (Settings → Advanced Security).
+7. Sentry (Kacper 01.12): założyć konto i projekt (region UE), wpisać DSN jako zmienną budowania `PUBLIC_SENTRY_DSN` w Cloudflare. Przed ustawieniem DSN dopisać do polityki prywatności:
+   - §2: „Błąd na stronie | adres IP, typ przeglądarki, adres podstrony, opis błędu | naprawa błędów | art. 6 ust. 1 lit. f RODO (nasz interes: działająca strona) | [okres z planu Sentry]”;
+   - §3: „Functional Software, Inc. (Sentry), dane w regionie UE: zbieranie informacji o błędach strony”;
+   - sprawdzić umowę powierzenia (DPA) i przekazywanie poza EOG; tekst do weryfikacji, to nie porada prawna.

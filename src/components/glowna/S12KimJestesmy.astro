@@ -80,6 +80,9 @@ const zaslepka = (s: string | undefined) => !s || /^\[.*\]$/.test(s);
   .benefity { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
   .benefity li { display: grid; gap: 8px; align-content: start; padding: 20px; border-radius: var(--radius-12); border: 1px solid var(--fk-kafel-3-obrys); }
   .ograniczenia { display: flex; gap: 24px; align-items: baseline; padding: 20px 24px; border-radius: var(--radius-card); border: 1px dashed var(--fk-kafel-3-obrys); }
+  /* Wyeksponowane cytaty: misja i pytanie klienta (wariant 2 z impeccable live, 01.12). */
+  .misja p.t-h4 { font-size: var(--fk-font-h3); font-weight: 400; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
+  .wyrozniony p.t-h3 { font-size: var(--fk-font-h2); font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; }
   @media (max-width: 1023.98px) {
     .pasek-osoba { grid-template-columns: 96px 1fr; gap: 20px; padding: 24px 20px; }
     .zdjecie { width: 96px; height: 120px; }

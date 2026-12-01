@@ -20,13 +20,13 @@ const karty = t.zakresy.map((z: any, i: number) => {
     <ul role="list" class="karty swipe" data-swipe="s7-wskaznik">
       {karty.map((k: any) => (
         <li class="karta w1 wyciecie">
-          <span class="nr t-etykieta" aria-hidden="true">{k.nr}</span>
-          <h3 class="t-h4 naglowkowy">
+          <div class="pasek-c" aria-hidden="true"><span class="nr t-etykieta">{k.nr}</span><span class="t-etykieta">{k.nazwa}</span></div>
+          <h3 class="t-h3 naglowkowy">
             <a href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis={`Pytam o zakres: ${k.nazwa}.`} aria-haspopup="dialog">{k.nazwa}</a>
           </h3>
           <p class="t-tresc">{k.opis}</p>
           <div class:list={['cena', { pusta: !k.ma }]}>
-            <span class:list={[k.ma ? 't-h4' : 't-tresc', 'naglowkowy']}>{k.tekst}</span>
+            <span class:list={[k.ma ? 't-liczba-m' : 't-tresc', 'naglowkowy', 'kwota']}>{k.tekst}</span>
             <span class="dalej t-maly" aria-hidden="true">Opisz projekt <span class="strzalka">→</span></span>
           </div>
         </li>
@@ -46,18 +46,25 @@ const karty = t.zakresy.map((z: any, i: number) => {
   .naglowek { display: grid; gap: 12px; max-width: 880px; }
   .karty { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 21px; }
   .karta {
-    position: relative; display: flex; flex-direction: column; gap: 16px; min-height: 462px; padding: 28px 28px 24px;
+    position: relative; display: flex; flex-direction: column; gap: 16px;
     transition: transform var(--fk-czas-szybki) var(--fk-krzywa-standard), box-shadow var(--fk-czas-szybki) var(--fk-krzywa-standard);
   }
-  .nr { color: var(--fk-akcent); }
-  .karta h3 { margin-top: -4px; }
+  /* Jak cennik na stronie głównej: kolorowy pasek z numerem i nazwą, cena w ramce w kolorze paska (wariant 1 z impeccable live, 01.12). */
+  .karty > li:nth-child(1), .karty > li:nth-child(4) { --pg: var(--fk-grad-kafel-7); --po: var(--fk-kafel-7-obrys); }
+  .karty > li:nth-child(2) { --pg: var(--fk-grad-kafel-4); --po: var(--fk-kafel-4-obrys); }
+  .karty > li:nth-child(3) { --pg: var(--fk-grad-kafel-2); --po: var(--fk-kafel-2-obrys); }
+  .karty > li.karta.w1.wyciecie.w1.w1 { padding: 0 24px 24px; border: 1.5px solid var(--fk-obrys); border-radius: var(--radius-card); } /* tło: kratka z .w1 (wycięcie w bazie), jak cennik na głównej (01.12) */
+  .pasek-c { display: flex; align-items: center; gap: 12px; margin: 0 -24px; padding: 14px 24px; background: var(--pg); color: #fff; border-radius: calc(var(--radius-card) - 2px) calc(var(--radius-card) - 2px) 0 0; }
+  .nr { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid #fff; border-radius: 50%; color: #fff; }
+  .karta h3 { margin-top: 8px; }
   .karta a { color: inherit; text-decoration: none; }
   /* Cała karta klikalna: link w nagłówku rozciągnięty na kartę (czytnik ekranu czyta jeden link z nazwą zakresu). */
   .karta a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
   .karta a:focus-visible { outline: none; }
   .karta:focus-within { outline: 3px solid var(--fk-fokus); outline-offset: 3px; }
-  .cena { margin-top: auto; display: grid; gap: 8px; padding: 20px; border-radius: 12px; background: var(--fk-tlo-podniesione); border: 1.5px solid transparent; }
-  .cena.pusta { background: transparent; border: 1.5px dashed var(--fk-obrys-kontrolka); }
+  .cena { margin-top: auto; display: grid; gap: 4px; padding: 16px 18px; border-radius: 12px; background: var(--fk-tlo); border: 1.5px solid var(--po); box-shadow: inset 0 1px 2px rgb(17 24 39 / 0.06); }
+  .cena .t-liczba-m { font-size: 28px; }
+  .cena.pusta { border-style: dashed; }
   .dalej { display: inline-flex; align-items: center; gap: 6px; color: var(--fk-akcent); font-weight: 600; }
   .strzalka { transition: transform var(--fk-czas-szybki) var(--fk-krzywa-standard); }
   .karta:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgb(14 17 23 / 0.10); }
@@ -65,5 +72,4 @@ const karty = t.zakresy.map((z: any, i: number) => {
   .karta:hover .strzalka { transform: translateX(4px); }
   .przypisy { display: grid; gap: 4px; }
   @media (prefers-reduced-motion: reduce) { .karta, .karta:hover, .strzalka { transform: none !important; transition: none; } }
-  @media (max-width: 1023.98px) { .karta { min-height: 0; padding: 24px 20px; } }
 </style>

@@ -81,6 +81,31 @@ const wszystkie = [
   .grupa-nazwa { grid-row: 1; margin-bottom: 4px; }
   .grupa[data-i='4'] .usluga-gora, .grupa[data-i='6'] .usluga-gora { margin-top: calc(var(--fk-font-maly) * 1.5 + 16px); }
 
+  /* Komputer: dwa duże kafle (strony, automatyzacje) na górze, reszta w trzech kolumnach (wariant 4 z impeccable live, gęstość 0,9; 01.12). */
+  @media (min-width: 1024px) {
+    .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 21.6px; }
+    .bento > li.usluga.usluga[data-i] { grid-column: span 2; margin: 0; padding: 25.2px 32px; border-radius: var(--radius-card); }
+    .bento > li.usluga.grupa[data-i] { border: 1px solid var(--fk-kafel-3-obrys); }
+    .bento > li.usluga.usluga[data-i]::before { display: none; }
+    .bento > li.usluga.usluga[data-i] .usluga-gora { margin-top: 0; }
+    .bento > li.usluga.usluga.duzy[data-i] { grid-column: span 3; order: -1; padding: 43.2px 40px; }
+  }
+
+  /* Ciemna sekcja, kafle w głębokich kolorach (wariant 2 z impeccable live, natężenie 0,5; 01.12). */
+  .s4 { background: var(--fk-grad-czern); }
+  .s4-naglowek h2, .s4-naglowek p, .s4-akcja p, .wskaznik-swipe { color: var(--fk-panel-czern-tekst); }
+  .s4 :focus-visible { outline-color: var(--fk-fokus-na-ciemnym); }
+  .bento > li[data-i='1'] { --k: var(--fk-kafel-7-tlo); }
+  .bento > li[data-i='2'] { --k: var(--fk-kafel-2-tlo); }
+  .bento > li[data-i='3'] { --k: var(--fk-zielen-gleboka); }
+  .bento > li[data-i='4'] { --k: var(--fk-zielen-gleboka); }
+  .bento > li[data-i='5'] { --k: var(--fk-kafel-5-tekst); }
+  .bento > li[data-i='6'] { --k: var(--fk-kafel-5-tekst); }
+  .bento > li[data-i='7'] { --k: var(--fk-akcent-gleboki); }
+  .bento > li[data-i='8'] { --k: var(--fk-panel-czern); }
+  .bento > li.usluga.usluga[data-i] { background: color-mix(in srgb, var(--k) 50%, var(--fk-panel-grafit)); color: #fff; border: 1px solid rgb(255 255 255 / 0.14); }
+  .bento > li :is(h3, p, li) { color: inherit; }
+
   @media (max-width: 1023.98px) {
     .s4-gora { padding-bottom: 0; }
     .usluga, .grupa { padding: 28px 24px; border-radius: var(--radius-card) !important; border: 1px solid var(--fk-obrys) !important; margin: 0 !important; }

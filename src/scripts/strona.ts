@@ -3,6 +3,7 @@
 // Spis: 1 pasek i postęp przewijania, 2 boczny wskaźnik segmentów, 3 motyw, 4 dostępność, 5 sheety i menu, 6 formularz,
 // 7 wskaźniki swipe, 8 akordeon, 9 zakładki, 10 rozwijanie grupowe (S8) i stosy kart (S10).
 
+import { zglosBlad } from './bledy';
 import { opisListy } from '../lib/odmiana';
 const html = document.documentElement;
 const ograniczRuch = () => html.classList.contains('bez-ruchu') || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -244,7 +245,7 @@ document.querySelectorAll<HTMLFormElement>('[data-formularz]').forEach((f) => {
       const limit = new AbortController();
       const stoper = setTimeout(() => limit.abort(), 20000);
       const odp = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' }, signal: limit.signal }).finally(() => clearTimeout(stoper));
-      if (!odp.ok) throw new Error(String(odp.status));
+      if (!odp.ok) throw new Error(`Formularz ${new URL(f.action).pathname}: odpowiedź ${odp.status}`);
       const email = (f.querySelector('input[type=email]') as HTMLInputElement).value;
       if (f.dataset.szkic) { try { localStorage.removeItem(f.dataset.szkic); } catch { /* tryb prywatny */ } }
       wyslij.removeAttribute('aria-busy');
@@ -255,7 +256,8 @@ document.querySelectorAll<HTMLFormElement>('[data-formularz]').forEach((f) => {
       sukces.hidden = false;
       sukces.querySelector('[data-sukces-email]')!.textContent = email;
       sukces.querySelector<HTMLElement>('[data-sukces-naglowek]')?.focus();
-    } catch {
+    } catch (blad) {
+      zglosBlad(blad);
       bladWysylki.hidden = false;
       wyslij.textContent = 'Spróbuj ponownie';
     } finally {

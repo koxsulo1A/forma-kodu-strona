@@ -69,6 +69,8 @@ const warstwy = (n: number) => (n === 1 ? 'warstwa' : n % 10 >= 2 && n % 10 <= 4
   .przelacznik button:hover:not([aria-pressed='true']) { background: var(--fk-tlo-podniesione); }
   .wariant { display: grid; gap: 12px; }
   [data-pakiet-warianty].z-przelacznikiem .wariant-tytul { display: none; }
+  /* Treść w blokach technologii czytelniej: większe, ciemne opisy (wariant 1 z impeccable live, 01.12). */
+  .kolumna > p.t-maly, .wariant > p.t-maly { font-size: var(--fk-font-tresc); line-height: 1.55; color: var(--fk-tekst-naglowek); text-wrap: pretty; }
   @media (max-width: 1023.98px) {
     .kolumny { grid-template-columns: 1fr; }
   }

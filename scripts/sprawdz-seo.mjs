@@ -82,7 +82,7 @@ for (const f of pliki) {
   for (const [, poziom, naglowek, nastepny, reszta] of poNaglowku) {
     const tytulN = tekst(naglowek);
     if (poziom !== '1' && !tytulN.endsWith('?')) continue;
-    if (poziom === '1' && /polityka|dostepnosc/.test(f)) continue; // dokumenty prawne mają własny układ
+    if (poziom === '1' && /polityka|dostepnosc|regulamin/.test(f)) continue; // dokumenty prawne mają własny układ
     if (!nastepny || nastepny.toLowerCase() !== '<p') { uwaga(`pod „${tytulN.slice(0, 50)}” pierwszy element to nie akapit z odpowiedzią`); continue; }
     const akapit = tekst((reszta.match(/^[^>]*>([\s\S]*?)<\/p>/) || ['', ''])[1]);
     const zdanie = akapit.split(/(?<=[.!?])\s/)[0];
@@ -90,7 +90,7 @@ for (const f of pliki) {
   }
   if (!noindex && !jest404) {
     const pytania = [...main.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/gi)].filter((m) => tekst(m[1]).endsWith('?')).length;
-    if (pytania === 0 && !/polityka|dostepnosc/.test(f)) uwaga('żaden śródtytuł nie jest pytaniem klienta (technika nr 2: dopasowanie do pytań)');
+    if (pytania === 0 && !/polityka|dostepnosc|regulamin/.test(f)) uwaga('żaden śródtytuł nie jest pytaniem klienta (technika nr 2: dopasowanie do pytań)');
   }
 
   const slowa = tekst(h.replace(/<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>|<nav[\s\S]*?<\/nav>/gi, '')).split(' ').length;

@@ -1,0 +1,16 @@
+---
+// Strony dokumentów prawnych: treść z CMS (kolekcja dokumenty), H1 = tytuł, rozdziały = H2.
+// Regulamin (Kacper 01.12): szkic wg art. 8 ust. 3 u.ś.u.d.e. i układu z repozytorium Lex-Machina; do weryfikacji przed publikacją.
+import Uklad from '../layouts/Uklad.astro';
+import Aktualizacja from '../components/seo/Aktualizacja.astro';
+import { getEntry, render } from 'astro:content';
+const dok = (await getEntry('dokumenty', 'regulamin'))!;
+const { Content } = await render(dok);
+---
+<Uklad strona="regulamin" nazwaStrony={dok.data.tytul} okruszki={[{ nazwa: 'Strona główna', url: '/' }, { nazwa: dok.data.tytul, url: '/regulamin' }]}>
+  <article class="dokument">
+    <h1>{dok.data.tytul}</h1>
+    <Aktualizacja strona="regulamin" />
+    <Content />
+  </article>
+</Uklad>
