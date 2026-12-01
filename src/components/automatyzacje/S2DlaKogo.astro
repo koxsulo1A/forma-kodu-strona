@@ -26,5 +26,11 @@ const { t } = Astro.props;
   .naglowek { display: grid; gap: 12px; max-width: 760px; }
   .sytuacje { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .sytuacje li { display: grid; gap: 12px; align-content: start; min-height: 155px; padding: 28px; } /* Figma 203:352: karty to wycięcia w białej bazie (Kacper 25.11) */
+  /* Komputer: dwie pierwsze sytuacje duże, cztery mniejsze pod nimi (wariant 3 z impeccable live, 01.12). */
+  @media (min-width: 1024px) {
+    .sytuacje { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .sytuacje li:nth-child(-n+2) { grid-column: span 2; padding: 48px 40px; }
+    .sytuacje li:nth-child(-n+2) h3 { font-size: var(--fk-font-h3); }
+  }
   @media (max-width: 1023.98px) { .sytuacje li { padding: 24px 20px; min-height: 0; } }
 </style>

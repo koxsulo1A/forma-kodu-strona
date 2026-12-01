@@ -5,7 +5,7 @@
 // - „Akceptuję” i „Odrzucam” na pierwszym ekranie, ten sam wygląd i wielkość (odmowa tak łatwa jak zgoda: art. 7 ust. 3 RODO, wytyczne EROD 03/2022).
 // - Pokazujemy tylko kategorie, których naprawdę używamy: niezbędne, analityczne (gdy jest GA4) i treści zewnętrzne
 //   (gdy jest widżet opinii Trustpilot/Google, decyzja 24.11 wariant B). Reklamowe sygnały (ad_*) zawsze „denied”.
-// - Po każdej zmianie wyboru wysyłamy zdarzenie `fk-zgody` (detail = zapis); komponent OpinieWidzety ładuje widżet dopiero po zgodzie.
+// - Po każdej zmianie wyboru wysyłamy zdarzenie `fk-zgody` (detail = zapis); (Od 01.12 opinie są częścią strony i nie ładują widżetów.)
 // - Wybór pamiętany w localStorage `fk-zgody` (zapis konieczny do działania okienka, bez zgody: art. 399 ust. 3 PKE).
 //   Ponowne pytanie po 180 dniach albo po zmianie wersji tekstu (WERSJA). [Ocena: CNIL zaleca 6 miesięcy; polskie prawo nie podaje liczby]
 // - Wycofanie zgody: przycisk „Ustawienia cookies” w stopce (atrybut data-otworz-zgody) → usunięcie cookies _ga* i przeładowanie.
@@ -143,7 +143,7 @@ const WERSJA = '2'; // 2 = dodana kategoria „treści zewnętrzne” (24.11): w
   }
 
   document.querySelectorAll('[data-otworz-zgody]').forEach((b) => b.addEventListener('click', pokaz));
-  // Przycisk „Pokaż opinie” w OpinieWidzety otwiera to okienko.
+  // Przycisk „Pokaż opinie” (dawny segment z widżetami) otwiera to okienko.
   document.addEventListener('fk-zgody-otworz', pokaz);
 </script>
 

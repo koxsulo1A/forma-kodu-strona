@@ -16,7 +16,7 @@
     "etykieta": "Kategorie pilotaży",
     "naglowek": "Wybierz kategorię",
     "lead": "Każda kategoria z naborem ma 3 miejsca. Przy każdej widzisz, ile zostało. Nie wiesz, która pasuje? Opisz potrzebę w formularzu, a dobierzemy ją razem.",
-    "plakietka": "przykładowy stan miejsc",
+    "plakietka": "",
     "kategorie": [
       { "nazwa": "Strony", "opis": "Strona dopasowana do Twojej firmy: wizytówka, landing albo strona firmowa.", "status": "nabór", "wolne": 3, "miejsca": 3, "notka_wkrotce": "" },
       { "nazwa": "Sklepy", "opis": "Sklep z produktami, koszykiem i płatnością, w zakresie ustalonym przed startem.", "status": "nabór", "wolne": 2, "miejsca": 3, "notka_wkrotce": "" },

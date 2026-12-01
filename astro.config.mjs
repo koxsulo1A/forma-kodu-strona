@@ -8,6 +8,11 @@ import cloudflare from '@astrojs/cloudflare';
 import node from '@astrojs/node';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { wstawZmienne } from './src/lib/zmienne.mjs';
+import { loadEnv } from 'vite';
+
+// Sentry (Kacper 01.12): adres odbiorcy błędów trafia do CSP tylko wtedy, gdy ustawiono PUBLIC_SENTRY_DSN.
+const SENTRY_DSN = process.env.PUBLIC_SENTRY_DSN || loadEnv('production', process.cwd(), 'PUBLIC_').PUBLIC_SENTRY_DSN;
+const SENTRY_HOST = SENTRY_DSN ? ` ${new URL(SENTRY_DSN).origin}` : '';
 
 // lastmod w sitemap = pole „aktualizacja” z CMS (zasada stała 13), nie data budowania.
 const lastmod = Object.fromEntries(
@@ -66,7 +71,7 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.trustpilot.com",
-        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+        `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com${SENTRY_HOST}`,
         "font-src 'self'",
         // Widżet opinii Trustpilot (decyzja 24.11, wariant B), ładowany dopiero po zgodzie na treści zewnętrzne.
         "frame-src 'self' https://widget.trustpilot.com",

@@ -1,0 +1,15 @@
+{
+  "adres": "/regulamin",
+  "seo_tytul": "Regulamin strony",
+  "seo_opis": "Zasady korzystania ze strony Forma Kodu i usług świadczonych przez nią drogą elektroniczną.",
+  "intencja": "",
+  "og_obraz": "/og/domyslny.png",
+  "og_obraz_alt": "Regulamin",
+  "noindex": false,
+  "canonical": "",
+  "aktualizacja": "{{data_publikacji}}",
+  "schema": [
+    "WebPage",
+    "BreadcrumbList"
+  ]
+}

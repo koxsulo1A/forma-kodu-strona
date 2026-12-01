@@ -9,8 +9,8 @@ const wsk = `${id}-wskaznik`;
 <section class="badania baza segment" id={id} data-segment="Dane z badań" aria-labelledby={`${id}-h`}>
   <div class="kontener badania-wnetrze">
     <header class="naglowek">
-      <h2 id={`${id}-h`} class="t-h2 naglowkowy">{t.naglowek}</h2>
-      {t.lead && <p class="t-tresc-l">{t.lead}</p>}
+      <h2 id={`${id}-h`} class="t-h2 naglowkowy h-waga">{t.naglowek.split(' ').slice(0, -2).join(' ')} <span class="mocne">{t.naglowek.split(' ').slice(-2).join(' ')}</span></h2>
+      {t.lead && <p class="t-tresc-l"><span class="pierwsze">{t.lead.split('. ')[0]}{t.lead.includes('. ') ? '.' : ''}</span> <span class="reszta">{t.lead.split('. ').slice(1).join('. ')}</span></p>}
     </header>
     <ul role="list" class="liczby swipe" data-swipe={wsk} data-kolumny={t.liczby.length}>
       {t.liczby.map((l: any) => (
@@ -43,6 +43,9 @@ const wsk = `${id}-wskaznik`;
   .badania { padding-block: clamp(48px, 5vw, 70px); }
   .badania-wnetrze { display: grid; gap: 32px; }
   .naglowek { display: grid; gap: 12px; max-width: 760px; }
+  /* H2 jak H1 na stronie głównej: lekka całość, ciężar na dwóch ostatnich słowach (wariant 1 z impeccable live, 01.12). */
+  .h-waga { font-size: calc(var(--fk-font-h2) * 1.12); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
+  .h-waga .mocne { font-weight: 800; }
   /* Liczba kolumn przez data-kolumny, nie inline style: CSP strony blokuje atrybut style (na podglądzie wychodziło 3 + 1). */
   .liczby { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .liczby[data-kolumny='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -51,10 +54,18 @@ const wsk = `${id}-wskaznik`;
   .liczby li, .wnioski li { position: relative; }
   .liczby li { display: grid; gap: 10px; align-content: start; padding: 28px; }
   .wartosc { color: var(--fk-akcent); margin: 0; }
-  .porownanie { color: var(--fk-tekst-naglowek); }
   .zrodlo { color: var(--fk-tekst-pomocniczy); margin-top: auto; }
   .zrodlo a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .wnioski { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 32px; padding: 0; margin: 0; list-style: none; }
   .wnioski li { display: grid; gap: 6px; align-content: start; padding-left: 16px; border-left: 3px solid var(--fk-akcent); }
+  /* Typografia sekcji: najmocniej zdania pod liczbami, większy wstęp i wnioski (wariant 3 z impeccable live, 01.12). */
+  .naglowek .t-tresc-l { font-size: var(--fk-font-h4); line-height: 1.45; max-width: 36em; }
+  /* Wstęp: pierwsze zdanie większe, reszta mniejsza pod spodem (wariant 3 z impeccable live, 01.12). */
+  .naglowek .pierwsze { display: block; text-wrap: balance; }
+  .naglowek .reszta { display: block; margin-top: 8px; font-size: var(--fk-font-tresc); color: var(--fk-tekst-pomocniczy); }
+  .liczby .wartosc { font-size: var(--fk-font-liczba-m); }
+  .liczby .t-tresc { font-size: var(--fk-font-h4); font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; color: var(--fk-tekst-naglowek); text-wrap: balance; }
+  .liczby .porownanie { font-weight: 400; color: var(--fk-tekst-pomocniczy); }
+  .wnioski .t-tresc { font-size: var(--fk-font-tresc-l); line-height: 1.55; text-wrap: pretty; }
   @media (max-width: 1023.98px) { .liczby li { padding: 24px 20px; } }
 </style>

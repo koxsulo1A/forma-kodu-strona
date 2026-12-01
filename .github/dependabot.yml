@@ -1,0 +1,14 @@
+# Dependabot (Kacper 01.12): co tydzień proponuje aktualizacje bibliotek jako pull requesty. Nic nie scala sam.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Warsaw
+    open-pull-requests-limit: 5
+    groups:
+      # Drobne aktualizacje razem w jednym pull requeście, większe (major) osobno.
+      drobne:
+        update-types: [minor, patch]

@@ -28,21 +28,22 @@
     "audyt:ci": "unlighthouse-ci"
   },
   "dependencies": {
-    "astro": "7.4.13",
+    "@astrojs/cloudflare": "14.4.9",
+    "@astrojs/node": "11.1.14",
     "@astrojs/react": "7.1.9",
     "@astrojs/sitemap": "3.7.6",
-    "@astrojs/node": "11.1.14",
-    "@astrojs/cloudflare": "14.4.9",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "motion": "14.14.0",
+    "@keystatic/astro": "6.0.0",
     "@keystatic/core": "0.6.10",
-    "@keystatic/astro": "6.0.0"
+    "@sentry/browser": "11.21.0",
+    "astro": "7.4.13",
+    "motion": "14.14.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "schema-dts": "2.1.0",
-    "turndown": "7.2.0",
     "tsx": "latest",
+    "turndown": "7.2.0",
     "typescript": "5.9.3",
     "unlighthouse": "0.20.0",
     "wrangler": "4.168.0"

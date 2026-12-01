@@ -1,6 +1,6 @@
 ---
 // 30 S6 Lejek (Figma 239:310, wariant D): nagłówek, podnagłówek, wiersz „7,5%” z obserwacją, cztery słupki obok siebie wyrównane do dołu
-// (liczba mono nad słupkiem, nazwa pod nim), kolory od jasnego fioletu do akcentu. Wysokość słupków orientacyjna, nie w skali.
+// (liczba mono u góry bloku, nazwa na dole w środku; wariant 2 z impeccable live, 01.12), kolory od jasnego fioletu do akcentu. Wysokość słupków orientacyjna, nie w skali.
 // Ruch (Figma 513:1038): segment przypięty; na starcie nagłówek i słupek „12 000”, każdy odcinek przewijania dokłada kolejny słupek
 // (rośnie 0,4 s), przy ostatnim po 0,3 s pojawia się „7,5%” z obserwacją (ruch.ts, krokiPrzypiete). Bez JS / „ogranicz ruch”: wszystko widać.
 // Wysokości i kolory w klasach poz0–poz3 (nie w0–w3: .w1 to globalne wycięcie W1) (CSP blokuje atrybut style). Telefon: słupki poziome jeden pod drugim.
@@ -42,11 +42,17 @@ const ostatni = t.etapy.length - 1;
   .wskaznik { flex: none; font-size: clamp(44px, 4.45vw, 64px); font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; color: var(--fk-akcent); }
   .obserwacja { font-size: 19px; line-height: 1.55; color: var(--fk-tekst-naglowek); }
   .slupki { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: end; margin: 0; padding: 0; list-style: none; }
-  .slupki li { display: grid; gap: 12px; }
-  .liczba { font-family: var(--fk-rodzina-mono); font-weight: 500; font-size: 40px; line-height: 1.1; letter-spacing: -0.05em; }
-  .slupek { display: block; height: var(--wys); border-radius: 12px; background: var(--kolor); transform-origin: bottom; }
-  .nazwa { font-size: 17px; line-height: 1.55; color: var(--fk-tekst); }
-  .poz0 { --wys: 320px; --kolor: #ead9f0; } .poz1 { --wys: 230px; --kolor: #b9a3e4; } .poz2 { --wys: 150px; --kolor: #876ed8; } .poz3 { --wys: 80px; --kolor: var(--fk-akcent); }
+  /* Blok: słupek, liczba i nazwa leżą w tej samej komórce siatki. */
+  .slupki li { display: grid; transition: translate 250ms var(--fk-krzywa-wejscie), filter 250ms; }
+  .slupki li:hover { translate: 0 -6px; filter: brightness(1.08); }
+  .slupki li > * { grid-area: 1 / 1; }
+  .liczba { align-self: start; z-index: 1; padding: 20px 22px; font-family: var(--fk-rodzina-mono); font-weight: 500; font-size: 48px; line-height: 1.1; letter-spacing: -0.05em; }
+  .slupek { display: block; height: var(--wys); border-radius: 16px; background: var(--kolor); transform-origin: bottom; }
+  .nazwa { align-self: end; z-index: 1; padding: 0 22px 20px; font-size: 17px; font-weight: 600; line-height: 1.55; }
+  .poz0, .poz1 { color: var(--fk-tekst-naglowek); }
+  .poz2, .poz3 { color: var(--fk-tekst-na-akcencie); }
+  .slupki li > .liczba { color: inherit; }
+  .poz0 { --wys: 340px; --kolor: #ead9f0; } .poz1 { --wys: 270px; --kolor: #b9a3e4; } .poz2 { --wys: 210px; --kolor: color-mix(in srgb, #876ed8 60%, var(--fk-akcent)); } .poz3 { --wys: 160px; --kolor: var(--fk-akcent); }
   :global([data-theme='dark']) .poz0 { --kolor: #4a3d6e; } :global([data-theme='dark']) .poz1 { --kolor: #6450a8; }
   .uwaga { margin-top: 0; }
   /* Ruch: czekający słupek ma wysokość 0 (scaleY), liczba i nazwa są ukryte; „7,5%” wchodzi 0,3 s po ostatnim słupku. */
@@ -56,14 +62,16 @@ const ostatni = t.etapy.length - 1;
   .slupki li:global(.czeka) :is(.liczba, .nazwa) { opacity: 0; transform: translate3d(0, 12px, 0); }
   .wniosek:global(.czeka) { opacity: 0; transform: translate3d(0, 12px, 0); }
   .wniosek:not(:global(.czeka)) { transition-delay: 300ms; }
+  @media (prefers-reduced-motion: reduce) { .slupki li { transition: none; } }
   @media (max-width: 1023.98px) {
     .wniosek { flex-direction: column; align-items: flex-start; gap: 8px; }
     .obserwacja { font-size: 17px; }
     .slupki { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .slupki li { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 12px; row-gap: 6px; }
-    .liczba { font-size: 28px; }
-    .slupek { grid-column: 1 / -1; grid-row: 2; height: 14px; width: calc(var(--wys) / 3.2); max-width: 100%; border-radius: var(--radius-pill); }
-    .poz0 .slupek { width: 100%; } .poz1 .slupek { width: 72%; } .poz2 .slupek { width: 47%; } .poz3 .slupek { width: 25%; }
-    .nazwa { font-size: 16px; }
+    /* Telefon: poziomy pas z liczbą w środku, nazwa pod pasem. */
+    .slupki li { row-gap: 6px; }
+    .slupki li > .slupek { grid-area: 1 / 1; height: 56px; border-radius: 12px; }
+    .liczba { align-self: center; justify-self: start; padding: 0 0 0 14px; font-size: 28px; }
+    .slupki li > .nazwa { grid-area: 2 / 1; align-self: start; padding: 0; font-size: 16px; font-weight: 400; color: var(--fk-tekst); }
+    .poz0 .slupek { width: 100%; } .poz1 .slupek { width: 72%; } .poz2 .slupek { width: 47%; } .poz3 .slupek { width: 28%; }
   }
 </style>

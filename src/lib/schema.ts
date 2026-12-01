@@ -9,7 +9,7 @@ import type {
   ImageObject, OrganizationLeaf, PriceSpecification, ProfessionalServiceLeaf, Question, Service, Thing, WebPageLeaf, WebSite,
 } from 'schema-dts';
 
-type Strona = 'glowna' | 'strony-internetowe' | 'automatyzacje' | 'analiza-seo-geo' | 'realizacje' | 'pilotaze' | 'polityka-prywatnosci' | 'dostepnosc' | 'kontakt';
+type Strona = 'glowna' | 'strony-internetowe' | 'automatyzacje' | 'analiza-seo-geo' | 'realizacje' | 'pilotaze' | 'polityka-prywatnosci' | 'dostepnosc' | 'regulamin' | 'kontakt';
 
 export type Podstrona = {
   // Strona generowana z wpisu kolekcji (np. realizacja 31b): nadpisuje tytuł, opis, obraz i datę z src/content/seo/<strona>.json.

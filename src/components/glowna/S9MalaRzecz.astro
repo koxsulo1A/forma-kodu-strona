@@ -29,7 +29,7 @@ const { t } = Astro.props;
 
 <style>
   .s9 { padding-block: clamp(32px, 4vw, 48px); }
-  .s9-wnetrze { display: grid; gap: 48px; padding: clamp(40px, 5vw, 77px) clamp(20px, 3vw, 48px) 38px; border-radius: var(--radius-24); width: min(100% - 2 * var(--fk-margines), 1392px); }
+  .s9-wnetrze { display: grid; gap: 48px; padding: clamp(40px, 5vw, 77px) clamp(20px, 3vw, 48px) 38px; border-radius: var(--radius-24); width: min(100% - 2 * var(--fk-margines), var(--fk-szerokosc)); }
   .s9-naglowek { display: grid; gap: 20px; max-width: var(--fk-szerokosc); margin-inline: auto; width: 100%; }
   .schody { display: grid; grid-template-columns: 272fr 212fr 212fr 212fr 228fr; gap: 16px; align-items: end; max-width: var(--fk-szerokosc); margin-inline: auto; width: 100%; }
   .stopien { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 28px; border-radius: var(--radius-card); background: var(--fk-grad-s9); color: var(--fk-tekst-na-akcencie); }
@@ -37,6 +37,31 @@ const { t } = Astro.props;
   .stopien[data-st='4'] { min-height: 396px; } .stopien[data-st='5'] { min-height: 428px; }
   .gora { display: grid; gap: 8px; }
   .dol { display: grid; gap: 20px; justify-items: start; }
+  /* Szerokość jak inne sekcje, na komputerze bez ramki; schody zostają (wariant 3 z impeccable live, gęstość 0,9; 01.12). */
+  @media (min-width: 1024px) {
+    .s9 .s9-wnetrze.wyciecie.w1.w1.w1.w1 { border: 0; padding-inline: 0; background: none; box-shadow: none; }
+    .schody { gap: 14.4px; }
+  }
+  /* Jeden ciągły gradient przez wszystkie stopnie (wariant 1 z impeccable live, natężenie 1; 01.12).
+     Każdy stopień pokazuje swój wycinek tła o szerokości całych schodów (100cqw), przesunięty o --x
+     (suma proporcji kolumn 272/212/212/212/228 i odstępy 14,4 px). Zmiana kolumn wymaga zmiany --x. */
+  @media (min-width: 1024px) {
+    .schody { container-type: inline-size; }
+    .stopien[data-st='1'] { --x: calc((100cqw - 57.6px) * 0 / 1136 + 0.0px); }
+    .stopien[data-st='2'] { --x: calc((100cqw - 57.6px) * 272 / 1136 + 14.4px); }
+    .stopien[data-st='3'] { --x: calc((100cqw - 57.6px) * 484 / 1136 + 28.8px); }
+    .stopien[data-st='4'] { --x: calc((100cqw - 57.6px) * 696 / 1136 + 43.2px); }
+    .stopien[data-st='5'] { --x: calc((100cqw - 57.6px) * 908 / 1136 + 57.6px); }
+    .stopien[data-st] { background: linear-gradient(90deg, var(--fk-panel-czern), var(--fk-przelamanie) 50%, var(--fk-krok-koncowy)) no-repeat calc(-1 * var(--x)) bottom / 100cqw 100%; background-origin: border-box; background-color: var(--fk-panel-czern); }
+  }
+  /* Telefon: stopnie jeden pod drugim, ten sam gradient biegnie z góry na dół. */
+  @media (max-width: 1023.98px) {
+    .stopien[data-st='1'] { background: linear-gradient(180deg, color-mix(in srgb, var(--fk-panel-czern) 100%, var(--fk-przelamanie)), color-mix(in srgb, var(--fk-panel-czern) 60%, var(--fk-przelamanie))); }
+    .stopien[data-st='2'] { background: linear-gradient(180deg, color-mix(in srgb, var(--fk-panel-czern) 60%, var(--fk-przelamanie)), color-mix(in srgb, var(--fk-panel-czern) 20%, var(--fk-przelamanie))); }
+    .stopien[data-st='3'] { background: linear-gradient(180deg, color-mix(in srgb, var(--fk-panel-czern) 20%, var(--fk-przelamanie)), color-mix(in srgb, var(--fk-przelamanie) 80%, var(--fk-krok-koncowy))); }
+    .stopien[data-st='4'] { background: linear-gradient(180deg, color-mix(in srgb, var(--fk-przelamanie) 80%, var(--fk-krok-koncowy)), color-mix(in srgb, var(--fk-przelamanie) 40%, var(--fk-krok-koncowy))); }
+    .stopien[data-st='5'] { background: linear-gradient(180deg, color-mix(in srgb, var(--fk-przelamanie) 40%, var(--fk-krok-koncowy)), color-mix(in srgb, var(--fk-przelamanie) 0%, var(--fk-krok-koncowy))); }
+  }
   @media (max-width: 1023.98px) {
     .schody { grid-template-columns: 1fr; gap: 12px; }
     .stopien[data-st] { min-height: 0; padding: 24px; }

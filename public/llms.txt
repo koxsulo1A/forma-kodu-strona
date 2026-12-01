@@ -28,6 +28,7 @@ Najważniejsze fakty:
 
 - [Polityka prywatności](https://formakodu.pl/polityka-prywatnosci.md)
 - [Dostępność](https://formakodu.pl/dostepnosc.md)
+- [Regulamin](https://formakodu.pl/regulamin.md)
 
 ## Optional
 

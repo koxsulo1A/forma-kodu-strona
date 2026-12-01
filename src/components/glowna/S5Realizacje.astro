@@ -1,6 +1,6 @@
 ---
 // 27 S5 Realizacje (wariant B: kafle z panelem). Projekty wskazane ręcznie w panelu (pole „realizacje”), dane z kolekcji Realizacje.
-// Wyróżniona realizacja ma panel rozwinięty pod pierwszym rzędem. Ostatni kafel to puste miejsce (bez wymyślonych realizacji).
+// Wyróżniona realizacja ma panel rozwinięty pod pierwszym rzędem. Bez pustych kafli i zrzutów zastępczych (Kacper 01.12).
 // Telefon: jedna karta swipe ze wskaźnikiem od 01, panel ukryty (kafel prowadzi do podstrony).
 // Telefon: pętla bez końca (data-petla, zasada mobile 28): kopie kafli dokłada strona.ts.
 import { realizacjeWybrane } from '../../lib/tresc';
@@ -12,7 +12,7 @@ const wyrozniona = lista.find((r) => r.entry.wyrozniona) ?? null;
 const status = (e: any) =>
   `${e.typ === 'projekt własny' ? 'Projekt własny' : e.typ === 'klient' ? 'Projekt klienta' : 'Przykład układu'}, ${e.status === 'w toku' ? 'w przygotowaniu' : 'zakończony'}`;
 const link = (r: any) => (r.entry.typ === 'przykład układu' ? null : `/realizacje/${r.slug}`);
-const kafle = lista.length + 1;
+const kafle = lista.length;
 ---
 <section class="s5 baza segment" id="realizacje" data-segment="S5 Realizacje" aria-labelledby="s5-h">
   <div class="kontener s5-wnetrze">
@@ -30,10 +30,6 @@ const kafle = lista.length + 1;
           </li>
           {i === 2 && wyrozniona && (
             <li class="panel" aria-labelledby="s5-panel-h">
-              <div class="zrzut">
-                <p class="t-etykieta">Miejsce na prawdziwy zrzut ekranu</p>
-                <p class="t-maly pomocniczy">Zrzut pokażemy, gdy powstanie działający prototyp. Do tego czasu nie rysujemy ekranu na niby.</p>
-              </div>
               <div class="panel-tresc">
                 <div class="panel-tytul">
                   <h3 id="s5-panel-h" class="t-h3 naglowkowy">{wyrozniona.entry.naglowek}</h3>
@@ -51,10 +47,6 @@ const kafle = lista.length + 1;
           )}
         </>
       ))}
-      <li class="kafel pusty">
-        <h3 class="t-h4 naglowkowy">Miejsce na kolejną realizację</h3>
-        <p class="t-maly">Pusto do pierwszego pilotażu. Pokażemy ją tylko za pisemną zgodą klienta.</p>
-      </li>
     </ul>
     <div class="wskaznik-swipe" id="s5-wskaznik" aria-hidden="true">
       <ol>{Array.from({ length: kafle }, (_, i) => <li aria-current={String(i === 0)}></li>)}</ol>
@@ -79,7 +71,7 @@ const kafle = lista.length + 1;
   .kafel-gora { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .oznaczenie { padding: 4px 12px; border-radius: var(--radius-pill); background: var(--fk-tlo-podniesione); color: var(--fk-akcent); }
   .pusty { background: transparent; border-color: var(--fk-obrys-kontrolka); }
-  .panel { grid-column: 1 / -1; display: grid; grid-template-columns: 560fr 654fr; gap: 40px; padding: 28px; border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); border: 1px solid var(--fk-obrys-kontrolka); }
+  .panel { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 28px; border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); border: 1px solid var(--fk-obrys-kontrolka); }
   .zrzut { min-height: 320px; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 0 24px; text-align: center; border-radius: var(--radius-control); background: var(--fk-tlo-podniesione); border: 1px solid var(--fk-obrys-kontrolka); }
   .panel-tresc { display: grid; gap: 12px; align-content: start; }
   .panel-tytul { display: flex; justify-content: space-between; align-items: center; gap: 16px; }

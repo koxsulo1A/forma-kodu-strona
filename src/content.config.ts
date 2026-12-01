@@ -122,13 +122,19 @@ const realizacje = defineCollection({
     }).refine((r) => r.typ === 'przykład układu' || r.zakres.length >= 2, { message: 'Zakres prac: co najmniej 2 pozycje (podstrona 31b)', path: ['zakres'] }),
 });
 
-// Opinie (decyzja 24.11, wariant B): tylko widżety; ustawienia w jednym pliku.
+// Opinie (Kacper 01.12): jeden komponent z opiniami Google i Trustpilot; tylko prawdziwe, wpisywane w panelu.
 const opinieUstawienia = defineCollection({
   loader: file('src/content/ustawienia/opinie.json', { parser: (t) => [{ id: 'opinie', ...JSON.parse(t) }] }),
   schema: z.object({
     pokaz_segment: z.boolean().default(false),
-    widzet_trustpilot: z.object({ business_unit_id: z.string().default(''), template_id: z.string().default('') }),
-    widzet_google: z.object({ dostawca: z.string().default(''), skrypt_url: z.string().default(''), klasa_elementu: z.string().default('') }),
+    opinie: z.array(z.object({
+      autor: z.string().min(1),
+      ocena: z.number().int().min(1).max(5),
+      tekst: z.string().min(1),
+      zrodlo: z.enum(['google', 'trustpilot']),
+      data: z.string().nullish(),
+      link: z.string().nullish(),
+    })).default([]),
   }),
 });
 

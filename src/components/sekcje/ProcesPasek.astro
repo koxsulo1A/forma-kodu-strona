@@ -2,7 +2,7 @@
 // Segment bazowy „Proces współpracy”, wariant D (Kacper 29.11, Figma: zestaw komponentów 705:2752, plansza animacji 702:2644).
 // Używany na stronie głównej (S7) i na Stronach internetowych (S13):
 // sześć etapów współpracy jako jeden pasek postępu. Każdy etap: numer, odcinek paska, nazwa, jedno zdanie.
-// Kolor odcinków gęstnieje w stronę publikacji, etap opcjonalny (opieka) ma odcinek przerywany.
+// Ciemna satyna, jeden gradient przez cały pasek, etap publikacji podświetlony, opieka z odcinkiem przerywanym.
 // Ruch: odcinki zapalają się od lewej, gdy segment przesuwa się w górę ekranu (przewijanie w górę cofa).
 // Bez JS albo przy „ogranicz ruch”: pełny pasek od razu. Telefon: pasek pionowy po lewej stronie listy.
 interface Etap { tytul: string; opis: string; opcjonalny?: boolean }
@@ -61,36 +61,61 @@ const dwa = (i: number) => String(i).padStart(2, '0');
   .proces-wnetrze { display: grid; gap: clamp(24px, 4vw, 48px); }
   .naglowek { display: grid; gap: 12px; max-width: 860px; }
   .naglowek p { margin: 0; }
-  /* Kacper 29.11: bez wycięcia w bazie, karta to zwykła ramka na tle segmentu. */
-  .karta { padding: 40px; border: 1px solid var(--fk-obrys); border-radius: 16px; background: var(--fk-tlo); }
-  .pasek { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-  .etap { display: grid; grid-template-areas: 'numer' 'odcinek' 'tytul' 'opis'; row-gap: 14px; align-content: start; }
-  .etap h3 { grid-area: tytul; margin: 0; }
-  .etap p { grid-area: opis; margin: -6px 0 0; }
-  .numer { grid-area: numer; color: var(--fk-zielen-przycisk); }
-  /* Odcinek = tor; wypełnienie = kolor etapu. Kolor gęstnieje w stronę publikacji (Figma: krycie 30 / 47,5 / 65 / 82,5 / 100%). */
-  .odcinek { grid-area: odcinek; display: block; height: 10px; border-radius: 5px; overflow: hidden; }
+  /* Ciemna satyna (wariant 2 z impeccable live, 01.12). */
+  .karta {
+    padding: 40px 20px; border-radius: 16px; box-shadow: var(--fk-cien-przycisk);
+    background: radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.1), transparent 55%), var(--fk-grad-czern);
+  }
+  .pasek { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .etap {
+    display: grid; grid-template-areas: 'numer' 'odcinek' 'tytul' 'opis'; row-gap: 14px; align-content: start;
+    padding: 14px 14px 18px; border: 1px solid transparent; border-radius: 12px; color: var(--fk-panel-czern-tekst);
+    transition: background-color 250ms, translate 250ms var(--fk-krzywa-wejscie);
+  }
+  .etap:hover { background-color: rgb(255 255 255 / 0.09); translate: 0 -6px; }
+  /* Piąty etap to publikacja. */
+  .etap:nth-child(5) { background: color-mix(in srgb, var(--fk-zielen-przycisk) 45%, transparent); border-color: rgb(255 255 255 / 0.2); }
+  .etap:nth-child(5):hover { background-color: color-mix(in srgb, var(--fk-zielen-przycisk) 65%, transparent); }
+  .etap h3 { grid-area: tytul; margin: 0; color: inherit; }
+  .etap p { grid-area: opis; margin: -6px 0 0; color: inherit; }
+  .numer { grid-area: numer; color: inherit; }
+  /* Odcinek = tor; wypełnienie = wycinek jednego gradientu ciągnącego się przez cały pasek. */
+  .odcinek { grid-area: odcinek; display: block; height: 16px; border-radius: 8px; overflow: hidden; }
   .wypelnienie {
-    display: block; width: 100%; height: 100%; background: var(--fk-zielen-przycisk);
+    display: block; width: 100%; height: 100%; filter: brightness(1.45);
     transform-origin: left center; transition: transform 450ms var(--fk-krzywa-wejscie);
   }
-  .etap:nth-child(1) .wypelnienie { opacity: 0.3; }
-  .etap:nth-child(2) .wypelnienie { opacity: 0.475; }
-  .etap:nth-child(3) .wypelnienie { opacity: 0.65; }
-  .etap:nth-child(4) .wypelnienie { opacity: 0.825; }
+  @media (min-width: 1024px) {
+    .pasek { container-type: inline-size; }
+    .etap .wypelnienie {
+      --od: 0;
+      background: linear-gradient(90deg, var(--fk-kafel-7-tlo), var(--fk-przelamanie) 40%, var(--fk-zielen-przycisk) 76%)
+        no-repeat calc((100cqw + 6px) * var(--od) / -6 - 15px) 0 / 100cqw 100%;
+    }
+    .etap:nth-child(2) .wypelnienie { --od: 1; }
+    .etap:nth-child(3) .wypelnienie { --od: 2; }
+    .etap:nth-child(4) .wypelnienie { --od: 3; }
+    .etap:nth-child(5) .wypelnienie { --od: 4; }
+    .etap:nth-child(6) .wypelnienie { --od: 5; }
+  }
   /* Etap opcjonalny (opieka): odcinek przerywany, bez wypełnienia. */
-  .opcja .odcinek { border: 1.5px dashed var(--fk-zielen-przycisk); transition: opacity 450ms var(--fk-krzywa-wejscie); }
+  .opcja .odcinek { border: 2px dashed rgb(255 255 255 / 0.55); transition: opacity 450ms var(--fk-krzywa-wejscie); }
   .opcja .wypelnienie { display: none; }
-  /* Ruch: niezapalony odcinek to pusty szary tor, zapalanie = wjazd koloru od lewej. */
-  .w-ruchu .etap:not(.opcja) .odcinek { background: var(--fk-obrys); }
+  /* Ruch: niezapalony odcinek to pusty ciemny tor, zapalanie = wjazd koloru od lewej. */
+  .w-ruchu .etap:not(.opcja) .odcinek { background: rgb(255 255 255 / 0.12); }
   .w-ruchu .etap:not(.zapalony) .wypelnienie { transform: scaleX(0); }
   .w-ruchu .opcja:not(.zapalony) .odcinek { opacity: 0.35; }
-  @media (prefers-reduced-motion: reduce) { .wypelnienie, .opcja .odcinek { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .etap, .wypelnienie, .opcja .odcinek { transition: none; } }
   @media (max-width: 1023.98px) {
-    .karta { padding: 24px 20px; }
+    .karta { padding: 14px 10px; }
     .pasek { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     /* Telefon (Figma 469:2534): pasek pionowy po lewej, numer obok nazwy, zdanie pod spodem. */
-    .etap { grid-template-columns: 8px auto minmax(0, 1fr); grid-template-areas: 'odcinek numer tytul' 'odcinek opis opis'; column-gap: 10px; row-gap: 4px; padding-bottom: 10px; }
+    .etap { grid-template-columns: 8px auto minmax(0, 1fr); grid-template-areas: 'odcinek numer tytul' 'odcinek opis opis'; column-gap: 10px; row-gap: 4px; padding: 10px 8px; }
+    .etap:nth-child(1) .wypelnienie { background: var(--fk-kafel-7-tlo); }
+    .etap:nth-child(2) .wypelnienie { background: color-mix(in srgb, var(--fk-kafel-7-tlo), var(--fk-przelamanie)); }
+    .etap:nth-child(3) .wypelnienie { background: var(--fk-przelamanie); }
+    .etap:nth-child(4) .wypelnienie { background: color-mix(in srgb, var(--fk-przelamanie), var(--fk-zielen-przycisk)); }
+    .etap:nth-child(5) .wypelnienie { background: var(--fk-zielen-przycisk); }
     .odcinek { width: 8px; height: auto; border-radius: 4px; margin-right: 6px; }
     .numer { align-self: center; }
     .etap p { margin: 0; }

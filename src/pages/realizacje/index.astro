@@ -11,7 +11,7 @@ import FaqKolumny from '../../components/sekcje/FaqKolumny.astro';
 
 const t = await trescStrony('strona-realizacje');
 if (!t) throw new Error('Brak treści strony: src/content/strony/realizacje.json');
-const wszystkie = await getCollection('realizacje');
+const wszystkie = (await getCollection('realizacje')).filter((r) => r.data.typ !== 'przykład układu'); // przykłady układu nie wchodzą na stronę (Kacper 01.12)
 // Kolejność: realizacje klientów → projekty własne → przykłady układu; w grupie najnowsze pierwsze (zaślepka [RRRR-MM] na końcu grupy).
 const waga = { klient: 0, 'projekt własny': 1, 'przykład układu': 2 } as const;
 const lista = wszystkie.sort((a, b) => waga[a.data.typ] - waga[b.data.typ] || b.data.data.replace('[', '0').localeCompare(a.data.data.replace('[', '0')));

@@ -15,8 +15,8 @@ import Pilotaze from '../../components/realizacje/Pilotaze.astro';
 import { trescStrony } from '../../lib/tresc';
 
 export async function getStaticPaths() {
-  const wszystkie = await getCollection('realizacje');
-  return wszystkie.filter((r) => r.data.typ !== 'przykład układu').map((r) => ({ params: { slug: r.id }, props: { r, wszystkie } }));
+  const wszystkie = (await getCollection('realizacje')).filter((r) => r.data.typ !== 'przykład układu');
+  return wszystkie.map((r) => ({ params: { slug: r.id }, props: { r, wszystkie } }));
 }
 interface Props { r: CollectionEntry<'realizacje'>; wszystkie: CollectionEntry<'realizacje'>[] }
 const { r, wszystkie } = Astro.props;
