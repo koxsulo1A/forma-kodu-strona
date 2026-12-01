@@ -43,9 +43,9 @@
   "devDependencies": {
     "schema-dts": "2.1.0",
     "tsx": "latest",
-    "turndown": "7.2.0",
+    "turndown": "7.2.5",
     "typescript": "5.9.3",
     "unlighthouse": "0.20.0",
-    "wrangler": "4.168.0"
+    "wrangler": "4.169.0"
   }
 }
