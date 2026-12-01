@@ -1,6 +1,6 @@
 ---
 tytul: "Regulamin strony"
-wersja: "0.1"
+wersja: "0.2"
 obowiazuje_od: "{{data_publikacji}}"
 data_przegladu: "{{data_publikacji}}"
 zatwierdzone_przez_prawnika: false
@@ -11,7 +11,8 @@ zatwierdzone_przez_prawnika: false
 Obowiązuje od: {{data_publikacji|slownie}}.
 
 ## 1. Kto prowadzi stronę
-Stronę {{nazwa_marki}} prowadzi {{nazwa_prawna}} (jednoosobowa działalność gospodarcza), {{adres}}, NIP: [numer NIP firmy].
+Stronę {{nazwa_marki}} prowadzi Kacper Przychodzień, który działa pod nazwą {{nazwa_prawna}}, {{adres}}.
+Jest to {{forma_prawna}}: działalność osoby fizycznej, która nie wymaga wpisu do CEIDG (art. 5 ustawy z 6 marca 2018 r. Prawo przedsiębiorców), dlatego nie ma numeru NIP ani REGON. Po rejestracji działalności uzupełnimy te dane w regulaminie.
 Kontakt: {{email}}.
 
 Regulamin określa zasady świadczenia usług drogą elektroniczną na tej stronie (art. 8 ustawy z 18 lipca 2002 r. o świadczeniu usług drogą elektroniczną).

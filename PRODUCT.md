@@ -150,7 +150,4 @@ Standard WCAG 2.2 AA. Obsługa klawiaturą bez własnych skrótów (strzałki pr
 4. Przegląd treści przez Fable 5.2 (effort High) w roli potencjalnego klienta, potem poprawki treści i segmentów.
 5. Komponent opinii, uzupełnione zaślepki, test na iPhonie, data publikacji (`npm run ustaw-date`) i „publikuj”.
 6. Dependabot (Kacper 01.12): zacznie działać po trafieniu `.github/dependabot.yml` na gałąź `main`. W GitHubie włączyć też „Dependabot alerts” i „security updates” (Settings → Advanced Security).
-7. Sentry (Kacper 01.12): założyć konto i projekt (region UE), wpisać DSN jako zmienną budowania `PUBLIC_SENTRY_DSN` w Cloudflare. Przed ustawieniem DSN dopisać do polityki prywatności:
-   - §2: „Błąd na stronie | adres IP, typ przeglądarki, adres podstrony, opis błędu | naprawa błędów | art. 6 ust. 1 lit. f RODO (nasz interes: działająca strona) | [okres z planu Sentry]”;
-   - §3: „Functional Software, Inc. (Sentry), dane w regionie UE: zbieranie informacji o błędach strony”;
-   - sprawdzić umowę powierzenia (DPA) i przekazywanie poza EOG; tekst do weryfikacji, to nie porada prawna.
+7. Sentry (Kacper 01.12): projekt w regionie UE, DSN jako zmienna budowania `PUBLIC_SENTRY_DSN` w Cloudflare (wpisuje Kacper). W ustawieniach projektu Sentry włączyć „Prevent Storing of IP Addresses” (polityka obiecuje, że IP nie jest zapisywany). Polityka prywatności 1.3 opisuje Sentry (§2, §3, §4, §8); tekst do przeglądu prawnika.

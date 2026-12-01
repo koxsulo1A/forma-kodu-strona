@@ -3,7 +3,7 @@
 // W treści (panel, JSON, Markdown) wpisujesz znacznik:
 //   {{data_publikacji}}          → 2026-12-01
 //   {{data_publikacji|slownie}}  → 1 grudnia 2026 (tylko dla dat RRRR-MM-DD)
-//   {{email}}, {{email_dane_osobowe}}, {{telefon}}, {{nazwa_marki}}, {{nazwa_prawna}}, {{adres}},
+//   {{email}}, {{email_dane_osobowe}}, {{telefon}}, {{nazwa_marki}}, {{nazwa_prawna}}, {{forma_prawna}}, {{adres}},
 //   {{czas_odpowiedzi}}, {{metoda_oceny}} → z „Dane firmy” (wbudowane, bez wpisu w Zmiennych)
 // Pusta wartość = zaślepka „[opis zmiennej]”: strona się buduje, a sprawdz-zaslepki blokuje publikację, dopóki jej nie uzupełnisz.
 // Nieznany klucz zatrzymuje budowanie (literówka w znaczniku nie może trafić na stronę).
@@ -28,6 +28,7 @@ export function zmienne() {
     ['telefon', f.telefon, 'telefon firmy'],
     ['nazwa_marki', f.nazwa_marki, 'nazwa marki'],
     ['nazwa_prawna', f.nazwa_prawna, 'pełna nazwa firmy'],
+    ['forma_prawna', f.forma_prawna, 'forma prawna, np. działalność nierejestrowana albo jednoosobowa działalność gospodarcza'],
     ['adres', adres, 'adres biura'],
     ['email_dane_osobowe', f.email_dane_osobowe, 'e-mail w sprawach danych osobowych'],
     ['czas_odpowiedzi', f.dostepnosc?.czas_odpowiedzi_dni, 'czas odpowiedzi w sprawie dostępności, np. 24 godzin'],

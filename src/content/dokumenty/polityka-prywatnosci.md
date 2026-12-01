@@ -1,6 +1,6 @@
 ---
 tytul: "Polityka prywatności"
-wersja: "1.2"
+wersja: "1.3"
 obowiazuje_od: "{{data_publikacji}}"
 data_przegladu: "{{data_publikacji}}"
 zatwierdzone_przez_prawnika: false
@@ -10,7 +10,7 @@ zatwierdzone_przez_prawnika: false
 Obowiązuje od: {{data_publikacji|slownie}}.
 
 ## 1. Kto jest administratorem
-{{nazwa_prawna}} (jednoosobowa działalność gospodarcza), {{adres}}.
+Kacper Przychodzień, który działa pod nazwą {{nazwa_prawna}} ({{forma_prawna}}: działalność osoby fizycznej bez wpisu do CEIDG, art. 5 ustawy Prawo przedsiębiorców), {{adres}}.
 Kontakt w sprawach danych: {{email_dane_osobowe}}, {{adres}}.
 Nie wyznaczyliśmy inspektora ochrony danych (IOD).
 
@@ -23,16 +23,18 @@ Nie wyznaczyliśmy inspektora ochrony danych (IOD).
 | Zawieramy umowę | dane z umowy i faktur | wykonanie umowy, rozliczenia | art. 6 ust. 1 lit. b i c RODO | przez czas umowy, a dokumenty księgowe 5 lat od końca roku, w którym minął termin płatności podatku |
 | Możliwe roszczenia | dane z korespondencji i umowy | ustalenie, dochodzenie i obrona roszczeń | art. 6 ust. 1 lit. f RODO (nasz interes: ochrona praw) | do przedawnienia roszczeń |
 | Odwiedzasz stronę | adres IP, data, typ przeglądarki w logach serwera | bezpieczeństwo i diagnostyka | art. 6 ust. 1 lit. f RODO (nasz interes: bezpieczna strona) | do 3 dni (logi Cloudflare Workers, plan bezpłatny) |
-| Zgadzasz się na analitykę w okienku cookies | identyfikator cookies, odwiedzone podstrony, przybliżona lokalizacja (kraj, miasto), typ urządzenia i przeglądarki, źródło wejścia | statystyki odwiedzin, żeby poprawiać stronę | art. 6 ust. 1 lit. a RODO (zgoda) i art. 399 Prawa komunikacji elektronicznej | [2 / 14] miesiące w Google Analytics; cookies do 2 lat albo do wycofania zgody |
-| Zgadzasz się na treści zewnętrzne i oglądasz opinie | adres IP, dane przeglądarki, cookies serwisu z opiniami | wyświetlenie opinii klientów z Trustpilot i Google | art. 6 ust. 1 lit. a RODO (zgoda) i art. 399 Prawa komunikacji elektronicznej | według zasad Trustpilot i [dostawcy widżetu Google]; zgodę wycofasz w „Ustawieniach cookies” |
+| Zgadzasz się na analitykę w okienku cookies | identyfikator cookies, odwiedzone podstrony, przybliżona lokalizacja (kraj, miasto), typ urządzenia i przeglądarki, źródło wejścia | statystyki odwiedzin, żeby poprawiać stronę | art. 6 ust. 1 lit. a RODO (zgoda) i art. 399 Prawa komunikacji elektronicznej | 2 miesiące w Google Analytics (ustawienie domyślne); cookies do 2 lat albo do wycofania zgody |
+| Na stronie wystąpi błąd | adres podstrony bez parametrów, opis błędu, typ i wersja przeglądarki i systemu; adres IP służy tylko do przesłania zgłoszenia i nie jest zapisywany | znalezienie i naprawa błędów strony | art. 6 ust. 1 lit. f RODO (nasz interes: działająca strona) | 30 dni (Sentry, plan bezpłatny) |
+| Zgodzisz się, żebyśmy pokazali Twoją opinię | imię albo podpis z serwisu, treść i ocena opinii, data, serwis (Google lub Trustpilot) | pokazanie opinii klientów na stronie | art. 6 ust. 1 lit. a RODO (zgoda) | do wycofania zgody; opinię usuniemy ze strony po wiadomości na {{email}} |
 
 ## 3. Komu przekazujemy dane
 - Cloudflare, Inc., USA: hosting strony, odbiór formularzy i ochrona przed atakami;
 - Brevo SAS, Francja: przekazanie zgłoszeń z formularzy na naszą skrzynkę e-mail, automatyczne potwierdzenie przyjęcia zgłoszenia, lista „Powiadom mnie” i wysyłka wiadomości o starcie usługi;
 - Apple Distribution International Ltd., Irlandia (iCloud+): skrzynka e-mail {{email}}, na którą trafiają zgłoszenia z formularzy;
 - Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlandia: Google Analytics 4, tylko jeśli zgodzisz się na analitykę;
-- Trustpilot A/S, Dania: widżet opinii, tylko jeśli zgodzisz się na treści zewnętrzne (Trustpilot przetwarza te dane jako osobny administrator, według własnej polityki prywatności);
-- [dostawca widżetu opinii Google: nazwa, kraj]: tylko jeśli zgodzisz się na treści zewnętrzne.
+- Functional Software, Inc. (Sentry), 45 Fremont Street, San Francisco, USA, z danymi przechowywanymi w regionie UE (Niemcy): zbieranie informacji o błędach strony.
+
+Opinie klientów wpisujemy na stronę sami, za zgodą autorów. Strona nie ładuje widżetów Google ani Trustpilot i nie przekazuje im Twoich danych.
 
 Podmioty te działają na podstawie umów powierzenia. Danych nie sprzedajemy.
 
@@ -41,6 +43,7 @@ Jeśli zgodzisz się na analitykę, dane z Google Analytics mogą trafić do Goo
 Podstawa: decyzja Komisji Europejskiej o adekwatności ochrony dla firm z listy
 EU-US Data Privacy Framework (Google LLC jest na tej liście) oraz standardowe klauzule umowne Google.
 Cloudflare, Inc. (USA) obsługuje ruch na stronie i formularze na tej samej podstawie: lista EU-US Data Privacy Framework i standardowe klauzule umowne.
+Functional Software, Inc. (Sentry, USA) przechowuje zgłoszenia błędów w regionie UE, ale jako firma z USA może mieć do nich dostęp; podstawa: lista EU-US Data Privacy Framework (Functional Software, Inc. jest na tej liście) i standardowe klauzule umowne.
 Kopię zabezpieczeń dostaniesz, pisząc na {{email}}.
 
 ## 5. Twoje prawa
@@ -62,8 +65,9 @@ Nie podejmujemy decyzji w sposób zautomatyzowany. Google Analytics tworzy zbior
 statystyki; nie łączymy ich z danymi z formularzy i nie używamy do reklam.
 
 ## 8. Cookies i pamięć przeglądarki
-Przy pierwszej wizycie pytamy w okienku, czy zgadzasz się na analitykę i na treści zewnętrzne (widżety opinii).
-Do czasu zgody strona nie ładuje żadnego kodu Google ani widżetów opinii; zamiast nich widzisz linki do naszych profili. Przyciski „Akceptuję” i „Odrzucam”
+Przy pierwszej wizycie pytamy w okienku, czy zgadzasz się na analitykę.
+Do czasu zgody strona nie ładuje żadnego kodu Google. Opinie klientów są częścią strony i nie ładują kodu ani cookies z zewnętrznych serwisów.
+Zgłaszanie błędów (Sentry) nie zapisuje cookies ani niczego w pamięci przeglądarki. Przyciski „Akceptuję” i „Odrzucam”
 są tak samo dostępne, a wybór zmienisz w każdej chwili przyciskiem „Ustawienia cookies” na dole strony.
 Fonty wczytujemy z naszego serwera.
 
@@ -75,17 +79,16 @@ Fonty wczytujemy z naszego serwera.
 | `fk-pilotaz-szkic` (pamięć przeglądarki) | my | szkic formularza pilotażu, gdy klikniesz „Zapisz formularz w przeglądarce”; do nas nic nie trafia | do wysłania formularza albo usunięcia przez Ciebie | nie: jak wyżej |
 | `_ga` (cookie) | Google Analytics | rozróżnienie odwiedzających | 2 lata | tak |
 | `_ga_` + ID usługi GA4 (cookie) | Google Analytics | zapamiętanie stanu sesji | 2 lata | tak |
-| [cookies widżetu Trustpilot: nazwy i czas, sprawdzić po wdrożeniu w narzędziach przeglądarki] | Trustpilot | wyświetlenie widżetu opinii | [czas] | tak (treści zewnętrzne) |
-| [cookies widżetu opinii Google: nazwy i czas] | [dostawca] | wyświetlenie widżetu opinii | [czas] | tak (treści zewnętrzne) |
 
 Zapisy bez zgody są konieczne do działania funkcji, którą sam włączasz (art. 399 ust. 3
-Prawa komunikacji elektronicznej). Cookies Google Analytics i widżetów opinii pojawiają się tylko po Twojej zgodzie;
+Prawa komunikacji elektronicznej). Cookies Google Analytics pojawiają się tylko po Twojej zgodzie;
 po jej wycofaniu usuwamy je z przeglądarki. Wszystko usuniesz też w ustawieniach przeglądarki.
 
 ## 9. Zmiany
 O istotnych zmianach poinformujemy na tej stronie. Poprzednie wersje prześlemy na prośbę wysłaną na {{email}}.
 Wersja 1.1: dodano Google Analytics, okienko zgód i zasady usługi „Powiadom mnie”.
 Wersja 1.2: dodano widżety opinii Trustpilot i Google (kategoria „treści zewnętrzne”).
+Wersja 1.3: widżety opinii zastąpione opiniami wpisywanymi przez nas za zgodą autorów; dodano zgłaszanie błędów (Sentry); uzupełniono dane administratora (działalność nierejestrowana).
 
 ## 10. Zasady usługi „Powiadom mnie” (regulamin)
 1. Usługodawca: administrator z §1.
