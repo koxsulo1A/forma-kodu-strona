@@ -120,7 +120,7 @@ components:
 
 ## Overview
 
-**Creative North Star: „Zeszyt inżyniera” (do potwierdzenia)**
+**Creative North Star: „Zeszyt inżyniera” (zatwierdzone: Kacper 01.12)**
 
 Hasło, którym sprawdza się każdy nowy segment: czy pasuje do porządnego zeszytu w kratkę z precyzyjnymi notatkami, a nie do błyszczącej reklamy. Neonowa poświata czy gradient na całym ekranie odpadają.
 
@@ -262,7 +262,7 @@ Telefon i e-mail zawsze wymagane, walidacja w skrypcie (`novalidate`), błędy p
 - Dane tylko prawdziwe. Bez opinii segment pokazuje stan pusty „Jeszcze nie mamy opinii klientów” i linki do profili.
 - Kierunek z 01.12 (Kacper): jeden komponent z opiniami Google i Trustpilot naraz, jedna linia kart w pętli bez końca, z tym samym zachowaniem co pozostałe taśmy, bez przełączania źródła. Karta: inicjał, gwiazdki, ocena liczbowa, pigułka źródła (szara Google, jasnozielona Trustpilot).
 - Pasek zaufania „★★★★★ 5,0 · 12 opinii · Tyle osób nam zaufało”: ocena, liczba i tekst to pola do podmiany; liczby w makiecie są ilustracyjne. Miejsce na stronie: do potwierdzenia.
-- Nazwy Google i Trustpilot są w makiecie tekstem; oficjalne logotypy tylko zgodnie z wytycznymi marek. Gwiazdki w zieleni palety (do potwierdzenia).
+- Nazwy Google i Trustpilot są w makiecie tekstem; oficjalne logotypy tylko zgodnie z wytycznymi marek. Gwiazdki żółte (Kacper 01.12), zmienna `alt6-biel-niebieski-fiolet/gwiazdki` (#F2B01A); ocena zawsze podana też liczbą.
 
 ### Ilustracje w segmentach
 Okno przeglądarki (Safari) z klikalnym terminem i „Zarezerwuj”, czat z gotowymi pytaniami i przewijaniem w środku (stała wysokość), wykres, terminal Mac (animacja przyspieszona o 30%, Kacper 25.11). Bez dopisków „przykład” czy „przykładowe dane”.
