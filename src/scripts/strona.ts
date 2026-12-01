@@ -228,6 +228,7 @@ document.querySelectorAll<HTMLFormElement>('[data-formularz]').forEach((f) => {
   pola.filter((p) => p.type === 'radio').forEach((p) => f.querySelectorAll(`input[name="${p.name}"]`).forEach((r) => r.addEventListener('change', () => { if (p.getAttribute('aria-invalid')) sprawdz(p); })));
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (f.getAttribute('aria-busy') === 'true') return; // blokada podwójnego wysłania
     const zle = pola.filter((p) => !sprawdz(p));
     if (zle.length) { zle[0].focus(); return; }
     bladWysylki.hidden = true;
@@ -239,7 +240,10 @@ document.querySelectorAll<HTMLFormElement>('[data-formularz]').forEach((f) => {
     const ruch = !ograniczRuch();
     wyslij.innerHTML = ruch ? 'Wysyłanie<span class="kropki" aria-hidden="true"><span>.</span><span>.</span><span>.</span><span>.</span></span>' : 'Wysyłanie…';
     try {
-      const odp = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      // Limit 20 s: wolne łącze albo zawieszony serwer kończy się komunikatem, a nie wiecznym „Wysyłanie…”.
+      const limit = new AbortController();
+      const stoper = setTimeout(() => limit.abort(), 20000);
+      const odp = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' }, signal: limit.signal }).finally(() => clearTimeout(stoper));
       if (!odp.ok) throw new Error(String(odp.status));
       const email = (f.querySelector('input[type=email]') as HTMLInputElement).value;
       if (f.dataset.szkic) { try { localStorage.removeItem(f.dataset.szkic); } catch { /* tryb prywatny */ } }

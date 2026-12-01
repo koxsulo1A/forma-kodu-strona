@@ -72,6 +72,7 @@ const pakiety = t.pakiety.map((p: any, i: number) => {
           <div>
             <dt class="t-maly">{k.nazwa}</dt>
             <dd class="t-h3 naglowkowy">{k.zakres}</dd>
+            {k.okres && <dd class="t-maly pomocniczy">{k.okres}</dd>}
           </div>
         ))}
       </dl>

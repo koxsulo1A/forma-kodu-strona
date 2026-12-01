@@ -349,13 +349,13 @@
       },
       {
         "etykieta": "Najwyższy pakiet w ofercie",
-        "nazwa": "Strona od A do Z",
+        "nazwa": "Strona od A do Z",
         "opis": "Całkowicie nowy motyw graficzny na WordPressie, napisany od zera, albo strona na Astro lub Next.js z wygodnym panelem treści.",
         "cena": "strony-internetowe-od-a-do-z",
         "podpis_ceny": "",
         "polecany": false,
         "zawiera": [
-          "nowy motyw WordPress od A do Z",
+          "nowy motyw WordPress od A do Z",
           "albo Astro lub Next.js z panelem treści",
           "projekt UI i UX całej strony",
           "optymalizacja kodu i szybkości przy każdej zmianie",
@@ -493,7 +493,7 @@
         "warianty": []
       },
       {
-        "nazwa": "Strona od A do Z",
+        "nazwa": "Strona od A do Z",
         "znacznik": "Najwyższy pakiet",
         "opis": "Dwie drogi do tej samej jakości: WordPress z motywem napisanym od zera albo strona w całości pisana w kodzie.",
         "warstwy": [],
@@ -630,7 +630,7 @@
         "uslugi": [
           {
             "nazwa": "Strony internetowe",
-            "opis": "Strona podstawowa, strona szyta na miarę albo strona od A do Z: WordPress z nowym motywem lub Astro i Next.js.",
+            "opis": "Strona podstawowa, strona szyta na miarę albo strona od A do Z: WordPress z nowym motywem lub Astro i Next.js.",
             "ograniczenie": "strona nie zapewnia ruchu ani zapytań; domena, hosting i opieka to osobne pozycje.",
             "ceny": [
               {
@@ -643,7 +643,7 @@
               },
               {
                 "cena": "strony-internetowe-od-a-do-z",
-                "za": "za stronę od A do Z"
+                "za": "za stronę od A do Z"
               }
             ],
             "status": "wycena po rozmowie"

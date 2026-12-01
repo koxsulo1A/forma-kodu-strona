@@ -10,6 +10,7 @@ const H = poziom;
 const firma = (await getEntry('firma', 'firma'))!.data;
 ---
 <form class="formularz" action="/api/kontakt" method="post" novalidate data-formularz aria-describedby={`${id}-klauzula`}>
+  <p class="t-maly pomocniczy">Wszystkie pola są wymagane.</p>
   <div class="pole">
     <label class="t-maly naglowkowy" for={`${id}-imie`}>Imię</label>
     <input id={`${id}-imie`} name="imie" type="text" autocomplete="given-name" placeholder="np. Anna" required maxlength="80" />
@@ -45,6 +46,10 @@ const firma = (await getEntry('firma', 'firma'))!.data;
   </div>
   <H class="t-h3" tabindex="-1" data-sukces-naglowek>Wiadomość dotarła</H>
   <p class="t-tresc">Odezwiemy się w ciągu 14 dni. Potwierdzenie wysłaliśmy na adres <strong data-sukces-email></strong>. Jeśli go nie widzisz, sprawdź folder spam.</p>
+  <ol class="t-tresc co-dalej">
+    <li>Czytamy Twój opis i odpisujemy z pytaniami albo propozycją rozmowy.</li>
+    <li>Po rozmowie dostajesz zakres i wycenę na piśmie, zanim cokolwiek zaczniemy.</li>
+  </ol>
 </div>
 
 <style>
@@ -62,6 +67,7 @@ const firma = (await getEntry('firma', 'firma'))!.data;
   .klauzula-wrap { color: var(--fk-tekst); }
   .komunikat-blad { padding: 10px 12px; border-radius: 6px; border-left: 3px solid var(--fk-blad); background: var(--fk-tlo-powierzchnia); color: var(--fk-tekst); }
   .formularz[aria-busy='true'] input, .formularz[aria-busy='true'] textarea { background: var(--fk-wylaczone-tlo); color: var(--fk-wylaczone-tekst); border-color: var(--fk-obrys); }
+  .co-dalej { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
   .sukces { display: grid; gap: 16px; justify-items: start; }
   .sukces-ikona { width: 48px; height: 48px; border-radius: 10px; display: grid; place-items: center; background: var(--fk-tlo-podniesione); color: var(--fk-sukces); }
 </style>
