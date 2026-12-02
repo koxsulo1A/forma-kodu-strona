@@ -1,0 +1,81 @@
+---
+// 36 S4 Pakiety i ceny (Figma 653:315): trzy bloki pakietów (kwota z cennika albo „wycena”), pod spodem koszty stałe sklepu. Telefon: bloki jeden pod drugim.
+import { cena, cenaTekst } from '../../lib/ceny.mjs';
+interface Props { t: any }
+const { t } = Astro.props;
+const pakiety = t.pakiety.map((p: any) => ({ ...p, kwota: p.cena ? cenaTekst(cena(p.cena)).replace(/ netto.*$/, '') : p.tekst_ceny }));
+---
+<section class="s4 baza segment" id="pakiety" data-segment="S4 Pakiety i ceny" aria-labelledby="s4-h">
+  <div class="kontener s4-wnetrze">
+    <header class="naglowek">
+      <div>
+        {t.etykieta && <p class="t-etykieta pomocniczy">{t.etykieta}</p>}
+        <h2 id="s4-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+        {t.lead && <p class="t-tresc pomocniczy">{t.lead}</p>}
+      </div>
+      {t.link_tekst && t.link_url && <a class="t-maly link" href={t.link_url}>{t.link_tekst} →</a>}
+    </header>
+    <ol role="list" class="pakiety">
+      {pakiety.map((p: any, i: number) => (
+        <li class:list={['pakiet', { glowny: i === 0 }]}>
+          <p class="t-etykieta etykieta"><span class="nr">{i + 1}</span> {p.etykieta}</p>
+          <h3 class="t-h3 naglowkowy">{p.nazwa}</h3>
+          <p class="t-tresc">{p.opis}</p>
+          <p class="cena">
+            {p.podpis_ceny && <span class="t-maly pomocniczy">{p.podpis_ceny}</span>}
+            <strong class="t-liczba-m kwota">{p.kwota}</strong>
+            {p.pod_cena && <span class="t-maly pomocniczy">{p.pod_cena}</span>}
+          </p>
+          {p.zawiera.length > 0 && (
+            <div class="zawiera">
+              <p class="t-etykieta pomocniczy">Co zawiera</p>
+              <ul role="list">{p.zawiera.map((z: string) => <li class="t-maly"><span aria-hidden="true">✓</span> {z}</li>)}</ul>
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+    {t.koszty.length > 0 && (
+      <div class="koszty wyciecie">
+        <h3 class="t-h4 naglowkowy">{t.koszty_naglowek}</h3>
+        <dl class="lista">
+          {t.koszty.map((k: any) => (
+            <div><dt class="t-maly pomocniczy">{k.nazwa}</dt><dd class="t-tresc-mocna naglowkowy">{k.kwota}</dd>{k.okres && <dd class="t-maly pomocniczy">{k.okres}</dd>}</div>
+          ))}
+        </dl>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .s4 { padding-block: clamp(32px, 4vw, 56px); }
+  .s4-wnetrze { display: grid; gap: 28px; }
+  .naglowek { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; }
+  .naglowek p, .naglowek h2 { margin: 0; }
+  .naglowek h2 { margin-block: 8px; }
+  .link { color: var(--fk-akcent); text-decoration: none; }
+  .link:is(:hover, :focus-visible) { text-decoration: underline; }
+  .pakiety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .pakiet { display: grid; gap: 12px; align-content: start; padding: 28px; border: 1px solid var(--fk-obrys); border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); }
+  .pakiet.glowny { border-color: var(--fk-akcent); }
+  .pakiet > * { margin: 0; }
+  .etykieta { display: flex; align-items: center; gap: 8px; color: var(--fk-akcent); }
+  .nr { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--fk-akcent); color: #fff; font-size: 12px; }
+  .cena { display: grid; gap: 2px; padding-block: 12px; border-block: 1px solid var(--fk-obrys); }
+  .kwota { color: var(--fk-tekst-naglowek); }
+  .zawiera { display: grid; gap: 8px; }
+  .zawiera ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .zawiera li span { color: var(--fk-sukces); font-weight: 700; }
+  .koszty { display: grid; gap: 16px; padding: 24px; background: var(--fk-tlo-powierzchnia); }
+  .koszty h3 { margin: 0; }
+  .lista { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; }
+  .lista > div { display: grid; gap: 4px; align-content: start; padding: 16px; border-radius: 12px; background: var(--fk-tlo); }
+  .lista dt, .lista dd { margin: 0; }
+  @media (max-width: 1023.98px) {
+    .pakiety { grid-template-columns: minmax(0, 1fr); }
+    .pakiet { padding: 20px; }
+    .koszty { padding: 20px; }
+    .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

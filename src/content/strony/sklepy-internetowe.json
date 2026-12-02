@@ -1,0 +1,291 @@
+{
+  "s1_hero": {
+    "h1_przed": "Sklep internetowy",
+    "cena": "sklepy-internetowe-prosty-sklep",
+    "h1_po": "netto",
+    "lead": "Katalog, koszyk, płatności online i wysyłka. Płacisz raz, za wykonanie.",
+    "cta_1": "Opisz swój sklep",
+    "cta_2": "Zobacz pakiety",
+    "uwaga": "Potrzebujesz tylko strony, bez sprzedaży? To osobna oferta: [Strony internetowe](/strony-internetowe).",
+    "tagi": [
+      "Zakres na piśmie",
+      "Adres testowy",
+      "Panel produktów"
+    ],
+    "produkt_kategoria": "Ceramika · ręcznie malowana",
+    "produkt_nazwa": "Kubek z pracowni, 350 ml",
+    "produkt_cena": "79 zł",
+    "produkt_warianty": [
+      "zielony",
+      "szary",
+      "biały"
+    ],
+    "produkt_dostawa": "Wysyłka w 2 dni robocze · płatność online",
+    "produkt_gosc": "Zamówienie bez zakładania konta"
+  },
+  "s2_dla_kogo": {
+    "etykieta": "Dla kogo",
+    "naglowek": "Kim jesteś?",
+    "lead": "Wybierz, a pokażemy, jak wygląda sklep dla Ciebie.",
+    "panel_naglowek": "W Twoim sklepie",
+    "opcje": [
+      {
+        "nazwa": "Pracownia lub rękodzieło",
+        "opis": "Sprzedajesz własne produkty i chcesz przyjmować zamówienia bez wiadomości prywatnych.",
+        "punkty": [
+          "Warianty: kolor, rozmiar, wzór",
+          "Zdjęcia i opis każdego produktu",
+          "Płatność online i wysyłka kurierem",
+          "Pakiet: Prosty sklep, od {{kwota:sklepy-internetowe-prosty-sklep}} zł netto"
+        ]
+      },
+      {
+        "nazwa": "Sklep stacjonarny",
+        "opis": "Masz sklep w mieście i chcesz sprzedawać także przez internet.",
+        "punkty": [
+          "Katalog produktów ze zdjęciami",
+          "Odbiór osobisty w punkcie",
+          "Płatność online i wysyłka kurierem",
+          "Pakiet: Prosty sklep, od {{kwota:sklepy-internetowe-prosty-sklep}} zł netto"
+        ]
+      },
+      {
+        "nazwa": "Usługi z przedpłatą",
+        "opis": "Sprzedajesz usługi lub pakiety i chcesz, żeby klient płacił z góry.",
+        "punkty": [
+          "Płatność online przy zamówieniu",
+          "Zamówienie bez zakładania konta",
+          "Panel zamówień ze statusami",
+          "Pakiet: Prosty sklep, od {{kwota:sklepy-internetowe-prosty-sklep}} zł netto"
+        ]
+      },
+      {
+        "nazwa": "Zmieniam platformę",
+        "opis": "Masz już sklep i chcesz go przenieść, niczego nie tracąc.",
+        "punkty": [
+          "Przeniesienie produktów i klientów",
+          "Przekierowanie starych adresów",
+          "Spis i diagnoza przed wyceną",
+          "Pakiet: Migracja sklepu, wycena po diagnozie"
+        ]
+      }
+    ]
+  },
+  "s3_zakres": {
+    "etykieta": "Zakres sklepu na start",
+    "naglowek": "Co dostajesz w prostym sklepie",
+    "lead": "Sześć elementów, bez których sklep nie przyjmie zamówienia. Dostajesz je w każdym sklepie jako standard, także w prostym. Wszystko sprawdzamy testowym zamówieniem przed publikacją.",
+    "punkty": [
+      {
+        "tytul": "Katalog z wariantami",
+        "opis": "Rozmiary, kolory i ceny wariantów, zdjęcia i opisy."
+      },
+      {
+        "tytul": "Koszyk bez zakładania konta",
+        "opis": "Klient kupuje jako gość."
+      },
+      {
+        "tytul": "Płatności online",
+        "opis": "Bramka wybrana razem z Tobą."
+      },
+      {
+        "tytul": "Kurier i odbiór w punkcie",
+        "opis": "Koszty dostawy według wagi lub kwoty."
+      },
+      {
+        "tytul": "Wersja na telefon",
+        "opis": "Od produktu po płatność na małym ekranie."
+      },
+      {
+        "tytul": "Panel produktów i zamówień",
+        "opis": "Sam dodajesz produkty i zmieniasz statusy."
+      }
+    ]
+  },
+  "s4a_poza": {
+    "etykieta": "Więcej niż prosty sklep",
+    "naglowek": "Sprzedajesz na Allegro, firmom albo masz już inny sklep?",
+    "lead": "Opisz, jak sprzedajesz dziś. Zakres i wycenę rozpisujemy na piśmie przed startem.",
+    "karty": [
+      {
+        "etykieta": "Wyszukiwarki AI",
+        "tytul": "Sklep, który asystenci AI potrafią przeczytać",
+        "opis": "Ustawiamy dane produktów (nazwa, cena, dostępność), opisy i plik dla robotów tak, by wyszukiwarki i asystenci AI mogli sklep znaleźć i poprawnie opisać. Miejsca w odpowiedziach AI nie obiecujemy."
+      },
+      {
+        "etykieta": "Allegro",
+        "tytul": "Własny sklep obok ofert na Allegro",
+        "opis": "Budujemy sklep, w którym klienci kupują także bezpośrednio u Ciebie, nie tylko na Allegro. Połączenie z kontem Allegro wyceniamy po rozmowie."
+      },
+      {
+        "etykieta": "Dla firm (B2B)",
+        "tytul": "Panel logowania dla klientów firmowych",
+        "opis": "Klient firmowy loguje się na swoje konto, składa zamówienia i widzi ich historię. Zakres panelu ustalamy z Tobą, cenę podajemy po rozmowie."
+      },
+      {
+        "etykieta": "Przeniesienie sklepu",
+        "tytul": "Zmieniasz platformę i nie chcesz nic stracić?",
+        "opis": "Produkty, klientów i adresy stron przenosimy na nową platformę. Stare adresy przekierowujemy, żeby klienci i wyszukiwarki trafiali do nowego sklepu. Cena po diagnozie."
+      }
+    ]
+  },
+  "s4_pakiety": {
+    "etykieta": "Pakiety i ceny",
+    "naglowek": "Wybierz zakres sklepu",
+    "lead": "Kwoty netto, jednorazowo. Koszty stałe po Twojej stronie są niżej.",
+    "link_tekst": "Pełny cennik wszystkich usług",
+    "link_url": "/cennik",
+    "pakiety": [
+      {
+        "etykieta": "Sklep na start",
+        "nazwa": "Prosty sklep internetowy",
+        "opis": "Gotowa platforma: katalog, koszyk, płatności i wysyłka.",
+        "podpis_ceny": "Cena Forma Kodu",
+        "cena": "sklepy-internetowe-prosty-sklep",
+        "tekst_ceny": "",
+        "pod_cena": "netto, jednorazowo",
+        "zawiera": [
+          "Katalog z wariantami",
+          "Koszyk bez zakładania konta",
+          "Płatności online",
+          "Kurier i odbiór w punkcie",
+          "Wersja na telefon",
+          "Panel produktów i zamówień"
+        ]
+      },
+      {
+        "etykieta": "Sklep rozbudowany",
+        "nazwa": "Sklep z integracjami",
+        "opis": "Sklep połączony z magazynem, księgowością albo hurtownią.",
+        "podpis_ceny": "Cena",
+        "cena": "",
+        "tekst_ceny": "wycena indywidualna",
+        "pod_cena": "po rozmowie o systemach, które trzeba połączyć",
+        "zawiera": []
+      },
+      {
+        "etykieta": "Zmiana platformy",
+        "nazwa": "Migracja sklepu",
+        "opis": "Przenosimy produkty, klientów i adresy na nową platformę.",
+        "podpis_ceny": "Cena",
+        "cena": "",
+        "tekst_ceny": "wycena po diagnozie",
+        "pod_cena": "po spisie produktów, klientów i adresów",
+        "zawiera": []
+      }
+    ],
+    "koszty_naglowek": "Koszty stałe po Twojej stronie",
+    "koszty": [
+      {
+        "nazwa": "Domena",
+        "kwota": "{{koszt_domena_zakres}}",
+        "okres": "rocznie"
+      },
+      {
+        "nazwa": "Hosting",
+        "kwota": "{{koszt_hosting_zakres}}",
+        "okres": "rocznie"
+      },
+      {
+        "nazwa": "SSL",
+        "kwota": "{{koszt_ssl_zakres}}",
+        "okres": "rocznie"
+      },
+      {
+        "nazwa": "Prowizje płatności",
+        "kwota": "zależne od operatora",
+        "okres": "od każdej transakcji"
+      },
+      {
+        "nazwa": "Licencje i wtyczki",
+        "kwota": "{{koszt_licencje_zakres}}",
+        "okres": "zmienne"
+      }
+    ]
+  },
+  "s4b_proces": {
+    "naglowek": "Sześć etapów współpracy",
+    "lead": "Od pierwszej rozmowy do publikacji. Opieka po starcie jest dla chętnych.",
+    "etapy": [
+      {
+        "tytul": "Rozmowa i wycena",
+        "opis": "Poznajemy potrzeby i budżet, dobieramy zakres i podajemy cenę.",
+        "opcjonalny": false
+      },
+      {
+        "tytul": "Makieta i szkic",
+        "opis": "Pokazujemy układ i wygląd sklepu, zanim zaczniemy budowę.",
+        "opcjonalny": false
+      },
+      {
+        "tytul": "Budowa sklepu",
+        "opis": "Budujemy stronę według zatwierdzonej makiety.",
+        "opcjonalny": false
+      },
+      {
+        "tytul": "Weryfikacja i testy",
+        "opis": "Sprawdzamy założenia, szybkość, dostępność i SEO.",
+        "opcjonalny": false
+      },
+      {
+        "tytul": "Publikacja",
+        "opis": "Podpinamy domenę i strona startuje.",
+        "opcjonalny": false
+      },
+      {
+        "tytul": "Opieka (opcjonalnie)",
+        "opis": "Aktualizacje i drobne zmiany, jeśli ich potrzebujesz.",
+        "opcjonalny": true
+      }
+    ]
+  },
+  "s6_pilotaz": {
+    "etykieta": "Darmowy pilotaż · Sklepy",
+    "naglowek": "Zbuduj z nami jeden z pierwszych sklepów",
+    "lead": "Nie płacisz za naszą pracę. Jedyny warunek: zgoda na pokazanie projektu w realizacjach i case study.",
+    "karty": [
+      "Nie mamy jeszcze ukończonego sklepu do pokazania. Dlatego pilotaż.",
+      "Regulamin i politykę zwrotów przygotowuje prawnik, nie my.",
+      "Nie obiecujemy liczby zamówień. Obiecujemy działający sklep i panel."
+    ],
+    "cta": "Zgłoś sklep do pilotażu"
+  },
+  "s7_pytania": {
+    "etykieta": "Pytania o sklep",
+    "naglowek": "Zanim zapytasz",
+    "pytania": [
+      {
+        "pytanie": "Na jakiej platformie zbudujecie sklep?",
+        "odpowiedz": "Najczęściej na WooCommerce, czyli gotowej platformie sklepowej. Wybór ustalamy po rozmowie."
+      },
+      {
+        "pytanie": "Kto przygotuje regulamin sklepu?",
+        "odpowiedz": "Regulamin i politykę zwrotów przygotowuje prawnik, nie my. Wstawiamy je do sklepu we właściwe miejsca."
+      },
+      {
+        "pytanie": "Czy sam dodam nowe produkty?",
+        "odpowiedz": "Tak. W panelu produktów i zamówień sam dodajesz produkty, zmieniasz ceny i statusy zamówień."
+      },
+      {
+        "pytanie": "Ile trwa budowa sklepu?",
+        "odpowiedz": "Termin podajemy w zakresie na piśmie, po rozmowie i spisie produktów. Zależy od liczby produktów i integracji."
+      },
+      {
+        "pytanie": "Do kogo należy sklep?",
+        "odpowiedz": "Do Ciebie. Sklep należy do kupującego, tak samo jak strona."
+      }
+    ],
+    "stopka": "Masz inne pytanie? [Napisz w formularzu](#opisz-sklep) →"
+  },
+  "s8_formularz": {
+    "etykieta": "Kontakt",
+    "naglowek": "Opisz swój sklep",
+    "kroki_naglowek": "Co stanie się po wysłaniu:",
+    "kroki": [
+      "Odpowiadamy e-mailem w godzinach pracy, pn–pt 9–17.",
+      "Umawiamy krótką rozmowę i spis produktów.",
+      "Dostajesz zakres i cenę na piśmie. Decydujesz bez presji."
+    ],
+    "notka": "Wysyłając formularz, zgadzasz się na kontakt w sprawie sklepu."
+  }
+}

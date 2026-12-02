@@ -57,6 +57,8 @@ const PLAN: Record<string, Kaskada[]> = {
   '/realizacje': [{ kody: 'reszta' }],
   '/realizacje/*': [{ kody: 'reszta' }],
   '/pilotaze': [{ kody: 'reszta' }],
+  '/cennik': [{ kody: 'reszta' }],
+  '/sklepy-internetowe': [{ kody: 'reszta' }],
 };
 const planStrony = () => PLAN[sciezka] ?? (sciezka.startsWith('/realizacje/') ? PLAN['/realizacje/*'] : undefined);
 // Segmenty z własnym ruchem albo bez ruchu: hero ma wjazd w CSS (animacje.css), stopka ma kurtynę.

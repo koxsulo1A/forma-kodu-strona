@@ -1,0 +1,34 @@
+---
+// 35 S1 Hero Cennika (Figma 671:2182, wariant B): H1 „Ile to kosztuje?”, lead, pigułki najniższych kwot. Kwoty z jednego cennika (kolekcja „Ceny”).
+import { cena, cenaTekst } from '../../lib/ceny.mjs';
+interface Props { t: any }
+const { t } = Astro.props;
+const kwoty = t.kwoty.map((k: any) => ({ nazwa: k.nazwa, kwota: cenaTekst(cena(k.cena)).replace(/ netto.*$/, '') }));
+---
+<section class="s1 baza segment" id="start" data-segment="S1 Hero" aria-labelledby="s1-h">
+  <div class="kontener s1-wnetrze">
+    <h1 id="s1-h" class="naglowkowy tytul">{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    {kwoty.length > 0 && (
+      <ul role="list" class="kwoty">
+        {kwoty.map((k: any) => <li><span class="t-maly pomocniczy">{k.nazwa}</span><strong class="t-tresc-mocna">{k.kwota}</strong></li>)}
+      </ul>
+    )}
+  </div>
+</section>
+
+<style>
+  .s1 { padding-block: clamp(24px, 3vw, 40px) clamp(32px, 3.5vw, 56px); }
+  .s1-wnetrze { display: grid; gap: 24px; justify-items: center; text-align: center; }
+  .s1-wnetrze > * { margin: 0; }
+  .tytul { font-size: clamp(40px, 4.45vw, 64px); font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; }
+  .lead { max-width: 760px; font-size: 19px; line-height: 1.55; color: var(--fk-tekst); }
+  .kwoty { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .kwoty li { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid var(--fk-obrys-kontrolka); border-radius: var(--radius-pill); }
+  .kwoty strong { font-size: 17px; font-weight: 600; color: var(--fk-tekst-naglowek); }
+  @media (max-width: 1023.98px) {
+    .s1-wnetrze { justify-items: start; text-align: left; gap: 20px; }
+    .lead { font-size: 17px; }
+    .kwoty { justify-content: flex-start; }
+  }
+</style>

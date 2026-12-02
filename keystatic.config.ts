@@ -47,6 +47,8 @@ const STRONY = {
   'analiza-seo-geo': 'Analiza SEO/GEO',
   realizacje: 'Realizacje',
   pilotaze: 'Pilotaże',
+  cennik: 'Cennik',
+  'sklepy-internetowe': 'Sklepy internetowe',
   'polityka-prywatnosci': 'Polityka prywatności',
   dostepnosc: 'Dostępność',
   regulamin: 'Regulamin',

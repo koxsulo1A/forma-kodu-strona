@@ -1,0 +1,75 @@
+{
+  "s1_hero": {
+    "h1": "Ile to kosztuje?",
+    "lead": "Wszystkie kwoty netto, od których zaczynamy. Koszty stałe płacisz osobno, dostawcom.",
+    "kwoty": [
+      { "nazwa": "Strona", "cena": "strony-internetowe-podstawowa" },
+      { "nazwa": "Sklep", "cena": "sklepy-internetowe-prosty-sklep" },
+      { "nazwa": "Automatyzacja", "cena": "automatyzacje-jeden-proces" }
+    ]
+  },
+  "s2_cennik": {
+    "etykieta": "Netto · jednorazowo · ceny od",
+    "naglowek": "Wszystkie usługi w jednym cenniku",
+    "lead": "Każda kwota to start. Dokładną cenę podajemy po rozmowie, zanim zaczniemy.",
+    "grupy": [
+      {
+        "nazwa": "Strony internetowe",
+        "link_tekst": "Oferta stron",
+        "link_url": "/strony-internetowe",
+        "pozycje": [
+          { "nazwa": "Strona podstawowa", "opis": "Układ dobrany do Twojej branży i problemów Twoich klientów. Sprawdzone rozwiązania, które stawiają Cię co najmniej na równi z konkurencją. Optymalizacja kodu i podstawowe SEO.", "cena": "strony-internetowe-podstawowa", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
+          { "nazwa": "Strona szyta na miarę", "opis": "Projekt zrobiony specjalnie pod Twoją firmę, który daje realną przewagę nad konkurencją. Optymalizacja kodu i wtyczek, rozszerzone SEO.", "cena": "strony-internetowe-dedykowana", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
+          { "nazwa": "Strona od A do Z", "opis": "WordPress z całkowicie nowym motywem graficznym od A do Z albo Astro / Next.js z panelem treści. Pełna optymalizacja i najszersze SEO.", "cena": "strony-internetowe-od-a-do-z", "tekst_zamiast_ceny": "", "podpis_ceny": "" }
+        ]
+      },
+      {
+        "nazwa": "Automatyzacje i boty",
+        "link_tekst": "Oferta automatyzacji",
+        "link_url": "/automatyzacje",
+        "pozycje": [
+          { "nazwa": "Automatyzacja jednego procesu", "opis": "Jedna powtarzalna czynność, sprawdzona na Twoich przykładach.", "cena": "automatyzacje-jeden-proces", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
+          { "nazwa": "Automatyzacja wielu procesów", "opis": "Kilka powiązanych czynności w jednym przepływie.", "cena": "automatyzacje-wiele-procesow", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
+          { "nazwa": "Bot czatowy", "opis": "Odpowiada z zatwierdzonych treści, trudne sprawy oddaje Tobie.", "cena": "automatyzacje-bot-czatowy", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
+          { "nazwa": "Automatyczny recepcjonista", "opis": "Przyjmuje zgłoszenia, przekazuje do kalendarza lub do Ciebie.", "cena": "automatyzacje-recepcjonistka", "tekst_zamiast_ceny": "", "podpis_ceny": "" }
+        ]
+      },
+      {
+        "nazwa": "Sklepy internetowe",
+        "link_tekst": "Oferta sklepów",
+        "link_url": "/sklepy-internetowe",
+        "pozycje": [
+          { "nazwa": "Prosty sklep internetowy", "opis": "Katalog, koszyk, płatności i wysyłka.", "cena": "sklepy-internetowe-prosty-sklep", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
+          { "nazwa": "Sklep z integracjami", "opis": "Połączenie z magazynem, księgowością, hurtownią.", "cena": "", "tekst_zamiast_ceny": "wycena", "podpis_ceny": "po rozmowie" },
+          { "nazwa": "Migracja sklepu", "opis": "Produkty, klienci i adresy na nowej platformie.", "cena": "", "tekst_zamiast_ceny": "wycena", "podpis_ceny": "po diagnozie" }
+        ]
+      },
+      {
+        "nazwa": "Naprawa, opieka i analiza",
+        "link_tekst": "Opisz problem",
+        "link_url": "/kontakt",
+        "pozycje": [
+          { "nazwa": "Naprawa stron", "opis": "Najpierw diagnoza i lista usterek z priorytetami.", "cena": "", "tekst_zamiast_ceny": "wycena", "podpis_ceny": "po diagnozie" },
+          { "nazwa": "Prowadzenie stron", "opis": "Zmiany treści, aktualizacje, kontrola działania.", "cena": "", "tekst_zamiast_ceny": "wycena", "podpis_ceny": "po rozmowie" },
+          { "nazwa": "Analiza SEO/GEO, ruchu i reklam", "opis": "Jak widzą Cię Google i asystenci AI.", "cena": "", "tekst_zamiast_ceny": "wkrótce", "podpis_ceny": "lista oczekujących" }
+        ]
+      }
+    ],
+    "koszty_naglowek": "Koszty stałe po Twojej stronie",
+    "koszty_podpis": "płacisz dostawcom, nie nam",
+    "koszty": [
+      { "nazwa": "Domena", "kwota": "{{koszt_domena_zakres}}", "okres": "rocznie" },
+      { "nazwa": "Hosting", "kwota": "{{koszt_hosting_zakres}}", "okres": "rocznie, od publikacji" },
+      { "nazwa": "SSL", "kwota": "{{koszt_ssl_zakres}}", "okres": "rocznie" },
+      { "nazwa": "Licencje", "kwota": "{{koszt_licencje_zakres}}", "okres": "zależnie od wtyczek" },
+      { "nazwa": "Opieka (opcjonalnie)", "kwota": "{{koszt_opieka_zakres}}", "okres": "miesięcznie" }
+    ],
+    "uwaga": "Sklep: do tego prowizje operatora płatności. Automatyzacje: koszty narzędzi i modeli AI podajemy przed startem."
+  },
+  "s3_zamkniecie": {
+    "naglowek": "Nie wiesz, który zakres wybrać?",
+    "lead": "Opisz w kilku zdaniach, czego potrzebujesz. Odpowiemy z widełkami ceny. Możesz też zgłosić się do darmowego pilotażu: płacisz tylko koszty stałe.",
+    "cta_1": "Opisz projekt",
+    "cta_2": "Zobacz pilotaże"
+  }
+}

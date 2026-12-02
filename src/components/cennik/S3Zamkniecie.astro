@@ -1,0 +1,28 @@
+---
+// 35 S3 Zamknięcie „Nie wiesz, który zakres wybrać?” (Figma 662:2416): nagłówek, lead, dwa przyciski (Opisz projekt otwiera sheet, drugi prowadzi do pilotaży).
+interface Props { t: any }
+const { t } = Astro.props;
+---
+<section class="s3 baza segment" id="zapytaj" data-segment="S3 Zamknięcie" aria-labelledby="s3-h">
+  <div class="kontener s3-wnetrze">
+    <h2 id="s3-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+    {t.lead && <p class="t-tresc-l lead">{t.lead}</p>}
+    <p class="przyciski">
+      <a class="przycisk przycisk--akcent" href="/kontakt" data-otworz-sheet="sheet-projekt" aria-haspopup="dialog">{t.cta_1}</a>
+      {t.cta_2 && <a class="przycisk" href="/pilotaze">{t.cta_2}</a>}
+    </p>
+  </div>
+</section>
+
+<style>
+  .s3 { padding-block: clamp(48px, 5vw, 72px) clamp(56px, 6vw, 88px); }
+  .s3-wnetrze { display: grid; gap: 24px; justify-items: center; text-align: center; }
+  .s3-wnetrze > * { margin: 0; }
+  .lead { max-width: 720px; }
+  .przyciski { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  @media (max-width: 1023.98px) {
+    .s3-wnetrze { justify-items: start; text-align: left; }
+    .przyciski { width: 100%; flex-direction: column; }
+    .przyciski .przycisk { width: 100%; justify-content: center; }
+  }
+</style>

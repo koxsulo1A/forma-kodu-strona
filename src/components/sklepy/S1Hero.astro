@@ -1,0 +1,78 @@
+---
+// 36 S1 Hero Sklepów (Figma 653:212): H1 z ceną z cennika, lead, dwa przyciski, uwaga o stronach, tagi i makieta okna przeglądarki z kartą produktu.
+// Makieta to ilustracja (aria-hidden): treść karty z panelu, nie prawdziwy produkt. Telefon: makieta pod tekstem, pełna szerokość.
+import { cena, cenaTekst } from '../../lib/ceny.mjs';
+import { rt } from '../../lib/tresc';
+interface Props { t: any }
+const { t } = Astro.props;
+const kwota = cenaTekst(cena(t.cena)).replace(/ netto.*$/, '');
+const uwaga = rt(t.uwaga);
+---
+<section class="s1 baza segment" id="start" data-segment="S1 Hero" aria-labelledby="s1-h">
+  <div class="kontener s1-wnetrze">
+    <div class="tekst">
+      <h1 id="s1-h" class="naglowkowy tytul">{t.h1_przed} {kwota}{t.h1_po && ` ${t.h1_po}`}</h1>
+      <p class="lead">{t.lead}</p>
+      <p class="przyciski">
+        <a class="przycisk przycisk--akcent" href="#opisz-sklep">{t.cta_1}</a>
+        {t.cta_2 && <a class="przycisk" href="#pakiety">{t.cta_2}</a>}
+      </p>
+      {t.uwaga && <p class="t-maly pomocniczy uwaga" set:html={uwaga} />}
+      {t.tagi.length > 0 && <ul role="list" class="tagi">{t.tagi.map((x: string) => <li class="t-etykieta">{x}</li>)}</ul>}
+    </div>
+    <div class="makieta" aria-hidden="true">
+      <div class="okno">
+        <div class="pasek"><i></i><i></i><i></i><span class="adres t-maly">twojsklep.pl/produkt</span></div>
+        <div class="karta">
+          <div class="zdjecie"><span class="kubek"></span></div>
+          <div class="dane">
+            {t.produkt_kategoria && <p class="t-etykieta pomocniczy">{t.produkt_kategoria}</p>}
+            <p class="t-h4 naglowkowy nazwa">{t.produkt_nazwa}</p>
+            <p class="t-liczba-m cena">{t.produkt_cena}</p>
+            {t.produkt_warianty.length > 0 && <p class="warianty">{t.produkt_warianty.map((w: string, i: number) => <span class:list={['wariant t-maly', { on: i === 0 }]}>{w}</span>)}</p>}
+            <p class="koszyk">Dodaj do koszyka</p>
+            {t.produkt_dostawa && <p class="t-maly pomocniczy">{t.produkt_dostawa}</p>}
+            {t.produkt_gosc && <p class="t-maly pomocniczy gosc">{t.produkt_gosc} <b>Do kasy →</b></p>}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .s1 { padding-block: clamp(24px, 3vw, 48px) clamp(32px, 4vw, 64px); }
+  .s1-wnetrze { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+  .tekst { display: grid; gap: 20px; justify-items: start; }
+  .tekst > * { margin: 0; }
+  .tytul { font-size: clamp(36px, 4vw, 56px); font-weight: 700; line-height: 1.06; letter-spacing: -0.01em; }
+  .lead { max-width: 560px; font-size: 19px; line-height: 1.55; color: var(--fk-tekst); }
+  .przyciski { display: flex; flex-wrap: wrap; gap: 12px; }
+  .uwaga :global(a) { color: var(--fk-akcent); }
+  .tagi { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tagi li { padding: 6px 12px; border-radius: var(--radius-pill); background: var(--fk-sukces-jasne-tlo); color: var(--fk-sukces-jasne-tekst); }
+  .okno { border: 1px solid var(--fk-obrys); border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); overflow: hidden; }
+  .pasek { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--fk-obrys); }
+  .pasek i { width: 10px; height: 10px; border-radius: 50%; background: var(--fk-okno-kropka-1); }
+  .pasek i:nth-child(2) { background: var(--fk-okno-kropka-2); }
+  .pasek i:nth-child(3) { background: var(--fk-okno-kropka-3); }
+  .adres { margin-left: 12px; padding: 2px 12px; border-radius: var(--radius-pill); background: var(--fk-tlo); color: var(--fk-tekst-pomocniczy); }
+  .karta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 20px; }
+  .zdjecie { display: grid; place-items: center; min-height: 220px; border-radius: 12px; background: var(--fk-tlo-podniesione); }
+  .kubek { width: 84px; height: 96px; border-radius: 10px 10px 28px 28px; background: var(--fk-sukces-jasne-tlo); box-shadow: inset -10px 0 0 rgb(0 0 0 / 0.08); }
+  .dane { display: grid; gap: 8px; align-content: start; }
+  .dane > * { margin: 0; }
+  .warianty { display: flex; gap: 6px; flex-wrap: wrap; }
+  .wariant { padding: 3px 10px; border: 1px solid var(--fk-obrys); border-radius: var(--radius-pill); }
+  .wariant.on { border-color: var(--fk-akcent); color: var(--fk-akcent); }
+  .koszyk { padding: 10px 14px; border-radius: 10px; background: var(--fk-akcent); color: #fff; text-align: center; font-weight: 600; }
+  .gosc b { color: var(--fk-akcent); }
+  @media (max-width: 1023.98px) {
+    .s1-wnetrze { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .lead { font-size: 17px; }
+    .przyciski { width: 100%; flex-direction: column; }
+    .przyciski .przycisk { width: 100%; justify-content: center; }
+    .karta { grid-template-columns: minmax(0, 1fr); }
+    .zdjecie { min-height: 150px; }
+  }
+</style>

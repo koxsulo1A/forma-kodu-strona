@@ -341,4 +341,104 @@ export const strony = {
     }),
     s7_nie_wiesz: seg('S7 Nie wiesz, czy pilotaż jest dla Ciebie?', { naglowek: t('Nagłówek', 60, true), opis: a('Opis', 200), cta: t('Przycisk', 24, true) }),
   }),
+  // Strona 36 (Sklepy internetowe, Figma 653:165): hero z makietą karty produktu, wybór „Kim jesteś?”, zakres, rozszerzenia, pakiety z kosztami stałymi, proces, pilotaż, pytania, formularz.
+  // Liczba wolnych miejsc pilotażu pochodzi z „Strona: Pilotaże” (kategoria Sklepy), nie jest wpisywana tutaj. Kwoty tylko relacją do kolekcji „Ceny”.
+  'strona-sklepy-internetowe': strona('sklepy-internetowe', 'Strona 36: Sklepy internetowe', {
+    s1_hero: seg('S1 Hero (H1 z ceną, lead, dwa przyciski, tagi, makieta karty produktu)', {
+      h1_przed: t('H1 przed ceną', 40, true),
+      cena: cenaRel('Cena w H1 (z cennika)'),
+      h1_po: t('H1 po cenie (np. „netto”)', 20),
+      lead: a('Lead', 220, true),
+      cta_1: t('Przycisk główny', 24, true),
+      cta_2: t('Przycisk drugi (kotwica do pakietów)', 24),
+      uwaga: rt('Uwaga pod przyciskami (link do Stron internetowych)', 160),
+      tagi: lista('Tagi', t('Tag', 24), 0, 4),
+      produkt_kategoria: t('Makieta: kategoria produktu', 40),
+      produkt_nazwa: t('Makieta: nazwa produktu', 40, true),
+      produkt_cena: t('Makieta: cena produktu', 12, true),
+      produkt_warianty: lista('Makieta: warianty', t('Wariant', 16), 0, 4),
+      produkt_dostawa: t('Makieta: zdanie o dostawie', 60),
+      produkt_gosc: t('Makieta: zdanie o zamówieniu bez konta', 50),
+    }),
+    s2_dla_kogo: seg('S2 Dla kogo („Kim jesteś?”, wybór jednej z 4 sytuacji)', {
+      etykieta: t('Etykieta', 32),
+      naglowek: t('Nagłówek H2', 70, true),
+      lead: a('Lead', 160),
+      panel_naglowek: t('Nagłówek listy po prawej', 30, true),
+      opcje: lista('Sytuacje', fields.object({
+        nazwa: t('Nazwa', 30, true), opis: a('Opis', 160, true),
+        punkty: lista('Punkty „W Twoim sklepie”', t('Punkt', 90), 2, 5),
+      }), 4, 4, 'nazwa'),
+    }),
+    s3_zakres: seg('S3 Co dostajesz (6 elementów standardu)', {
+      etykieta: t('Etykieta', 32), naglowek: t('Nagłówek H2', 70, true), lead: a('Lead', 260),
+      punkty: lista('Elementy', tytulOpis(36, 80), 6, 6, 'tytul'),
+    }),
+    s4a_poza: seg('S4a Poza prostym sklepem (4 karty)', {
+      etykieta: t('Etykieta', 32), naglowek: t('Nagłówek H2', 80, true), lead: a('Lead', 160),
+      karty: lista('Karty', fields.object({ etykieta: t('Etykieta karty', 24, true), tytul: t('Tytuł', 60, true), opis: a('Opis', 360, true) }), 4, 4, 'etykieta'),
+    }),
+    s4_pakiety: seg('S4 Pakiety i ceny (trzy bloki + koszty stałe sklepu)', {
+      etykieta: t('Etykieta', 32), naglowek: t('Nagłówek H2', 70, true), lead: a('Lead', 160),
+      link_tekst: t('Link do pełnego cennika', 40), link_url: t('Adres linku', 60),
+      pakiety: lista('Pakiety', fields.object({
+        etykieta: t('Etykieta pakietu', 24, true), nazwa: t('Nazwa', 40, true), opis: a('Opis', 160, true),
+        podpis_ceny: t('Etykieta nad ceną', 24),
+        cena: cenaRel('Cena z cennika (puste = tekst poniżej)'),
+        tekst_ceny: t('Tekst zamiast ceny, np. „wycena indywidualna”', 30),
+        pod_cena: t('Podpis pod ceną', 80),
+        zawiera: lista('Co zawiera', t('Punkt', 60), 0, 8),
+      }), 3, 3, 'nazwa'),
+      koszty_naglowek: t('Nagłówek kosztów stałych', 50, true),
+      koszty: lista('Koszty stałe (kwoty = zmienne koszt_*_zakres lub tekst)', fields.object({ nazwa: t('Nazwa', 30, true), kwota: t('Kwota lub opis', 40, true), okres: t('Okres', 40) }), 0, 6, 'nazwa'),
+    }),
+    s4b_proces: procesPasek('S4b Jak przebiega współpraca'),
+    s6_pilotaz: seg('S6 Darmowy pilotaż (ciemne okno; wolne miejsca z „Strona: Pilotaże”)', {
+      etykieta: t('Etykieta', 40), naglowek: t('Nagłówek H2', 70, true), lead: a('Lead', 200, true),
+      karty: lista('Karty „mówimy wprost”', a('Zdanie', 120), 3, 3),
+      cta: t('Przycisk', 30),
+    }),
+    s7_pytania: seg('S7 Pytania o sklep (lista pytań z odpowiedziami)', {
+      etykieta: t('Etykieta', 32), naglowek: t('Nagłówek H2', 50, true),
+      pytania: lista('Pytania', fields.object({ pytanie: t('Pytanie', 70, true), odpowiedz: rt('Odpowiedź (pierwsze zdanie = odpowiedź)', 300, true) }), 3, 8, 'pytanie'),
+      stopka: rt('Zdanie pod odpowiedzią (link do formularza)', 80),
+    }),
+    s8_formularz: seg('S8 Opisz swój sklep (kroki + formularz projektu)', {
+      etykieta: t('Etykieta', 24), naglowek: t('Nagłówek H2', 50, true), kroki_naglowek: t('Nagłówek kroków', 40),
+      kroki: lista('Kroki po wysłaniu', a('Krok', 120), 3, 3),
+      notka: a('Notka pod formularzem', 120),
+    }),
+  }),
+  // Strona 35 (Cennik, Figma 662:2118): krótki hero, jeden segment z cennikiem wszystkich usług, zamknięcie. Ceny tylko relacją do kolekcji „Ceny”.
+  'strona-cennik': strona('cennik', 'Strona 35: Cennik', {
+    s1_hero: seg('S1 Hero (nagłówek, lead, pigułki najniższych kwot)', {
+      h1: t('H1 = pytanie klienta', 70, true),
+      lead: a('Lead', 220, true),
+      kwoty: lista('Pigułki najniższych kwot', fields.object({ nazwa: t('Nazwa', 24, true), cena: cenaRel('Cena z cennika') }), 0, 4, 'nazwa'),
+    }),
+    s2_cennik: seg('S2 Cennik wszystkich usług (jeden segment)', {
+      etykieta: t('Etykieta nad nagłówkiem', 40),
+      naglowek: t('Nagłówek H2', 70, true),
+      lead: a('Akapit po prawej', 160),
+      grupy: lista('Grupy usług (kolejno: kolumna 1, kolumna 2)', fields.object({
+        nazwa: t('Nazwa grupy', 40, true),
+        link_tekst: t('Tekst linku grupy', 30),
+        link_url: t('Adres linku grupy (np. /strony-internetowe)', 80),
+        pozycje: lista('Pozycje', fields.object({
+          nazwa: t('Nazwa', 50, true),
+          opis: a('Opis (1–2 zdania)', 220),
+          cena: cenaRel('Cena z cennika (puste = pokaż „Tekst zamiast ceny”)'),
+          tekst_zamiast_ceny: t('Tekst zamiast ceny (np. wycena, wkrótce)', 24),
+          podpis_ceny: t('Podpis pod ceną (np. po diagnozie)', 40),
+        }), 1, 6, 'nazwa'),
+      }), 4, 4, 'nazwa'),
+      koszty_naglowek: t('Nagłówek kosztów stałych', 60, true),
+      koszty_podpis: t('Dopisek obok nagłówka', 60),
+      koszty: lista('Koszty stałe (kwoty jako zmienne, np. {{koszt_domena_zakres}})', fields.object({ nazwa: t('Nazwa', 40, true), kwota: t('Kwota', 40, true), okres: t('Okres', 40) }), 0, 6, 'nazwa'),
+      uwaga: a('Uwaga pod kosztami', 200),
+    }),
+    s3_zamkniecie: seg('S3 Zamknięcie: zapytaj albo pilotaż', {
+      naglowek: t('Nagłówek', 70, true), lead: a('Lead', 260), cta_1: t('Przycisk główny', 24, true), cta_2: t('Przycisk drugi', 24),
+    }),
+  }),
 };

@@ -1,0 +1,18 @@
+---
+// /cennik (makieta 35, komputer 1440 i telefon 375). Treść: panel Keystatic → „Strona 35: Cennik” (src/content/strony/cennik.json).
+// Ceny z jednego cennika (kolekcja „Ceny”). S1 hero z pigułkami najniższych kwot, S2 jeden segment z cennikiem wszystkich usług i kosztami stałymi, S3 zamknięcie.
+import Uklad from '../layouts/Uklad.astro';
+import { trescStrony } from '../lib/tresc';
+import S1Hero from '../components/cennik/S1Hero.astro';
+import S2Cennik from '../components/cennik/S2Cennik.astro';
+import S3Zamkniecie from '../components/cennik/S3Zamkniecie.astro';
+
+const t = await trescStrony('strona-cennik');
+if (!t) throw new Error('Brak treści strony: src/content/strony/cennik.json');
+const okruszki = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'Oferta', url: '/strony-internetowe' }, { nazwa: 'Cennik', url: '/cennik' }];
+---
+<Uklad strona="cennik" nazwaStrony="Cennik" okruszki={okruszki}>
+  <S1Hero t={t.s1_hero} />
+  <S2Cennik t={t.s2_cennik} />
+  <S3Zamkniecie t={t.s3_zamkniecie} />
+</Uklad>
