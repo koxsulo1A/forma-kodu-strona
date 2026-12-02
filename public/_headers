@@ -7,6 +7,8 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
   X-Frame-Options: DENY
+  # TYMCZASOWE (Kacper 02.12): noindex na całej stronie do czasu publikacji; usuń tę linię razem z TYMCZASOWY_NOINDEX w Seo.astro.
+  X-Robots-Tag: noindex, nofollow
 
 # Panel Keystatic (decyzja Kacpra 24.11): poza wyszukiwarkami. Strony panelu generuje serwer (adapter), więc
 # nagłówek X-Robots-Tag ustawia też Keystatic/Worker; ten wpis dotyczy plików statycznych panelu.
