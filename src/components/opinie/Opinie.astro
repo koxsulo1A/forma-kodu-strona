@@ -8,7 +8,8 @@ import { getEntry } from 'astro:content';
 interface Props { naglowek?: string; id?: string; nr?: string }
 const { naglowek = 'Opinie klientów', id = 'opinie', nr = 'S3' } = Astro.props;
 const op = (await getEntry('opinieUstawienia', 'opinie'))!.data;
-const profile = (await getEntry('firma', 'firma'))!.data.profile ?? {};
+const firmaDane = (await getEntry('firma', 'firma'))!.data;
+const profile = firmaDane.profile ?? {};
 const lista = op.opinie;
 const pusty = lista.length === 0;
 const srodek = pusty ? 0 : lista.reduce((a, o) => a + o.ocena, 0) / lista.length;
@@ -20,6 +21,7 @@ const kiedy = (d: string) => new Intl.DateTimeFormat('pl-PL', { day: 'numeric', 
 const linki = [
   profile.google_firma && { nazwa: 'Zobacz opinie w Google', url: profile.google_firma },
   profile.trustpilot && { nazwa: 'Zobacz opinie na Trustpilot', url: profile.trustpilot },
+  firmaDane.link_opinii_google && { nazwa: 'Wystaw opinię w Google', url: firmaDane.link_opinii_google },
 ].filter(Boolean) as { nazwa: string; url: string }[];
 const gwiazdki = [1, 2, 3, 4, 5];
 ---

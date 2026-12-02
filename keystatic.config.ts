@@ -138,6 +138,7 @@ export default config({
         email: fields.text({ label: 'E-mail ogólny' }),
         email_dane_osobowe: fields.text({ label: 'E-mail w sprawach danych' }),
         telefon: fields.text({ label: 'Telefon' }),
+        link_opinii_google: fields.text({ label: 'Link „Wystaw opinię w Google” (z Profilu Firmy)' }),
         domena: fields.text({ label: 'Domena (https://…)' }),
         obszar_dzialania: fields.array(fields.text({ label: 'Obszar' }), { label: 'Obszar działania', itemLabel: (p) => p.value }),
         rok_zalozenia: fields.text({ label: 'Rok założenia' }),
