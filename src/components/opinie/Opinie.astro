@@ -5,15 +5,20 @@
 // Tylko prawdziwe opinie z panelu („Ustawienia: opinie”). Bez opinii: stan pusty z zarysem kart, bez wymyślonych treści.
 // Telefon: jedna karta swipe w pętli ze wskaźnikiem. Bez JS i przy „ogranicz ruch”: zwykła siatka.
 import { getEntry } from 'astro:content';
+import google from '../../content/ustawienia/opinie-google.json'; // odświeżane przy buildzie: scripts/pobierz-opinie-google.mjs
 interface Props { naglowek?: string; id?: string; nr?: string }
 const { naglowek = 'Opinie klientów', id = 'opinie', nr = 'S3' } = Astro.props;
 const op = (await getEntry('opinieUstawienia', 'opinie'))!.data;
 const profile = (await getEntry('firma', 'firma'))!.data.profile ?? {};
-const lista = op.opinie;
+// Opinie z Google pobrane przez API zastępują wpisane ręcznie opinie Google (bez duplikatów); inne źródła zostają.
+const zGoogle = (google.opinie ?? []) as typeof op.opinie;
+const lista = [...op.opinie.filter((o) => !(o.zrodlo === 'google' && zGoogle.length)), ...zGoogle];
 const pusty = lista.length === 0;
-const srodek = pusty ? 0 : lista.reduce((a, o) => a + o.ocena, 0) / lista.length;
+// Same opinie z Google: ocena i liczba z całej wizytówki, nie tylko z kilku pokazanych kart.
+const sumaGoogle = lista.length > 0 && lista.every((o) => o.zrodlo === 'google') && google.ocena && google.liczba ? { ocena: google.ocena, liczba: google.liczba } : null;
+const srodek = pusty ? 0 : sumaGoogle ? sumaGoogle.ocena : lista.reduce((a, o) => a + o.ocena, 0) / lista.length;
 const ocenaTekst = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const n = lista.length;
+const n = sumaGoogle ? sumaGoogle.liczba : lista.length;
 const ileOpinii = `${n} ${n === 1 ? 'opinia' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'opinie' : 'opinii'}`;
 const nazwy = { google: 'Google', trustpilot: 'Trustpilot' } as const;
 const kiedy = (d: string) => new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
