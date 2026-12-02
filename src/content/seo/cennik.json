@@ -1,0 +1,15 @@
+{
+  "adres": "/cennik",
+  "seo_tytul": "Ile kosztuje strona, sklep i automatyzacja?",
+  "seo_opis": "Cennik: strona od {{kwota:strony-internetowe-podstawowa}} zł, sklep od {{kwota:sklepy-internetowe-prosty-sklep}} zł, automatyzacja od {{kwota:automatyzacje-jeden-proces}} zł netto.",
+  "intencja": "Ile to kosztuje?",
+  "og_obraz": "/og/cennik.png",
+  "og_obraz_alt": "Ile kosztuje strona, sklep i automatyzacja?",
+  "noindex": false,
+  "canonical": "",
+  "aktualizacja": "{{data_publikacji}}",
+  "schema": [
+    "WebPage",
+    "BreadcrumbList"
+  ]
+}

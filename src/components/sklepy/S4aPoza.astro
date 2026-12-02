@@ -1,0 +1,39 @@
+---
+// 36 S4a Poza prostym sklepem (Figma 734:1224): cztery karty (wyszukiwarki AI, Allegro, B2B, przeniesienie sklepu). Telefon: karty jedna pod drugą.
+interface Props { t: any }
+const { t } = Astro.props;
+---
+<section class="s4a baza segment" id="rozszerzenia" data-segment="S4a Poza prostym sklepem" aria-labelledby="s4a-h">
+  <div class="kontener s4a-wnetrze">
+    <header class="naglowek">
+      {t.etykieta && <p class="t-etykieta pomocniczy">{t.etykieta}</p>}
+      <h2 id="s4a-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+      {t.lead && <p class="t-tresc-l pomocniczy lead">{t.lead}</p>}
+    </header>
+    <ul role="list" class="karty">
+      {t.karty.map((k: any) => (
+        <li class="karta">
+          <p class="t-etykieta etykieta">{k.etykieta}</p>
+          <h3 class="t-h4 naglowkowy">{k.tytul}</h3>
+          <p class="t-tresc">{k.opis}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .s4a { padding-block: clamp(32px, 4vw, 56px); }
+  .s4a-wnetrze { display: grid; gap: 28px; }
+  .naglowek { display: grid; gap: 8px; }
+  .naglowek > * { margin: 0; }
+  .lead { max-width: 720px; }
+  .karty { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .karta { display: grid; gap: 10px; align-content: start; padding: 28px; border: 1px solid var(--fk-obrys); border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); }
+  .karta > * { margin: 0; }
+  .etykieta { color: var(--fk-akcent); }
+  @media (max-width: 1023.98px) {
+    .karty { grid-template-columns: minmax(0, 1fr); }
+    .karta { padding: 20px; }
+  }
+</style>

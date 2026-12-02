@@ -1,0 +1,48 @@
+---
+// 36 S7 Pytania o sklep, wariant C (Figma 672:1492): po lewej lista pytań, po prawej odpowiedź na wybrane. Pierwsze zdanie odpowiedzi = odpowiedź wprost.
+// Telefon i bez JS: lista natywnych rozwijanych pozycji (details). Dostępne z klawiatury.
+import { rt } from '../../lib/tresc';
+interface Props { t: any }
+const { t } = Astro.props;
+---
+<section class="s7 baza segment" id="pytania" data-segment="S7 Pytania o sklep" aria-labelledby="s7-h">
+  <div class="kontener s7-wnetrze">
+    <header class="naglowek">
+      {t.etykieta && <p class="t-etykieta pomocniczy">{t.etykieta}</p>}
+      <h2 id="s7-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+    </header>
+    <div class="wyciecie panel" data-pytania>
+      <ul role="list" class="lista">
+        {t.pytania.map((p: any, i: number) => (
+          <li>
+            <details class="poz" name="pytanie-sklep" open={i === 0 ? true : undefined}>
+              <summary class="t-tresc-mocna naglowkowy">{p.pytanie}</summary>
+              <div class="odpowiedz t-tresc" set:html={rt(p.odpowiedz)} />
+            </details>
+          </li>
+        ))}
+      </ul>
+      {t.stopka && <p class="t-maly pomocniczy stopka" set:html={rt(t.stopka)} />}
+    </div>
+  </div>
+</section>
+
+<style>
+  .s7 { padding-block: clamp(32px, 4vw, 56px); }
+  .s7-wnetrze { display: grid; gap: 24px; }
+  .naglowek > * { margin: 0; }
+  .naglowek h2 { margin-top: 8px; }
+  .panel { display: grid; gap: 16px; padding: 24px 32px; background: var(--fk-tlo-powierzchnia); }
+  .lista { display: grid; margin: 0; padding: 0; list-style: none; }
+  .poz { border-bottom: 1px solid var(--fk-obrys); padding-block: 4px; }
+  .lista li:last-child .poz { border-bottom: 0; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 22px; color: var(--fk-akcent); }
+  .poz[open] summary::after { content: '–'; }
+  summary:focus-visible { outline: 2px solid var(--fk-fokus); outline-offset: 2px; }
+  .odpowiedz { padding: 4px 0 16px; max-width: 720px; }
+  .odpowiedz :global(a), .stopka :global(a) { color: var(--fk-akcent); }
+  .stopka { margin: 0; }
+  @media (max-width: 1023.98px) { .panel { padding: 12px 16px; } }
+</style>

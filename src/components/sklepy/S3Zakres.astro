@@ -1,0 +1,43 @@
+---
+// 36 S3 Co dostajesz, wariant B (Figma 733:1252): sześć elementów standardu w siatce 3×2. Telefon: jedna karta swipe ze wskaźnikiem (wzorzec makiety 28), start od 01.
+interface Props { t: any }
+const { t } = Astro.props;
+const dwa = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section class="s3 baza segment" id="zakres" data-segment="S3 Co dostajesz" aria-labelledby="s3-h">
+  <div class="kontener s3-wnetrze">
+    <header class="naglowek">
+      {t.etykieta && <p class="t-etykieta pomocniczy">{t.etykieta}</p>}
+      <h2 id="s3-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+      {t.lead && <p class="t-tresc-l pomocniczy lead">{t.lead}</p>}
+    </header>
+    <ul role="list" class="siatka" tabindex="0" aria-label={t.naglowek}>
+      {t.punkty.map((p: any, i: number) => (
+        <li class="karta">
+          <span class="znak" aria-hidden="true">✓</span>
+          <h3 class="t-h4 naglowkowy">{p.tytul}</h3>
+          <p class="t-tresc">{p.opis}</p>
+          <span class="numer t-etykieta pomocniczy" aria-hidden="true">{dwa(i)} / {dwa(t.punkty.length - 1)}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .s3 { padding-block: clamp(32px, 4vw, 56px); }
+  .s3-wnetrze { display: grid; gap: 28px; }
+  .naglowek { display: grid; gap: 8px; }
+  .naglowek > * { margin: 0; }
+  .lead { max-width: 760px; }
+  .siatka { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .karta { position: relative; display: grid; gap: 8px; align-content: start; padding: 24px; border: 1px solid var(--fk-obrys); border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); }
+  .karta > * { margin: 0; }
+  .znak { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--fk-sukces-jasne-tlo); color: var(--fk-sukces-jasne-tekst); font-weight: 700; }
+  .numer { display: none; }
+  @media (max-width: 1023.98px) {
+    .siatka { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; }
+    .karta { flex: 0 0 85%; scroll-snap-align: start; }
+    .numer { display: block; }
+  }
+</style>
