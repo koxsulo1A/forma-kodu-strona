@@ -54,7 +54,7 @@ const pakiety = t.pakiety.map((p: any) => ({ ...p, kwota: p.cena ? cenaTekst(cen
   .naglowek { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; }
   .naglowek p, .naglowek h2 { margin: 0; }
   .naglowek h2 { margin-block: 8px; }
-  .link { color: var(--fk-akcent); text-decoration: none; }
+  .link { color: var(--fk-akcent); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
   .link:is(:hover, :focus-visible) { text-decoration: underline; }
   .pakiety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
   .pakiet { display: grid; gap: 12px; align-content: start; padding: 28px; border: 1px solid var(--fk-obrys); border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); }
