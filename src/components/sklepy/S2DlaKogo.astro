@@ -56,12 +56,19 @@ const { t } = Astro.props;
   .naglowek { display: grid; gap: 8px; }
   .naglowek > * { margin: 0; }
   .panel { display: grid; gap: 28px; padding: 32px; background: var(--fk-tlo-powierzchnia); }
-  .przelacznik { display: flex; flex-wrap: wrap; gap: 8px; }
-  .opcja { padding: 10px 18px; border: 1px solid var(--fk-obrys-kontrolka); border-radius: var(--radius-pill); background: var(--fk-tlo); color: var(--fk-tekst-naglowek); cursor: pointer; min-height: 44px; }
-  .opcja[aria-pressed='true'] { background: var(--fk-akcent); border-color: var(--fk-akcent); color: #fff; }
+  /* Przełącznik z przesuwającą się tabletką (wariant „ruch” z live, 02.12). Panel ma dokładnie cztery sytuacje (Keystatic: 4 do 4). */
+  .przelacznik { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 4px; border: 1px solid var(--fk-obrys-kontrolka); border-radius: var(--radius-pill); background: var(--fk-tlo); }
+  .przelacznik::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: var(--radius-pill); background: var(--fk-panel-czern); transition: transform 345ms var(--fk-krzywa-wejscie); }
+  .przelacznik:has(.opcja:nth-child(2)[aria-pressed='true'])::before { transform: translateX(100%); }
+  .przelacznik:has(.opcja:nth-child(3)[aria-pressed='true'])::before { transform: translateX(200%); }
+  .przelacznik:has(.opcja:nth-child(4)[aria-pressed='true'])::before { transform: translateX(300%); }
+  .opcja { position: relative; z-index: 1; padding: 10px 18px; min-height: 48px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--fk-tekst-naglowek); text-align: center; cursor: pointer; transition: color 218ms; }
+  .opcja[aria-pressed='true'] { color: #fff; }
   .opcja:focus-visible { outline: 2px solid var(--fk-fokus); outline-offset: 2px; }
   .zawartosc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
   .zawartosc[hidden] { display: none; }
+  .zawartosc:not([hidden]) { animation: odslon 509ms var(--fk-krzywa-wejscie) both; }
+  @keyframes odslon { from { clip-path: inset(0 100% 0 0); opacity: 0.2; } to { clip-path: inset(0); opacity: 1; } }
   .opis, .lista { display: grid; gap: 12px; align-content: start; }
   .opis > *, .lista > * { margin: 0; }
   .lista ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -70,7 +77,13 @@ const { t } = Astro.props;
   @media (max-width: 1023.98px) {
     .panel { padding: 20px; }
     .zawartosc { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .przelacznik { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .przelacznik { display: flex; overflow-x: auto; border-radius: var(--radius-card); }
+    .przelacznik::before { display: none; }
     .opcja { white-space: nowrap; }
+    .opcja[aria-pressed='true'] { background: var(--fk-panel-czern); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zawartosc:not([hidden]) { animation: none; }
+    .przelacznik::before, .opcja { transition: none; }
   }
 </style>

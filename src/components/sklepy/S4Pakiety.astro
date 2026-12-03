@@ -1,8 +1,14 @@
 ---
-// 36 S4 Pakiety i ceny (Figma 653:315): trzy bloki pakietów (kwota z cennika albo „wycena”), pod spodem koszty stałe sklepu. Telefon: bloki jeden pod drugim.
+// 36 S4 Pakiety i ceny (Figma 653:315): trzy bloki pakietów (kwota z cennika albo „wycena”). Koszty stałe: segment „Koszta po stronie klienta” pod spodem (S7Koszta, jak na stronie głównej). Telefon: bloki jeden pod drugim.
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
 interface Props { t: any }
 const { t } = Astro.props;
+// Ikony pasków pakietów: te same co w cenniku na stronie głównej.
+const ikony = [
+  '<path d="M6.5 2.5H13.5C14.6 2.5 15.5 3.4 15.5 4.5V15.5C15.5 16.6 14.6 17.5 13.5 17.5H6.5C5.4 17.5 4.5 16.6 4.5 15.5V4.5C4.5 3.4 5.4 2.5 6.5 2.5Z"/><path d="M7.5 7H12.5M7.5 10H12.5M7.5 13H10.5" stroke-linecap="round"/>',
+  '<path d="M4.5 3.5H15.5C16.6 3.5 17.5 4.4 17.5 5.5V14.5C17.5 15.6 16.6 16.5 15.5 16.5H4.5C3.4 16.5 2.5 15.6 2.5 14.5V5.5C2.5 4.4 3.4 3.5 4.5 3.5Z"/><path d="M2.5 7.5H17.5M8 7.5V16.5"/>',
+  '<path d="M6 9H14C15.1 9 16 9.9 16 11V15.5C16 16.6 15.1 17.5 14 17.5H6C4.9 17.5 4 16.6 4 15.5V11C4 9.9 4.9 9 6 9Z"/><path d="M6.75 9V6.5C6.75 4.7 8.2 3.25 10 3.25C11.8 3.25 13.25 4.7 13.25 6.5V9" stroke-linecap="round"/>',
+];
 const pakiety = t.pakiety.map((p: any) => ({ ...p, kwota: p.cena ? cenaTekst(cena(p.cena)).replace(/ netto.*$/, '') : p.tekst_ceny }));
 ---
 <section class="s4 baza segment" id="pakiety" data-segment="S4 Pakiety i ceny" aria-labelledby="s4-h">
@@ -17,34 +23,33 @@ const pakiety = t.pakiety.map((p: any) => ({ ...p, kwota: p.cena ? cenaTekst(cen
     </header>
     <ol role="list" class="pakiety">
       {pakiety.map((p: any, i: number) => (
-        <li class:list={['pakiet', { glowny: i === 0 }]}>
-          <p class="t-etykieta etykieta"><span class="nr">{i + 1}</span> {p.etykieta}</p>
-          <h3 class="t-h3 naglowkowy">{p.nazwa}</h3>
-          <p class="t-tresc">{p.opis}</p>
-          <p class="cena">
-            {p.podpis_ceny && <span class="t-maly pomocniczy">{p.podpis_ceny}</span>}
-            <strong class="t-liczba-m kwota">{p.kwota}</strong>
-            {p.pod_cena && <span class="t-maly pomocniczy">{p.pod_cena}</span>}
-          </p>
-          {p.zawiera.length > 0 && (
-            <div class="zawiera">
-              <p class="t-etykieta pomocniczy">Co zawiera</p>
-              <ul role="list">{p.zawiera.map((z: string) => <li class="t-maly"><span aria-hidden="true">✓</span> {z}</li>)}</ul>
+        <li class:list={['pakiet', `kolor-${i % 3}`, { glowny: i === 0 }]}>
+          <div class="pasek">
+            <span class="nr t-etykieta" aria-hidden="true">{i + 1}</span>
+            <span class="t-etykieta pasek-etykieta">{p.etykieta}</span>
+            <svg class="ikona" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" set:html={ikony[i % 3]} />
+          </div>
+          <div class="tresc">
+            <div class="tytul">
+              <h3 class="t-h3 naglowkowy">{p.nazwa}</h3>
+              <p class="t-tresc">{p.opis}</p>
             </div>
-          )}
+            <div class="tabliczka">
+              {p.podpis_ceny && <p class="t-etykieta">{p.podpis_ceny}</p>}
+              <p class="t-liczba-m kwota naglowkowy">{p.kwota}</p>
+              {p.pod_cena && <p class="t-maly">{p.pod_cena}</p>}
+            </div>
+            {p.zawiera.length > 0 && (
+              <div class="zawiera">
+                <p class="t-etykieta">Co zawiera</p>
+                <ul role="list" class="t-maly">{p.zawiera.map((z: string) => <li><span aria-hidden="true">✓</span> {z}</li>)}</ul>
+              </div>
+            )}
+            <a class="przycisk opisz" href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis={`Pytam o pakiet: ${p.nazwa}.`} aria-haspopup="dialog">Opisz projekt<span class="sr-only">: {p.nazwa}</span></a>
+          </div>
         </li>
       ))}
     </ol>
-    {t.koszty.length > 0 && (
-      <div class="koszty wyciecie">
-        <h3 class="t-h4 naglowkowy">{t.koszty_naglowek}</h3>
-        <dl class="lista">
-          {t.koszty.map((k: any) => (
-            <div><dt class="t-maly pomocniczy">{k.nazwa}</dt><dd class="t-tresc-mocna naglowkowy">{k.kwota}</dd>{k.okres && <dd class="t-maly pomocniczy">{k.okres}</dd>}</div>
-          ))}
-        </dl>
-      </div>
-    )}
   </div>
 </section>
 
@@ -56,26 +61,48 @@ const pakiety = t.pakiety.map((p: any) => ({ ...p, kwota: p.cena ? cenaTekst(cen
   .naglowek h2 { margin-block: 8px; }
   .link { color: var(--fk-akcent); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
   .link:is(:hover, :focus-visible) { text-decoration: underline; }
-  .pakiety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-  .pakiet { display: grid; gap: 12px; align-content: start; padding: 28px; border: 1px solid var(--fk-obrys); border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); }
-  .pakiet.glowny { border-color: var(--fk-akcent); }
-  .pakiet > * { margin: 0; }
-  .etykieta { display: flex; align-items: center; gap: 8px; color: var(--fk-akcent); }
-  .nr { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--fk-akcent); color: #fff; font-size: 12px; }
-  .cena { display: grid; gap: 2px; padding-block: 12px; border-block: 1px solid var(--fk-obrys); }
-  .kwota { color: var(--fk-tekst-naglowek); }
-  .zawiera { display: grid; gap: 8px; }
-  .zawiera ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .zawiera li span { color: var(--fk-sukces); font-weight: 700; }
-  .koszty { display: grid; gap: 16px; padding: 24px; background: var(--fk-tlo-powierzchnia); }
-  .koszty h3 { margin: 0; }
-  .lista { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; }
-  .lista > div { display: grid; gap: 4px; align-content: start; padding: 16px; border-radius: 12px; background: var(--fk-tlo); }
-  .lista dt, .lista dd { margin: 0; }
+  /* Pakiety jak w cenniku na stronie głównej (wariant 3 z live, 02.12): pasek w kolorze kafla z numerem i ikoną, tytuł, tabliczka ceny; główny pakiet
+     w ciemnej satynie, uniesiony i wizualnie na środku (kolejność w kodzie bez zmian). */
+  .pakiety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; margin: 0; padding: 64px 0 0; list-style: none; }
+  .pakiet { position: relative; display: flex; flex-direction: column; border-radius: var(--radius-card); border: 1.5px solid var(--fk-obrys); background: var(--fk-tlo); color: var(--fk-tekst); }
+  .pakiet:nth-child(1) { order: 2; }
+  .pakiet:nth-child(2) { order: 1; }
+  .pakiet:nth-child(3) { order: 3; }
+  .pakiet.glowny { margin-top: -64px; border: 2px solid var(--pakiet-obrys); background: var(--fk-grad-czern); color: var(--fk-panel-czern-tekst); box-shadow: 0 24px 60px -16px color-mix(in srgb, var(--fk-panel-czern) 45%, transparent); }
+  .kolor-0 { --pakiet-grad: var(--fk-grad-kafel-7); --pakiet-tekst: var(--fk-kafel-7-tekst); --pakiet-obrys: var(--fk-kafel-7-obrys); }
+  .kolor-1 { --pakiet-grad: var(--fk-grad-kafel-4); --pakiet-tekst: var(--fk-kafel-4-tekst); --pakiet-obrys: var(--fk-kafel-4-obrys); }
+  .kolor-2 { --pakiet-grad: var(--fk-grad-kafel-2); --pakiet-tekst: var(--fk-kafel-2-tekst); --pakiet-obrys: var(--fk-kafel-2-obrys); }
+  .pasek { display: flex; align-items: center; gap: 12px; padding: 14px 24px; background: var(--pakiet-grad); color: var(--pakiet-tekst); border-bottom: 1px solid var(--pakiet-obrys); border-radius: calc(var(--radius-card) - 2px) calc(var(--radius-card) - 2px) 0 0; }
+  .glowny .pasek { padding: 22px 32px; }
+  .nr { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--pakiet-tekst); border-radius: 50%; }
+  .pasek-etykieta { flex: 1; margin: 0; color: var(--pakiet-tekst); }
+  .ikona { flex: none; }
+  .tresc { flex: 1; display: flex; flex-direction: column; gap: 20px; padding: 24px; }
+  .glowny .tresc { padding: 40px 32px; }
+  .tytul { display: grid; gap: 8px; }
+  .tytul > *, .tabliczka > * { margin: 0; }
+  .glowny .tytul h3, .glowny .tytul p { color: var(--fk-panel-czern-tekst); }
+  .tabliczka { display: grid; gap: 4px; padding: 16px 18px; border-radius: 12px; border: 1.5px solid var(--pakiet-obrys); background: var(--fk-tlo-powierzchnia); box-shadow: inset 0 1px 2px rgb(17 24 39 / 0.06); }
+  .glowny .tabliczka { background: var(--fk-panel-grafit); border-color: var(--fk-akcent-na-ciemnym); }
+  .glowny .tabliczka p { color: var(--fk-panel-czern-tekst); }
+  .kwota { font-size: 28px; }
+  .zawiera { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--fk-tekst-naglowek); }
+  .glowny .zawiera { border-top-color: var(--fk-panel-grafit); }
+  .zawiera p { margin: 0; }
+  .glowny .zawiera p, .glowny .zawiera li { color: var(--fk-panel-czern-tekst); }
+  .zawiera ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .zawiera li span { color: var(--pakiet-obrys); font-weight: 700; }
+  .glowny .zawiera li span { color: var(--fk-sukces-jasne-tlo); }
+  /* Przycisk „Opisz projekt” w każdym pakiecie (wariant 1 z live, 02.12): na dole treści, w obrysie; otwiera okno „Opisz projekt” z nazwą pakietu. */
+  .opisz { margin-top: auto; width: 100%; justify-content: center; min-height: 44px; background: transparent; color: var(--fk-tekst-naglowek); border: 2px solid var(--pakiet-obrys); }
+  .opisz:hover { background: var(--fk-tlo-powierzchnia); }
+  .glowny .opisz { color: var(--fk-panel-czern-tekst); border-color: var(--fk-akcent-na-ciemnym); }
+  .glowny .opisz:hover { background: var(--fk-panel-grafit); }
   @media (max-width: 1023.98px) {
-    .pakiety { grid-template-columns: minmax(0, 1fr); }
-    .pakiet { padding: 20px; }
-    .koszty { padding: 20px; }
-    .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pakiety { grid-template-columns: minmax(0, 1fr); padding-top: 16px; }
+    .pakiet:nth-child(n) { order: 0; }
+    .pakiet.glowny { margin-top: 0; }
+    .glowny .tresc { padding: 24px; }
+    .glowny .pasek { padding: 14px 24px; }
   }
 </style>

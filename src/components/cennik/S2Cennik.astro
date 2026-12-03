@@ -18,7 +18,6 @@ const ukl = [[grupy[0], grupy[2]], [grupy[1], grupy[3]]];
   <div class="kontener s2-wnetrze">
     <header class="naglowek">
       <div>
-        {t.etykieta && <p class="t-etykieta pomocniczy">{t.etykieta}</p>}
         <h2 id="s2-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
       </div>
       {t.lead && <p class="t-tresc lead">{t.lead}</p>}
@@ -34,16 +33,13 @@ const ukl = [[grupy[0], grupy[2]], [grupy[1], grupy[3]]];
                   {g.link_tekst && g.link_url && <a class="t-maly link" href={g.link_url}>{g.link_tekst} →</a>}
                 </div>
                 <ul role="list" class="pozycje">
-                  {g.pozycje.map((p: any, i: number) => (
+                  {g.pozycje.map((p: any) => (
                     <li class="pozycja">
                       <div class="opis">
                         <p class="t-tresc-mocna naglowkowy nazwa">{p.nazwa}</p>
                         {p.opis && <p class="t-maly pomocniczy">{p.opis}</p>}
                       </div>
-                      <p class="cena">
-                        <span class="t-liczba-m kwota">{p.kwota || p.tekst_zamiast_ceny}</span>
-                        {p.podpis_ceny && <span class="t-maly pomocniczy">{p.podpis_ceny}</span>}
-                      </p>
+                      <p class="cena"><span class="t-liczba-m kwota">{p.kwota || p.tekst_zamiast_ceny}</span>{p.podpis_ceny && <span class="t-maly pomocniczy">{p.podpis_ceny}</span>}</p>
                     </li>
                   ))}
                 </ul>
@@ -53,23 +49,23 @@ const ukl = [[grupy[0], grupy[2]], [grupy[1], grupy[3]]];
         ))}
       </div>
       {t.koszty.length > 0 && (
-        <div class="koszty">
-          <div class="koszty-naglowek">
-            <h3 class="t-h4 naglowkowy">{t.koszty_naglowek}</h3>
-            {t.koszty_podpis && <p class="t-maly pomocniczy">{t.koszty_podpis}</p>}
-          </div>
-          <dl class="koszty-lista">
-            {t.koszty.map((k: any) => (
-              <div>
-                <dt class="t-maly pomocniczy">{k.nazwa}</dt>
-                <dd class="t-h4 naglowkowy">{k.kwota}</dd>
-                {k.okres && <dd class="t-maly pomocniczy">{k.okres}</dd>}
-              </div>
-            ))}
-          </dl>
+      <div class="koszty">
+        <div class="koszty-naglowek">
+          <h3 class="t-h4 naglowkowy">{t.koszty_naglowek}</h3>
+          {t.koszty_podpis && <p class="t-maly pomocniczy">{t.koszty_podpis}</p>}
         </div>
-      )}
-      {t.uwaga && <p class="t-maly pomocniczy uwaga">{t.uwaga}</p>}
+        <dl class="koszty-lista">
+          {t.koszty.map((k: any) => (
+            <div>
+              <dt class="t-maly pomocniczy">{k.nazwa}</dt>
+              <dd class="t-h4 naglowkowy">{k.kwota}</dd>
+              {k.okres && <dd class="t-maly pomocniczy">{k.okres}</dd>}
+            </div>
+          ))}
+        </dl>
+      </div>
+    )}
+    {t.uwaga && <p class="t-maly pomocniczy uwaga">{t.uwaga}</p>}
     </div>
   </div>
 </section>
@@ -79,7 +75,7 @@ const ukl = [[grupy[0], grupy[2]], [grupy[1], grupy[3]]];
   .s2-wnetrze { display: grid; gap: 24px; }
   .naglowek { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
   .naglowek p { margin: 0; }
-  .naglowek h2 { margin: 8px 0 0; }
+  .naglowek h2 { margin: 0; font-size: calc(var(--fk-font-h2) * 1.15); }
   .lead { max-width: 420px; color: var(--fk-tekst); }
   .panel { display: grid; gap: 28px; padding: 32px; background: var(--fk-tlo-powierzchnia); }
   .kolumny { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; }
@@ -103,6 +99,20 @@ const ukl = [[grupy[0], grupy[2]], [grupy[1], grupy[3]]];
   .koszty-lista > div { display: grid; gap: 4px; align-content: start; padding: 16px; border-radius: 12px; background: var(--fk-tlo); }
   .koszty-lista dt, .koszty-lista dd { margin: 0; }
   .uwaga { margin: 0; }
+  /* Ruch (wariant 3 z live, 02.12): wiersze wjeżdżają przy przewijaniu, wiersz pod kursorem się podświetla. */
+  @keyframes wjazd { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  .pozycja { position: relative; }
+  .pozycja::before { content: ""; position: absolute; left: -16px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--fk-akcent); opacity: 0; transform: scaleY(0.2); transition: opacity var(--fk-czas-szybki), transform var(--fk-czas-szybki) var(--fk-krzywa-standard); }
+  .pozycja:is(:hover, :focus-within)::before { opacity: 1; transform: scaleY(1); }
+  .kwota { display: inline-block; transition: transform var(--fk-czas-szybki) var(--fk-krzywa-standard), color var(--fk-czas-szybki); }
+  .pozycja:is(:hover, :focus-within) .kwota { color: var(--fk-akcent); transform: translateX(-6px); }
+  @supports (animation-timeline: view()) {
+    .pozycja, .grupa-naglowek { animation: wjazd linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pozycja, .grupa-naglowek { animation: none; }
+    .pozycja::before, .kwota { transition: none; }
+  }
   @media (max-width: 1023.98px) {
     .panel { padding: 20px; }
     .kolumny { grid-template-columns: minmax(0, 1fr); gap: 28px; }
