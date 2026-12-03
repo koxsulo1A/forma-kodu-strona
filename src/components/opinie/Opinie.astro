@@ -8,7 +8,8 @@ import { getEntry } from 'astro:content';
 interface Props { naglowek?: string; id?: string; nr?: string }
 const { naglowek = 'Opinie klientów', id = 'opinie', nr = 'S3' } = Astro.props;
 const op = (await getEntry('opinieUstawienia', 'opinie'))!.data;
-const profile = (await getEntry('firma', 'firma'))!.data.profile ?? {};
+const firmaDane = (await getEntry('firma', 'firma'))!.data;
+const profile = firmaDane.profile ?? {};
 const lista = op.opinie;
 const pusty = lista.length === 0;
 const srodek = pusty ? 0 : lista.reduce((a, o) => a + o.ocena, 0) / lista.length;
@@ -18,8 +19,9 @@ const ileOpinii = `${n} ${n === 1 ? 'opinia' : n % 10 >= 2 && n % 10 <= 4 && (n 
 const nazwy = { google: 'Google', trustpilot: 'Trustpilot' } as const;
 const kiedy = (d: string) => new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
 const linki = [
-  profile.google_firma && { nazwa: 'Opinie w Google', url: profile.google_firma },
-  profile.trustpilot && { nazwa: 'Opinie na Trustpilot', url: profile.trustpilot },
+  profile.google_firma && { nazwa: 'Zobacz opinie w Google', url: profile.google_firma },
+  profile.trustpilot && { nazwa: 'Zobacz opinie na Trustpilot', url: profile.trustpilot },
+  firmaDane.link_opinii_google && { nazwa: 'Wystaw opinię w Google', url: firmaDane.link_opinii_google },
 ].filter(Boolean) as { nazwa: string; url: string }[];
 const gwiazdki = [1, 2, 3, 4, 5];
 ---
@@ -87,7 +89,7 @@ const gwiazdki = [1, 2, 3, 4, 5];
 
       {linki.length > 0 && (
         <ul class="opinie-linki">
-          {linki.map((l) => <li><a href={l.url} rel="noopener" target="_blank">{l.nazwa}</a></li>)}
+          {linki.map((l) => <li><a class="przycisk przycisk--drugi" href={l.url} rel="noopener" target="_blank">{l.nazwa}<span class="sr-only"> (otwiera się w nowej karcie)</span></a></li>)}
         </ul>
       )}
     </div>
@@ -120,7 +122,7 @@ const gwiazdki = [1, 2, 3, 4, 5];
   .kreska { display: block; height: 10px; border-radius: 5px; background: var(--fk-tlo-podniesione); }
   .kreska.krotka { width: 55%; }
   .komunikat { display: grid; gap: 8px; justify-items: center; text-align: center; }
-  .opinie-linki { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .opinie-linki { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
   @media (max-width: 1023.98px) {
     .karty-opinii.swipe { display: flex; gap: 12px; }
     .zarys { grid-template-columns: minmax(0, 1fr); }
