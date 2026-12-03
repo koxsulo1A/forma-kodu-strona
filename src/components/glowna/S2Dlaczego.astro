@@ -47,13 +47,15 @@ const kolory = ['bialy', 'zielen', 'khaki', 'fiolet'];
   .s2-naglowek { display: grid; gap: 20px; max-width: 1180px; }
   .mozaika { display: grid; grid-template-columns: 520fr 734fr; gap: 24px; }
   .kafel { border-radius: var(--radius-card); padding: 32px; display: grid; gap: 12px; align-content: start; }
-  .wyrozniony { background: var(--fk-grad-przelamanie); color: var(--fk-tekst-na-akcencie); grid-template-rows: auto auto 1fr auto; min-height: 507px; }
+  .wyrozniony { background: var(--fk-grad-przelamanie); color: var(--fk-kafel-2-tekst); grid-template-rows: auto auto 1fr auto; min-height: 507px; }
   /* Blok pytania biały z czarnym tekstem (Kacper przez impeccable live, 01.12). */
   .pytanie { grid-row: 4; display: grid; gap: 8px; padding: 20px 24px; background: var(--fk-tlo); color: var(--fk-tekst-naglowek); border-radius: var(--radius-control); }
   .pozostale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-areas: 'a a a a a a b b b b' 'c c c c d d d d d d'; gap: 24px; }
   .pozostale > :nth-child(1) { grid-area: a; } .pozostale > :nth-child(2) { grid-area: b; }
   .pozostale > :nth-child(3) { grid-area: c; } .pozostale > :nth-child(4) { grid-area: d; }
   .bialy { background: var(--fk-kafel-3-tlo); color: var(--fk-kafel-3-tekst); border: 1px solid var(--fk-kafel-3-obrys); }
+  /* Ciemny motyw (03.12): kafel biały jest wycięciem w1 (ciemna kratka), więc tekst jasny; kafel wyróżniony zawsze z białym tekstem na granacie. */
+  :global(:root[data-theme='dark']) .bialy { color: var(--fk-tekst-naglowek); }
   .zielen { background: var(--fk-grad-kafel-7); color: var(--fk-kafel-7-tekst); border: 1px solid var(--fk-kafel-7-obrys); } /* Kacper 25.11: morski zamiast zielonego, biały tekst */
   .khaki { background: var(--fk-grad-kafel-5); color: var(--fk-kafel-5-tekst); border: 1.5px solid var(--fk-kafel-5-obrys); }
   .fiolet { background: var(--fk-grad-kafel-4); color: var(--fk-kafel-4-tekst); border: 1px solid var(--fk-kafel-4-obrys); }
