@@ -51,7 +51,7 @@
         "pozycje": [
           { "nazwa": "Naprawa stron", "opis": "Najpierw diagnoza i lista usterek z priorytetami.", "cena": "", "tekst_zamiast_ceny": "wycena", "podpis_ceny": "po diagnozie" },
           { "nazwa": "Prowadzenie stron", "opis": "Zmiany treści, aktualizacje, kontrola działania.", "cena": "", "tekst_zamiast_ceny": "wycena", "podpis_ceny": "po rozmowie" },
-          { "nazwa": "Analiza SEO/GEO, ruchu i reklam", "opis": "Jak widzą Cię Google i asystenci AI.", "cena": "", "tekst_zamiast_ceny": "wkrótce", "podpis_ceny": "lista oczekujących" }
+          { "nazwa": "Analiza SEO/GEO, ruchu i reklam", "opis": "Jak widzą Cię Google i asystenci AI.", "cena": "", "tekst_zamiast_ceny": "wycena indywidualna", "podpis_ceny": "" }
         ]
       }
     ],
