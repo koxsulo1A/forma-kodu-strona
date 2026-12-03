@@ -1,0 +1,41 @@
+---
+// 36 S6 Darmowy pilotaż, wariant B (Figma 672:1336): ciemne okno W3 (satyna) z nagłówkiem, plakietką wolnych miejsc i trzema kartami „mówimy wprost”.
+// Wolne miejsca czytane z „Strona: Pilotaże” (kategoria Sklepy): jedno źródło, nie wpisujemy ich drugi raz.
+interface Props { t: any; wolne: number; miejsca: number }
+const { t, wolne, miejsca } = Astro.props;
+---
+<section class="s6 baza segment" id="pilotaz" data-segment="S6 Darmowy pilotaż" aria-labelledby="s6-h">
+  <div class="kontener">
+    <div class="okno">
+      <div class="gora">
+        <div class="tekst">
+          {t.etykieta && <p class="t-etykieta etykieta">{t.etykieta}</p>}
+          <h2 id="s6-h" class="t-h2">{t.naglowek}</h2>
+          <p class="t-tresc-l lead">{t.lead}</p>
+          {t.cta && <p><a class="przycisk przycisk--akcent" href="/pilotaze#zgloszenie">{t.cta}</a></p>}
+        </div>
+        {miejsca > 0 && <p class="plakietka t-etykieta">{wolne} {wolne === 1 ? 'wolne miejsce' : wolne >= 2 && wolne <= 4 ? 'wolne miejsca' : 'wolnych miejsc'} z {miejsca}</p>}
+      </div>
+      <ul role="list" class="karty">
+        {t.karty.map((k: string) => <li class="t-tresc">{k}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .s6 { padding-block: clamp(32px, 4vw, 56px); }
+  .okno { display: grid; gap: 28px; padding: clamp(24px, 3vw, 40px); border-radius: var(--radius-card); color: #f5f6f8; background: linear-gradient(135deg, #1c1d22 0%, #0e0e10 60%), #0e0e10; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12); }
+  .okno :is(h2, p) { margin: 0; color: inherit; }
+  .gora { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px 32px; }
+  .tekst { display: grid; gap: 14px; justify-items: start; max-width: 720px; }
+  .etykieta { color: var(--fk-akcent-na-ciemnym); }
+  .lead { color: #d7dbe2; }
+  .plakietka { padding: 8px 16px; border-radius: var(--radius-pill); background: var(--fk-sukces-jasne-tlo); color: var(--fk-sukces-jasne-tekst); white-space: nowrap; }
+  .karty { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .karty li { padding: 20px; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 12px; background: rgb(255 255 255 / 0.05); color: #f5f6f8; }
+  @media (max-width: 1023.98px) {
+    .karty { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; }
+    .karty li { flex: 0 0 85%; scroll-snap-align: start; }
+  }
+</style>

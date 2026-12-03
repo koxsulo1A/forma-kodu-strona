@@ -1,0 +1,49 @@
+---
+// 36 S4a Poza prostym sklepem (Figma 734:1224): cztery karty (wyszukiwarki AI, Allegro, B2B, przeniesienie sklepu). Telefon: karty jedna pod drugą.
+interface Props { t: any }
+const { t } = Astro.props;
+---
+<section class="s4a baza segment" id="rozszerzenia" data-segment="S4a Poza prostym sklepem" aria-labelledby="s4a-h">
+  <div class="kontener s4a-wnetrze">
+    <header class="naglowek">
+      {t.etykieta && <p class="t-etykieta pomocniczy">{t.etykieta}</p>}
+      <h2 id="s4a-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+      {t.lead && <p class="t-tresc-l pomocniczy lead">{t.lead}</p>}
+    </header>
+    <ul role="list" class="karty">
+      {t.karty.map((k: any) => (
+        <li class="karta" tabindex="0">
+          <p class="t-etykieta etykieta">{k.etykieta}</p>
+          <h3 class="t-h4 naglowkowy">{k.tytul}</h3>
+          <p class="t-tresc">{k.opis}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .s4a { padding-block: clamp(32px, 4vw, 56px); }
+  .s4a-wnetrze { display: grid; gap: 28px; }
+  .naglowek { display: grid; gap: 8px; }
+  .naglowek > * { margin: 0; }
+  .lead { max-width: 720px; }
+  /* Paski rozwijane (wariant 2 z live, 02.12): najechany lub aktywny pasek rośnie i pokazuje opis; domyślnie otwarty pierwszy. */
+  .karty { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .karta { flex: 1 1 0; min-height: 280px; display: grid; gap: 10px; align-content: space-between; overflow: hidden; padding: 28px; border: 1px solid var(--fk-obrys); border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); transition: flex-grow 420ms var(--fk-krzywa-wejscie), background-color var(--fk-czas-szybki); }
+  .karty:not(:hover):not(:focus-within) .karta:first-child, .karta:hover, .karta:focus-within { flex-grow: 2; background: var(--fk-tlo-podniesione); }
+  .karta:focus-visible { outline: 3px solid var(--fk-fokus); outline-offset: 2px; }
+  .karta h3 { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.1; }
+  .karta > p:last-child { opacity: 0; transform: translateY(8px); transition: opacity 260ms 120ms, transform 320ms 120ms var(--fk-krzywa-wejscie); }
+  .karty:not(:hover):not(:focus-within) .karta:first-child > p:last-child, .karta:hover > p:last-child, .karta:focus-within > p:last-child { opacity: 1; transform: none; }
+  .karta > * { margin: 0; }
+  .etykieta { color: var(--fk-akcent); }
+  @media (max-width: 1023.98px) {
+    .karty { flex-direction: column; }
+    .karta { min-height: 0; padding: 20px; }
+    .karta > p:last-child { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .karta, .karta > p:last-child { transition: none; }
+  }
+</style>

@@ -3,7 +3,7 @@ tytul: "Polityka prywatności"
 wersja: "1.3"
 obowiazuje_od: "{{data_publikacji}}"
 data_przegladu: "{{data_publikacji}}"
-zatwierdzone_przez_prawnika: false
+zatwierdzone_przez_prawnika: true
 ---
 
 

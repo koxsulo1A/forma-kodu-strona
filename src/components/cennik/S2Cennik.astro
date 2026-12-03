@@ -1,0 +1,125 @@
+---
+// 35 S2 Cennik wszystkich usług, jeden segment (Figma 662:2514): dwie kolumny grup z pozycjami (nazwa, opis, cena), pod spodem koszty stałe i uwaga.
+// Ceny z jednego cennika (relacja do kolekcji „Ceny”); pozycje bez ceny pokazują tekst („wycena”, „wkrótce”) z podpisem.
+// Telefon (Figma 664:2152): grupy jedna pod drugą, cena pod opisem; koszty stałe w siatce 2 kolumn.
+import { cena, cenaTekst } from '../../lib/ceny.mjs';
+interface Props { t: any }
+const { t } = Astro.props;
+const kwotaBez = (slug: string) => cenaTekst(cena(slug)).replace(/ netto.*$/, '');
+const grupy = t.grupy.map((g: any) => ({
+  ...g,
+  pozycje: g.pozycje.map((p: any) => ({ ...p, kwota: p.cena ? kwotaBez(p.cena) : '' })),
+}));
+const kolumny = [grupy.slice(0, 2), grupy.slice(2)];
+// Kolumna 1: strony + sklepy, kolumna 2: automatyzacje + naprawa (jak na makiecie). Kolejność w panelu: strony, automatyzacje, sklepy, naprawa.
+const ukl = [[grupy[0], grupy[2]], [grupy[1], grupy[3]]];
+---
+<section class="s2 baza segment" id="cennik" data-segment="S2 Cennik" aria-labelledby="s2-h">
+  <div class="kontener s2-wnetrze">
+    <header class="naglowek">
+      <div>
+        <h2 id="s2-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+      </div>
+      {t.lead && <p class="t-tresc lead">{t.lead}</p>}
+    </header>
+    <div class="panel wyciecie">
+      <div class="kolumny">
+        {ukl.map((kol) => (
+          <div class="kolumna">
+            {kol.filter(Boolean).map((g: any) => (
+              <section class="grupa" aria-label={g.nazwa}>
+                <div class="grupa-naglowek">
+                  <h3 class="t-h4 naglowkowy">{g.nazwa}</h3>
+                  {g.link_tekst && g.link_url && <a class="t-maly link" href={g.link_url}>{g.link_tekst} →</a>}
+                </div>
+                <ul role="list" class="pozycje">
+                  {g.pozycje.map((p: any) => (
+                    <li class="pozycja">
+                      <div class="opis">
+                        <p class="t-tresc-mocna naglowkowy nazwa">{p.nazwa}</p>
+                        {p.opis && <p class="t-maly pomocniczy">{p.opis}</p>}
+                      </div>
+                      <p class="cena"><span class="t-liczba-m kwota">{p.kwota || p.tekst_zamiast_ceny}</span>{p.podpis_ceny && <span class="t-maly pomocniczy">{p.podpis_ceny}</span>}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ))}
+      </div>
+      {t.koszty.length > 0 && (
+      <div class="koszty">
+        <div class="koszty-naglowek">
+          <h3 class="t-h4 naglowkowy">{t.koszty_naglowek}</h3>
+          {t.koszty_podpis && <p class="t-maly pomocniczy">{t.koszty_podpis}</p>}
+        </div>
+        <dl class="koszty-lista">
+          {t.koszty.map((k: any) => (
+            <div>
+              <dt class="t-maly pomocniczy">{k.nazwa}</dt>
+              <dd class="t-h4 naglowkowy">{k.kwota}</dd>
+              {k.okres && <dd class="t-maly pomocniczy">{k.okres}</dd>}
+            </div>
+          ))}
+        </dl>
+      </div>
+    )}
+    {t.uwaga && <p class="t-maly pomocniczy uwaga">{t.uwaga}</p>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .s2 { padding-block: clamp(24px, 2.5vw, 36px) clamp(40px, 5vw, 72px); }
+  .s2-wnetrze { display: grid; gap: 24px; }
+  .naglowek { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+  .naglowek p { margin: 0; }
+  .naglowek h2 { margin: 0; font-size: calc(var(--fk-font-h2) * 1.15); }
+  .lead { max-width: 420px; color: var(--fk-tekst); }
+  .panel { display: grid; gap: 28px; padding: 32px; background: var(--fk-tlo-powierzchnia); }
+  .kolumny { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; }
+  .kolumna { display: grid; gap: 36px; align-content: start; }
+  .grupa-naglowek { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 8px; }
+  .grupa-naglowek h3 { margin: 0; }
+  .link { color: var(--fk-akcent); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .link:is(:hover, :focus-visible) { text-decoration: underline; }
+  .pozycje { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--fk-obrys); }
+  .pozycja { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 14px; border-bottom: 1px solid var(--fk-obrys); }
+  .pozycja:last-child { border-bottom: 0; }
+  .opis { display: grid; gap: 4px; max-width: 330px; }
+  .opis p { margin: 0; }
+  .cena { display: grid; justify-items: end; gap: 2px; margin: 0; text-align: right; white-space: nowrap; }
+  .kwota { color: var(--fk-tekst-naglowek); }
+  .pozycja:nth-child(1) .kwota { color: var(--fk-akcent); }
+  .koszty { display: grid; gap: 16px; padding-top: 28px; border-top: 1px solid var(--fk-obrys); }
+  .koszty-naglowek { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+  .koszty-naglowek > * { margin: 0; }
+  .koszty-lista { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; }
+  .koszty-lista > div { display: grid; gap: 4px; align-content: start; padding: 16px; border-radius: 12px; background: var(--fk-tlo); }
+  .koszty-lista dt, .koszty-lista dd { margin: 0; }
+  .uwaga { margin: 0; }
+  /* Ruch (wariant 3 z live, 02.12): wiersze wjeżdżają przy przewijaniu, wiersz pod kursorem się podświetla. */
+  @keyframes wjazd { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  .pozycja { position: relative; }
+  .pozycja::before { content: ""; position: absolute; left: -16px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--fk-akcent); opacity: 0; transform: scaleY(0.2); transition: opacity var(--fk-czas-szybki), transform var(--fk-czas-szybki) var(--fk-krzywa-standard); }
+  .pozycja:is(:hover, :focus-within)::before { opacity: 1; transform: scaleY(1); }
+  .kwota { display: inline-block; transition: transform var(--fk-czas-szybki) var(--fk-krzywa-standard), color var(--fk-czas-szybki); }
+  .pozycja:is(:hover, :focus-within) .kwota { color: var(--fk-akcent); transform: translateX(-6px); }
+  @supports (animation-timeline: view()) {
+    .pozycja, .grupa-naglowek { animation: wjazd linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pozycja, .grupa-naglowek { animation: none; }
+    .pozycja::before, .kwota { transition: none; }
+  }
+  @media (max-width: 1023.98px) {
+    .panel { padding: 20px; }
+    .kolumny { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .kolumna { gap: 28px; }
+    .pozycja { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .opis { max-width: none; }
+    .cena { justify-items: start; text-align: left; }
+    .koszty-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

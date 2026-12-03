@@ -1,0 +1,15 @@
+{
+  "adres": "/sklepy-internetowe",
+  "seo_tytul": "Sklep internetowy od 4 000 zł netto: ile kosztuje?",
+  "seo_opis": "Sklep internetowy od {{kwota:sklepy-internetowe-prosty-sklep}} zł netto: katalog, koszyk, płatności online i wysyłka. Zakres na piśmie, adres testowy, panel produktów.",
+  "intencja": "Ile kosztuje sklep internetowy?",
+  "og_obraz": "/og/sklepy-internetowe.png",
+  "og_obraz_alt": "Sklep internetowy od 4 000 zł netto",
+  "noindex": false,
+  "canonical": "",
+  "aktualizacja": "{{data_publikacji}}",
+  "schema": [
+    "WebPage",
+    "BreadcrumbList"
+  ]
+}
