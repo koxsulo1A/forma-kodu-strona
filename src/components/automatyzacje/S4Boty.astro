@@ -38,7 +38,7 @@ const { t } = Astro.props;
   .zakladki { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
   .zakladki[hidden] { display: none; }
   .zakladki button { flex: none; display: inline-flex; align-items: center; padding: 12px 20px; border-radius: var(--radius-pill); border: 1px solid var(--fk-obrys-kontrolka); background: none; color: var(--fk-tekst-pomocniczy); cursor: pointer; font: inherit; }
-  .zakladki [aria-selected='true'] { background: var(--fk-grad-zakladka); color: var(--fk-tekst-na-akcencie); border-color: transparent; box-shadow: var(--fk-cien-zakladka); }
+  .zakladki [aria-selected='true'] { background: var(--fk-grad-zakladka); color: var(--fk-tekst-na-gradiencie); border-color: transparent; box-shadow: var(--fk-cien-zakladka); }
   .panel { display: grid; grid-template-columns: minmax(0, 364fr) minmax(0, 820fr); gap: 64px; padding: 48px; border-radius: var(--radius-card); background: var(--fk-grad-czern); color: var(--fk-panel-czern-tekst); }
   .panel[hidden] { display: none; }
   .panel + .panel { margin-top: 0; }
