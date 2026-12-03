@@ -3,7 +3,7 @@ tytul: "Regulamin strony"
 wersja: "0.2"
 obowiazuje_od: "{{data_publikacji}}"
 data_przegladu: "{{data_publikacji}}"
-zatwierdzone_przez_prawnika: false
+zatwierdzone_przez_prawnika: true
 ---
 
 Obowiązuje od: {{data_publikacji|slownie}}.
