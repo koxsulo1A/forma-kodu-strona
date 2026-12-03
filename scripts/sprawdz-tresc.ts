@@ -20,7 +20,7 @@ import { dirname, resolve } from 'node:path';
 import sharp from 'sharp'; // jest w zależnościach Astro (domyślna obsługa obrazów)
 const katalog = 'src/content/realizacje';
 for (const f of existsSync(katalog) ? readdirSync(katalog).filter((n) => n.endsWith('.md')) : []) {
-  const sciezka = readFileSync(`${katalog}/${f}`, 'utf8').match(/^zdjecie_glowne:\s*['"]?([^'"\n]+)/m)?.[1];
+  const sciezka = readFileSync(`${katalog}/${f}`, 'utf8').match(/^zdjecie_glowne:\s*['"]?([^'"\r\n]+)/m)?.[1];
   const tekst = readFileSync(`${katalog}/${f}`, 'utf8');
   if (!/^typ:\s*['"]?przykład układu/m.test(tekst) && !tekst.replace(/^---[\s\S]*?\n---/, '').trim()) { bledy++; console.error(`✗ realizacje/${f}: brak opisu „O projekcie” (podstrona 31b)`); }
   if (!sciezka) { bledy++; console.error(`✗ realizacje/${f}: brak zdjęcia głównego`); continue; }

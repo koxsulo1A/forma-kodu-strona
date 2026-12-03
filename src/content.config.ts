@@ -27,6 +27,7 @@ const firma = defineCollection({
     email: z.string(),
     email_dane_osobowe: z.string(),
     telefon: z.string(),
+    link_opinii_google: z.string().default(''),
     domena: z.string(),
     obszar_dzialania: z.array(z.string()),
     rok_zalozenia: z.string(),
