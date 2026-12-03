@@ -1,0 +1,89 @@
+---
+// 36 S2 Dla kogo, wariant D (Figma 733:1224): „Kim jesteś?”, przełącznik czterech sytuacji, po wybraniu opis po lewej i lista „W Twoim sklepie” po prawej.
+// Bez JS widać wszystkie cztery panele jeden pod drugim; z JS jeden aktywny (przyciski z aria-pressed, strzałki lewo/prawo).
+interface Props { t: any }
+const { t } = Astro.props;
+---
+<section class="s2 baza segment" id="dla-kogo" data-segment="S2 Dla kogo" aria-labelledby="s2-h">
+  <div class="kontener s2-wnetrze" data-wybor>
+    <header class="naglowek">
+      {t.etykieta && <p class="t-etykieta pomocniczy">{t.etykieta}</p>}
+      <h2 id="s2-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+      {t.lead && <p class="t-tresc-l pomocniczy">{t.lead}</p>}
+    </header>
+    <div class="wyciecie panel">
+      <div class="przelacznik" role="group" aria-label={t.naglowek}>
+        {t.opcje.map((o: any, i: number) => <button type="button" class="opcja t-tresc-mocna" data-opcja={i} aria-pressed={i === 0 ? 'true' : 'false'}>{o.nazwa}</button>)}
+      </div>
+      {t.opcje.map((o: any, i: number) => (
+        <div class="zawartosc" data-panel={i} hidden={i !== 0 ? true : undefined}>
+          <div class="opis">
+            <h3 class="t-h3 naglowkowy">{o.nazwa}</h3>
+            <p class="t-tresc-l">{o.opis}</p>
+          </div>
+          <div class="lista">
+            <h4 class="t-h4 naglowkowy">{t.panel_naglowek}</h4>
+            <ul role="list">{o.punkty.map((p: string) => <li><span class="znak" aria-hidden="true">✓</span><span class="t-tresc">{p}</span></li>)}</ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-wybor]').forEach((root) => {
+    const przyciski = [...root.querySelectorAll<HTMLButtonElement>('[data-opcja]')];
+    const panele = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const ustaw = (n: number) => {
+      przyciski.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+      panele.forEach((p, i) => { p.hidden = i !== n; });
+    };
+    przyciski.forEach((b, i) => {
+      b.addEventListener('click', () => ustaw(i));
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const n = (i + (e.key === 'ArrowRight' ? 1 : przyciski.length - 1)) % przyciski.length;
+        przyciski[n].focus(); ustaw(n); e.preventDefault();
+      });
+    });
+  });
+</script>
+
+<style>
+  .s2 { padding-block: clamp(32px, 4vw, 56px); }
+  .s2-wnetrze { display: grid; gap: 28px; }
+  .naglowek { display: grid; gap: 8px; }
+  .naglowek > * { margin: 0; }
+  .panel { display: grid; gap: 28px; padding: 32px; background: var(--fk-tlo-powierzchnia); }
+  /* Przełącznik z przesuwającą się tabletką (wariant „ruch” z live, 02.12). Panel ma dokładnie cztery sytuacje (Keystatic: 4 do 4). */
+  .przelacznik { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 4px; border: 1px solid var(--fk-obrys-kontrolka); border-radius: var(--radius-pill); background: var(--fk-tlo); }
+  .przelacznik::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: var(--radius-pill); background: var(--fk-panel-czern); transition: transform 345ms var(--fk-krzywa-wejscie); }
+  .przelacznik:has(.opcja:nth-child(2)[aria-pressed='true'])::before { transform: translateX(100%); }
+  .przelacznik:has(.opcja:nth-child(3)[aria-pressed='true'])::before { transform: translateX(200%); }
+  .przelacznik:has(.opcja:nth-child(4)[aria-pressed='true'])::before { transform: translateX(300%); }
+  .opcja { position: relative; z-index: 1; padding: 10px 18px; min-height: 48px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--fk-tekst-naglowek); text-align: center; cursor: pointer; transition: color 218ms; }
+  .opcja[aria-pressed='true'] { color: #fff; }
+  .opcja:focus-visible { outline: 2px solid var(--fk-fokus); outline-offset: 2px; }
+  .zawartosc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .zawartosc[hidden] { display: none; }
+  .zawartosc:not([hidden]) { animation: odslon 509ms var(--fk-krzywa-wejscie) both; }
+  @keyframes odslon { from { clip-path: inset(0 100% 0 0); opacity: 0.2; } to { clip-path: inset(0); opacity: 1; } }
+  .opis, .lista { display: grid; gap: 12px; align-content: start; }
+  .opis > *, .lista > * { margin: 0; }
+  .lista ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .lista li { display: flex; gap: 10px; }
+  .znak { color: var(--fk-sukces); font-weight: 700; }
+  @media (max-width: 1023.98px) {
+    .panel { padding: 20px; }
+    .zawartosc { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .przelacznik { display: flex; overflow-x: auto; border-radius: var(--radius-card); }
+    .przelacznik::before { display: none; }
+    .opcja { white-space: nowrap; }
+    .opcja[aria-pressed='true'] { background: var(--fk-panel-czern); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zawartosc:not([hidden]) { animation: none; }
+    .przelacznik::before, .opcja { transition: none; }
+  }
+</style>

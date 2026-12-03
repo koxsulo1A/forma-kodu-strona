@@ -12,11 +12,12 @@ type Pozycja = { url?: string; nazwa: string; opis?: string; sheet?: boolean; wk
 // cel (Kacper 01.12): klik w nazwę przenosi na początek strony, a strzałka obok rozwija panel (najechanie też).
 // „Case study” nie ma jeszcze własnej strony, więc prowadzi na /realizacje.
 const grupy: { id: string; nazwa: string; sciezki: string[]; pozycje: Pozycja[]; notka?: string; link?: string; cel?: string }[] = [
-  { id: 'oferta', nazwa: 'Oferta', sciezki: ['/strony-internetowe', '/automatyzacje', '/analiza-seo-geo'], pozycje: [
+  { id: 'oferta', nazwa: 'Oferta', sciezki: ['/strony-internetowe', '/automatyzacje', '/sklepy-internetowe', '/analiza-seo-geo', '/cennik'], pozycje: [
     { url: '/strony-internetowe', nazwa: 'Strony internetowe', opis: 'Od strony na szablonie po stronę pisaną od zera.' },
+    { url: '/sklepy-internetowe', nazwa: 'Sklepy internetowe', opis: 'Katalog, koszyk, płatności i wysyłka.' },
     { url: '/automatyzacje', nazwa: 'Automatyzacje', opis: 'Boty, przypomnienia i formularze, które pracują same.' },
-    { url: '/analiza-seo-geo', nazwa: 'Analiza SEO/GEO', opis: 'Jak widzą Cię Google i asystenci AI.', wkrotce: true },
-    { url: '/#cennik', nazwa: 'Cennik', opis: 'Pakiety na start i koszty stałe.' },
+    { url: '/analiza-seo-geo', nazwa: 'Analiza SEO/GEO', opis: 'Jak widzą Cię Google i asystenci AI.' },
+    { url: '/cennik', nazwa: 'Cennik', opis: 'Pakiety na start i koszty stałe.' },
   ] },
   { id: 'pilotaze', nazwa: 'Pilotaże', sciezki: ['/pilotaze'], cel: '/pilotaze', pozycje: [
     { url: '/pilotaze#jak-dziala', nazwa: 'Jak działa pilotaż', opis: 'Krok po kroku, od zgłoszenia do wyniku.' },

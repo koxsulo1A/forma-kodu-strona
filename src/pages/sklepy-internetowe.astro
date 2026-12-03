@@ -1,0 +1,37 @@
+---
+// /sklepy-internetowe (makieta 36, komputer 1440 i telefon 375). Treść: panel Keystatic → „Strona 36: Sklepy internetowe” (src/content/strony/sklepy-internetowe.json).
+// Kolejność jak na makiecie: S1 hero, S2 dla kogo, S3 zakres, S4a rozszerzenia, S4 pakiety, S4b proces, S6 pilotaż, S7 pytania, S8 formularz.
+// Wolne miejsca pilotażu: z „Strona: Pilotaże” (kategoria Sklepy).
+import Uklad from '../layouts/Uklad.astro';
+import { trescStrony } from '../lib/tresc';
+import S1Hero from '../components/sklepy/S1Hero.astro';
+import S2DlaKogo from '../components/sklepy/S2DlaKogo.astro';
+import S3Zakres from '../components/sklepy/S3Zakres.astro';
+import S4aPoza from '../components/sklepy/S4aPoza.astro';
+import S4Pakiety from '../components/sklepy/S4Pakiety.astro';
+import S7Koszta from '../components/strony-internetowe/S7Koszta.astro';
+import S6Pilotaz from '../components/sklepy/S6Pilotaz.astro';
+import S7Pytania from '../components/sklepy/S7Pytania.astro';
+import S8Opisz from '../components/sklepy/S8Opisz.astro';
+import ProcesPasek from '../components/sekcje/ProcesPasek.astro';
+
+const t = await trescStrony('strona-sklepy-internetowe');
+if (!t) throw new Error('Brak treści strony: src/content/strony/sklepy-internetowe.json');
+const pilotaze = await trescStrony('strona-pilotaze');
+// Koszty stałe: ten sam segment „Koszta po stronie klienta” co na stronie głównej i w ofercie stron (Kacper 02.12); treść z „Strony internetowe”.
+const internetowe = await trescStrony('strona-strony-internetowe');
+const kat = pilotaze?.s2_kategorie?.kategorie?.find?.((k: any) => k.nazwa === 'Sklepy');
+const okruszki = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'Oferta', url: '/strony-internetowe' }, { nazwa: 'Sklepy internetowe', url: '/sklepy-internetowe' }];
+---
+<Uklad strona="sklepy-internetowe" nazwaStrony="Sklepy internetowe" okruszki={okruszki}>
+  <S1Hero t={t.s1_hero} />
+  <S2DlaKogo t={t.s2_dla_kogo} />
+  <S3Zakres t={t.s3_zakres} />
+  <S4aPoza t={t.s4a_poza} />
+  <S4Pakiety t={t.s4_pakiety} />
+  <S7Koszta t={internetowe.s7_koszta} nr="S4c" />
+  <ProcesPasek t={t.s4b_proces} nr="S4b" />
+  <S6Pilotaz t={t.s6_pilotaz} wolne={kat?.wolne ?? 0} miejsca={kat?.miejsca ?? 0} />
+  <S7Pytania t={t.s7_pytania} />
+  <S8Opisz t={t.s8_formularz} />
+</Uklad>
