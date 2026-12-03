@@ -83,7 +83,7 @@ const { t } = Astro.props;
 .bloki .blok { flex: 1 1 0; min-width: 0; min-height: 420px; overflow: hidden; align-content: space-between; padding: 24px; background: var(--fk-tlo-powierzchnia); transition: flex-grow 420ms var(--fk-krzywa-wejscie), background 260ms, color 260ms; }
 .bloki:not(:hover):not(:focus-within) .blok:first-child, .bloki .blok:hover, .bloki .blok:focus-within { flex-grow: 2; background: var(--fk-grad-czern); color: var(--fk-panel-czern-tekst); border-color: transparent; }
 .bloki:not(:hover):not(:focus-within) .blok:first-child h3, .bloki .blok:hover h3, .bloki .blok:focus-within h3, .bloki:not(:hover):not(:focus-within) .blok:first-child .pytania li, .bloki .blok:hover .pytania li, .bloki .blok:focus-within .pytania li { color: inherit; }
-.bloki:not(:hover):not(:focus-within) .blok:first-child .notka, .bloki .blok:hover .notka, .bloki .blok:focus-within .notka { background: var(--fk-zielen-przycisk); color: var(--fk-tlo); font-weight: 600; }
+.bloki:not(:hover):not(:focus-within) .blok:first-child .notka, .bloki .blok:hover .notka, .bloki .blok:focus-within .notka { background: var(--fk-zielen-przycisk); color: var(--fk-krok-koncowy-tekst); font-weight: 600; }
 .bloki .ik { background: var(--fk-tlo); }
 .bloki .pytania, .bloki .notka { opacity: 0; transform: translateY(8px); transition: opacity 260ms 120ms, transform 320ms 120ms var(--fk-krzywa-wejscie); }
 .bloki:not(:hover):not(:focus-within) .blok:first-child .pytania, .bloki .blok:hover .pytania, .bloki .blok:focus-within .pytania, .bloki:not(:hover):not(:focus-within) .blok:first-child .notka, .bloki .blok:hover .notka, .bloki .blok:focus-within .notka { opacity: 1; transform: none; }
