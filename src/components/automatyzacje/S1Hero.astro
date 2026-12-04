@@ -3,6 +3,8 @@
 // czat z botem (klikalny, stała wysokość, nowe wiadomości przewijają się w środku) → diagram automatyzacji → automatyczny recepcjonista.
 // Bez oznaczeń „przykład” i bez etykiet atutów nad H1 (Kacper 25.11). Zachowanie: data-czat-demo (9d) i data-okna (9g) w strona.ts.
 // Bez JS albo bez ruchu: okna jedno pod drugim.
+// Tło po prawej (29 S1 „ŻYWA STRONA”, Kacper 03.12): ekran przepływu automatyzacji, rozmycie 8 px, wygaszenie w lewo, tylko od 1024 px.
+import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 const kroki = [
@@ -14,6 +16,7 @@ const kroki = [
 const pola = [['Usługa', 'Trening personalny'], ['Termin', 'wtorek i czwartek, 11:00–12:00'], ['Telefon', 'podany'], ['E-mail', 'podany']];
 ---
 <section class="s1 baza segment" id="start" data-segment="S1 Hero" aria-labelledby="s1-h">
+  <div class="s1-foto"><ZdjecieTla nazwa="automatyzacje-s1" zaslona={74} rozmycie={8} zanik="lewo" sizes="60vw" priorytet /></div>
   <div class="kontener s1-wnetrze">
     <div class="tekst">
       <h1 id="s1-h" class="t-display naglowkowy">{t.h1}</h1>
@@ -72,6 +75,9 @@ const pola = [['Usługa', 'Trening personalny'], ['Termin', 'wtorek i czwartek, 
 </section>
 
 <style>
+  .s1 { isolation: isolate; overflow: hidden; }
+  .s1-foto { position: absolute; z-index: -1; inset: 0 0 0 36%; display: none; }
+  @media (min-width: 1024px) { .s1-foto { display: block; } }
   .s1 { padding-block: clamp(24px, 3.5vw, 51px) 38px; }
   .s1-wnetrze { display: grid; grid-template-columns: minmax(0, 718fr) minmax(0, 542fr); gap: 52px; align-items: center; }
   .tekst { display: grid; gap: 24px; }

@@ -137,7 +137,8 @@ const sciezka = Astro.url.pathname.replace(/\/$/, '') || '/';
     width: min(100% - 2 * var(--fk-margines), var(--fk-szerokosc)); margin-inline: auto;
   }
   .pasek-logo { flex: none; border-radius: 4px; }
-  .pasek-linki { flex: 1; display: flex; justify-content: center; }
+  /* Linki przy prawej krawędzi, 32 px przed przełącznikiem motywu (Kacper 04.12, makiety „ŻYWA STRONA”). */
+  .pasek-linki { flex: 1; display: flex; justify-content: flex-end; padding-right: 8px; }
   .grupy { display: flex; gap: 8px; }
   .grupa { position: relative; }
   .grupa-przycisk {

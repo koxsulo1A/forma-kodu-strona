@@ -1,12 +1,15 @@
 ---
 // 30 S7 Od pomiaru do kroku: nagłówek przyklejony po lewej, oś pionowa 5 punktów (RAMY → KROK), przykładowy wpis pod punktem 04 (WNIOSEK).
 // Punkty podświetlają się po przejściu połowy ekranu (data-os-pionowa, strona.ts 9c).
+// Blok nagłówka ze zdjęciem raportu w tle (30 S7 „ŻYWA STRONA”, Kacper 04.12): przyklejony, zjeżdża w dół razem z krokami 01–05; zasłona 80%, rozmycie 6/5 px.
+import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 ---
 <section class="s7 baza segment" id="raport" data-segment="S7 Od pomiaru do kroku" aria-labelledby="s7-h">
   <div class="kontener s7-wnetrze">
     <header class="naglowek">
+      <ZdjecieTla nazwa="analiza-s7" zaslona={80} rozmycie={6} sizes="(min-width: 1024px) 40vw, 90vw" />
       <p class="plakietki">{t.plakietki.map((p: string) => <span class="t-etykieta plak">{p}</span>)}</p>
       <h2 id="s7-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
       {t.lead && <p class="t-tresc-l pomocniczy">{t.lead}</p>}
@@ -32,7 +35,7 @@ const { t } = Astro.props;
 <style>
   .s7 { padding-block: clamp(48px, 5vw, 72px); }
   .s7-wnetrze { display: grid; grid-template-columns: minmax(0, 440fr) minmax(0, 776fr); gap: 96px; align-items: start; }
-  .naglowek { display: grid; gap: 12px; position: sticky; top: calc(var(--fk-wys-paska) + 24px); }
+  .naglowek { display: grid; gap: 12px; position: sticky; top: calc(var(--fk-wys-paska) + 24px); padding: 28px; border-radius: 16px; background: var(--fk-tlo-powierzchnia); isolation: isolate; overflow: hidden; }
   .plakietki { display: flex; flex-wrap: wrap; gap: 8px; }
   .plak { padding: 4px 12px; border-radius: var(--radius-pill); border: 1px solid var(--fk-akcent); color: var(--fk-akcent); }
   .os li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 24px; padding-bottom: 36px; }
@@ -45,7 +48,7 @@ const { t } = Astro.props;
   .przyklad .plak { margin-right: 6px; }
   @media (max-width: 1023.98px) {
     .s7-wnetrze { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .naglowek { position: static; }
+    .naglowek { position: static; padding: 24px 20px; }
     .os li { gap: 14px; padding-bottom: 24px; }
   }
 </style>

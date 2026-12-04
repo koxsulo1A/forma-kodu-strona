@@ -2,6 +2,8 @@
 // 29 S4 Co potrafią, a czego nie (wariant C): ciemny panel, nagłówek bloku po lewej, lista z plakietkami „Co potrafi” / „Czego nie potrafi” po prawej.
 // Trzy bloki (bot, recepcjonista, automatyzacja procesu). Od 1024 px blok zmienia się przewijaniem jak w makiecie (ruch.ts, punkt 6), zakładki z nazwami pokazują, który jest aktywny (bez znaczników 1/3–3/3, Kacper 25.11 17:31).
 // Bez JS wszystkie trzy bloki widać jeden pod drugim. Telefon: zakładki przewijane w poziomie, lista w jednej kolumnie.
+// Tło panelu: fale ze shadera z makiety (29 S4 „ŻYWA STRONA”), zasłona 72% w kolorze panelu, bez rozmycia.
+import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 ---
@@ -20,6 +22,7 @@ const { t } = Astro.props;
     </div>
     {t.bloki.map((b: any, i: number) => (
       <div class="panel" role="tabpanel" id={`s4-b-${i}`} aria-labelledby={`s4-z-${i}`} tabindex="0">
+        <ZdjecieTla nazwa="automatyzacje-s4-shader" zaslona={72} rozmycie={0} sizes="(min-width: 1024px) 90vw, 100vw" />
         <div class="panel-naglowek"><h3 class="t-h3">{b.tytul}</h3>{b.podtytul && <p class="t-tresc">{b.podtytul}</p>}</div>
         <ul role="list" class="lista">
           {b.potrafi.map((p: string) => <li><span class="t-etykieta plak tak">Co potrafi</span><span class="t-tresc-l">{p}</span></li>)}
@@ -39,7 +42,7 @@ const { t } = Astro.props;
   .zakladki[hidden] { display: none; }
   .zakladki button { flex: none; display: inline-flex; align-items: center; padding: 12px 20px; border-radius: var(--radius-pill); border: 1px solid var(--fk-obrys-kontrolka); background: none; color: var(--fk-tekst-pomocniczy); cursor: pointer; font: inherit; }
   .zakladki [aria-selected='true'] { background: var(--fk-grad-zakladka); color: var(--fk-tekst-na-gradiencie); border-color: transparent; box-shadow: var(--fk-cien-zakladka); }
-  .panel { display: grid; grid-template-columns: minmax(0, 364fr) minmax(0, 820fr); gap: 64px; padding: 48px; border-radius: var(--radius-card); background: var(--fk-grad-czern); color: var(--fk-panel-czern-tekst); }
+  .panel { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 364fr) minmax(0, 820fr); gap: 64px; padding: 48px; border-radius: var(--radius-card); background: var(--fk-grad-czern); color: var(--fk-panel-czern-tekst); }
   .panel[hidden] { display: none; }
   .panel + .panel { margin-top: 0; }
   .panel-naglowek { display: grid; gap: 12px; align-content: start; }

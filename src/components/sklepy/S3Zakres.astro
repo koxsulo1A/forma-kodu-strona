@@ -1,6 +1,10 @@
 ---
 // 36 S3 Co dostajesz, wariant B (Figma 733:1252), układ „mozaika” wybrany w trybie live 02.12: sześć elementów standardu w kolorowych kaflach 4 kolumny. Telefon: jedna karta swipe ze wskaźnikiem (wzorzec makiety 28), start od 01.
+// Zdjęcie w tle każdego kafla (36 S3 „ŻYWA STRONA”, Kacper 03.12): zasłona 68% na kaflach niebieskim, fioletowym i piaskowym, 85% na pozostałych; rozmycie 6/5 px.
+import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any }
+const zdjecia = ['sklepy-s3-1', 'sklepy-s3-2', 'sklepy-s3-3', 'sklepy-s3-4', 'sklepy-s3-5', 'sklepy-s3-6'];
+const zaslony = [85, 68, 68, 68, 85, 85] as const;
 const { t } = Astro.props;
 const dwa = (i: number) => String(i + 1).padStart(2, '0');
 ---
@@ -14,6 +18,7 @@ const dwa = (i: number) => String(i + 1).padStart(2, '0');
     <ul role="list" class="siatka" tabindex="0" aria-label={t.naglowek}>
       {t.punkty.map((p: any, i: number) => (
         <li class="karta">
+          {zdjecia[i] && <ZdjecieTla nazwa={zdjecia[i]} zaslona={zaslony[i]} rozmycie={6} sizes="(min-width: 1024px) 50vw, 85vw" />}
           <span class="znak" aria-hidden="true">✓</span>
           <h3 class="t-h4 naglowkowy">{p.tytul}</h3>
           <p class="t-tresc">{p.opis}</p>
@@ -32,7 +37,7 @@ const dwa = (i: number) => String(i + 1).padStart(2, '0');
   .lead { max-width: 760px; }
   /* Mozaika kafli (wariant 2 z live, 02.12): asymetryczne kafle w kolorach kafli z reszty strony. */
   .siatka { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(190px, auto); gap: 12px; margin: 0; padding: 0; list-style: none; }
-  .karta { position: relative; display: grid; gap: 8px; align-content: space-between; padding: 28px; border: 0; border-radius: 32px; color: var(--fk-kafel-3-tekst); }
+  .karta { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 8px; align-content: space-between; padding: 28px; border: 0; border-radius: 32px; color: var(--fk-kafel-3-tekst); }
   .karta h3, .karta p { color: inherit; }
   .karta:nth-child(1), .karta:nth-child(6) { grid-column: span 2; }
   .karta:nth-child(1) { background: var(--fk-grad-kafel-1); color: var(--fk-kafel-1-tekst); }

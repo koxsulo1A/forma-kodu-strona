@@ -1,15 +1,20 @@
 ---
 // 28 S6 Pakiety i cennik (Figma 203:953): baza W2, trzy karty w ciemnej satynie (kafel 6, Kacper 28.11), nagłówek wyśrodkowany. Ceny są niżej, w S14 (jeden cennik).
 // Telefon: jedna karta swipe ze wskaźnikiem od 01.
+// Zdjęcie w tle każdego pakietu (28 S6 „ŻYWA STRONA”, Kacper 03.12): podstawowa = galeria prostych szablonów, szyta na miarę = narzędzie projektowe,
+// od A do Z = zaawansowany kod i makieta. Zasłona 74% w kolorze karty, rozmycie 6/5 px.
+import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any }
+const zdjecia = ['strony-s6-podstawowa', 'strony-s6-dedykowana', 'strony-s6-od-a-do-z'];
 const { t } = Astro.props;
 ---
 <section class="s6 baza segment" id="pakiety" data-segment="S6 Pakiety" aria-labelledby="s6-h">
   <div class="kontener s6-wnetrze">
     <h2 id="s6-h" class="t-h2 naglowkowy s6-naglowek">{t.naglowek}</h2>
     <ul role="list" class="pakiety swipe" data-swipe="s6-wskaznik">
-      {t.pakiety.map((p: any) => (
+      {t.pakiety.map((p: any, i: number) => (
         <li class="wyciecie satyna">
+          {zdjecia[i] && <ZdjecieTla nazwa={zdjecia[i]} zaslona={74} rozmycie={6} sizes="(min-width: 1024px) 33vw, 90vw" />}
           <h3 class="t-h3 naglowkowy">{p.nazwa}</h3>
           <p class="t-tresc">{p.opis}</p>
           <ul role="list" class="zakres">{p.zawiera.map((z: string) => <li class="t-tresc">{z}</li>)}</ul>
@@ -28,7 +33,7 @@ const { t } = Astro.props;
   .s6-wnetrze { display: grid; gap: 40px; }
   .pakiety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .s6-naglowek { text-align: center; }
-  .pakiety > li { display: grid; gap: 20px; align-content: start; padding: 32px; }
+  .pakiety > li { position: relative; isolation: isolate; display: grid; gap: 20px; align-content: start; padding: 32px; }
   .satyna {
     background: radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.07), transparent 55%), var(--fk-grad-kafel-6);
     color: var(--fk-kafel-6-tekst); border-color: var(--fk-kafel-6-obrys);

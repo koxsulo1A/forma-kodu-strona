@@ -1,0 +1,54 @@
+---
+// Zdjęcie jako tło bloku (makiety „ŻYWA STRONA 03.12”, zasady Kacpra 03.12): kadr samego ekranu, rozmycie i zasłona w kolorze bloku.
+// Zasłona = kolor bloku nad zdjęciem. Zamiast osobnej warstwy zdjęcie ma krycie (1 − zasłona) nad tłem bloku: wynik jest ten sam,
+// a działa z gradientami i w obu motywach bez powielania kolorów.
+// Rozmycie z Figmy (6 px komputer, 5 px telefon) to w CSS ok. połowa tej wartości (blur w Figmie liczy średnicę, w CSS odchylenie).
+// Warstwa wypełnia najbliższego rodzica z position; rodzic potrzebuje `isolation: isolate`, a treść leży nad warstwą (z-index -1).
+// CSP blokuje atrybut style, więc warianty są klasami.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const pliki = import.meta.glob<{ default: ImageMetadata }>('../../assets/zdjecia/*.webp', { eager: true });
+
+interface Props {
+  nazwa: string; // plik w src/assets/zdjecia bez rozszerzenia
+  zaslona?: 68 | 72 | 74 | 80 | 82 | 85; // krycie zasłony w %
+  rozmycie?: 0 | 3 | 6 | 8; // wartość z Figmy (komputer); na telefonie o 1 mniej
+  zanik?: 'brak' | 'lewo' | 'dol'; // miękkie wygaszenie krawędzi (29 S1/S2, 30 S1)
+  pozycja?: string; // object-position, np. 'center top' (tylko z listy klas niżej)
+  szerokosci?: number[];
+  sizes?: string;
+  priorytet?: boolean; // hero nad zgięciem: bez lazy
+}
+const { nazwa, zaslona = 74, rozmycie = 6, zanik = 'brak', pozycja = 'srodek', szerokosci = [480, 960], sizes = '(min-width: 1024px) 50vw, 100vw', priorytet = false } = Astro.props;
+const plik = pliki[`../../assets/zdjecia/${nazwa}.webp`];
+if (!plik) throw new Error(`Brak zdjęcia src/assets/zdjecia/${nazwa}.webp`);
+const maks = plik.default.width;
+const w = [...new Set(szerokosci.map((x) => Math.min(x, maks)))];
+---
+<div class:list={['zdjecie-tla', `zt-z${zaslona}`, `zt-r${rozmycie}`, `zt-zanik-${zanik}`, `zt-poz-${pozycja}`]} aria-hidden="true">
+  <Image src={plik.default} alt="" widths={w} sizes={sizes} loading={priorytet ? 'eager' : 'lazy'} decoding="async" />
+</div>
+
+<style>
+  .zdjecie-tla { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+  .zdjecie-tla img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 300ms cubic-bezier(0, 0, 0.2, 1); }
+  .zt-poz-gora img { object-position: center top; }
+  .zt-poz-lewo img { object-position: left center; }
+  .zt-poz-prawo img { object-position: right center; }
+
+  .zt-z68 img { opacity: 0.32; } .zt-z72 img { opacity: 0.28; } .zt-z74 img { opacity: 0.26; }
+  .zt-z80 img { opacity: 0.2; } .zt-z82 img { opacity: 0.18; } .zt-z85 img { opacity: 0.15; }
+
+  /* Ciemny motyw: jasne ekrany pod jasną zasłoną (80–85%) dają szare tło; mocniejsza zasłona trzyma kontrast tekstu pomocniczego ≥ 4,5:1. */
+  :global(:root[data-theme='dark']) .zt-z80 img, :global(:root[data-theme='dark']) .zt-z82 img { opacity: 0.12; }
+  :global(:root[data-theme='dark']) .zt-z85 img { opacity: 0.1; }
+
+  .zt-r3 img { filter: blur(1.5px); } .zt-r6 img { filter: blur(3px); } .zt-r8 img { filter: blur(4px); }
+  @media (max-width: 767.98px) {
+    .zt-r6 img { filter: blur(2.5px); } .zt-r8 img { filter: blur(3.5px); }
+  }
+
+  .zt-zanik-lewo { mask-image: linear-gradient(to right, transparent, #000 45%); }
+  .zt-zanik-dol { mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+</style>

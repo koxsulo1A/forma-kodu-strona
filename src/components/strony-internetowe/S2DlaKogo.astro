@@ -1,6 +1,9 @@
 ---
 // 28 S2 Dla kogo: trzy bloki z infografiką branży i pytaniami klienta, wybór jak w paskach sklepów (impeccable live, 02.12). Telefon: jedna karta swipe ze wskaźnikiem od 01 (zasada mobile 28).
+// Zdjęcie branży w tle bloku (28 S2 „ŻYWA STRONA”, Kacper 03.12): na komputerze widać je w bloku aktywnym (zasłona 82% w kolorze bloku), na telefonie w każdej karcie.
+import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any }
+const zdjecia = ['strony-s2-salon', 'strony-s2-gabinet', 'strony-s2-studio'];
 const { t } = Astro.props;
 ---
 <section class="s2 baza segment" id="dla-kogo" data-segment="S2 Dla kogo" aria-labelledby="s2-h">
@@ -15,6 +18,7 @@ const { t } = Astro.props;
         const pytania = pierwsze.replace(/[.?!]+$/, '').split(/,\s+|\s+i\s+(?=[a-ząćęłńóśźż])/).map((p: string) => p.charAt(0).toUpperCase() + p.slice(1));
         return (
           <li class="blok" tabindex="0">
+            {zdjecia[i] && <ZdjecieTla nazwa={zdjecia[i]} zaslona={82} rozmycie={6} sizes="(min-width: 1024px) 45vw, 90vw" />}
             <span class={`ik ik-${i}`} aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <h3 class="t-h3 naglowkowy">{b.branza}</h3>
             <ol class="pytania">{pytania.map((p: string) => <li>{p}</li>)}</ol>
@@ -39,6 +43,8 @@ const { t } = Astro.props;
   @media (min-width: 1024px) { .bloki { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
   .blok { display: grid; gap: 14px; align-content: start; padding: 24px; border: 1px solid var(--fk-obrys); border-radius: 16px; background: var(--fk-tlo); }
   .blok h3 { margin: 0; }
+  .blok { position: relative; isolation: isolate; }
+  .blok :global(.zdjecie-tla) { transition: opacity 320ms var(--fk-krzywa-wejscie); }
   .pytania { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
   .pytania li { position: relative; padding-left: 22px; font-size: var(--fk-font-tresc, 16px); line-height: 1.35; color: var(--fk-tekst-naglowek); font-weight: 600; counter-increment: p; }
   .pytania li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 9px; height: 9px; border-radius: 50%; background: var(--fk-akcent); }
@@ -87,7 +93,9 @@ const { t } = Astro.props;
 .bloki .ik { background: var(--fk-tlo); }
 .bloki .pytania, .bloki .notka { opacity: 0; transform: translateY(8px); transition: opacity 260ms 120ms, transform 320ms 120ms var(--fk-krzywa-wejscie); }
 .bloki:not(:hover):not(:focus-within) .blok:first-child .pytania, .bloki .blok:hover .pytania, .bloki .blok:focus-within .pytania, .bloki:not(:hover):not(:focus-within) .blok:first-child .notka, .bloki .blok:hover .notka, .bloki .blok:focus-within .notka { opacity: 1; transform: none; }
+.bloki .blok :global(.zdjecie-tla) { opacity: 0; }
+.bloki:not(:hover):not(:focus-within) .blok:first-child :global(.zdjecie-tla), .bloki .blok:hover :global(.zdjecie-tla), .bloki .blok:focus-within :global(.zdjecie-tla) { opacity: 1; }
 .bloki .blok:focus-visible { outline: 3px solid var(--fk-fokus); outline-offset: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .bloki .blok, .bloki .pytania, .bloki .notka { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bloki .blok, .bloki .pytania, .bloki .notka, .blok :global(.zdjecie-tla) { transition: none; } }
 </style>

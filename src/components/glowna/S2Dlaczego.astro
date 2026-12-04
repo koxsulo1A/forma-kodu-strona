@@ -1,5 +1,6 @@
 ---
 // 27 S2 Dlaczego my (wariant A: mozaika). Kafel wyróżniony (przełamanie) + 4 kafle: biały, zieleń, khaki, fiolet + pasek „za rok”.
+// Kratka pod treścią każdego kafla i złoty kafel z białym tekstem: makieta 27b „ŻYWA STRONA” (Kacper 03.12).
 // Telefon: kafle jako jedna karta swipe ze wskaźnikiem od 01 (zasada mobile 28).
 interface Props { t: any }
 const { t } = Astro.props;
@@ -59,6 +60,16 @@ const kolory = ['bialy', 'zielen', 'khaki', 'fiolet'];
   .zielen { background: var(--fk-grad-kafel-7); color: var(--fk-kafel-7-tekst); border: 1px solid var(--fk-kafel-7-obrys); } /* Kacper 25.11: morski zamiast zielonego, biały tekst */
   .khaki { background: var(--fk-grad-kafel-5); color: var(--fk-kafel-5-tekst); border: 1.5px solid var(--fk-kafel-5-obrys); }
   .fiolet { background: var(--fk-grad-kafel-4); color: var(--fk-kafel-4-tekst); border: 1px solid var(--fk-kafel-4-obrys); }
+  /* Kratka w każdym kafelku (27b S4, Kacper 03.12): linie co 24 px przysłonięte kolorem bloku (zasłona 72%) i rozmyte.
+     Kafel biały jest wycięciem w1, więc kratkę ma już z warstwy W1. */
+  .kafel:not(.w1) { position: relative; isolation: isolate; }
+  .kafel:not(.w1)::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    background-image: linear-gradient(to right, rgb(255 255 255 / 0.16) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.16) 1px, transparent 1px);
+    background-size: 24px 24px; filter: blur(1px);
+  }
+  /* Złoty kafel (Kacper 03.12): ciemniejsze złoto i biały tekst, kontrast ok. 5,9:1. */
+  .pozostale > li.kafel.khaki { background: linear-gradient(135deg, #8f6b29, #6b4f1c); color: #fff; border-color: #6b4f1c; }
   .pasek { display: grid; grid-template-columns: auto 1fr; gap: 64px; align-items: baseline; padding-top: 32px; border-top: 1px solid var(--fk-obrys); }
 
   /* Komputer: nagłówek z boku (zostaje przy przewijaniu), kafle w kolumnie po prawej (wariant 2 z impeccable live, 01.12). */
@@ -72,6 +83,7 @@ const kolory = ['bialy', 'zielen', 'khaki', 'fiolet'];
     .pasek { grid-column: 2; grid-template-columns: 1fr; gap: 8px; }
   }
 
+  @media (max-width: 767.98px) { .kafel:not(.w1)::before { background-size: 20px 20px; } }
   @media (max-width: 1023.98px) {
     .mozaika { grid-template-columns: 1fr; gap: 16px; }
     .wyrozniony { min-height: 0; padding: 28px 24px; }
