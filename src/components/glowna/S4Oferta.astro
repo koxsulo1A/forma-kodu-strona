@@ -1,16 +1,19 @@
 ---
 // 27 S4 Oferta (wariant C: siatka bento). Kolejność usług z panelu: 1–2 rząd 1, 3–4 grupa „Opieka”, 5–6 grupa „Sklepy”, 7–8 rząd 3.
 // Pole „status” jest w panelu, ale na komputerze go nie pokazujemy (decyzja schematu); „wkrótce” widać po obrysie i w treści.
+// Zdjęcia w każdym kafelku (27b S6 „ŻYWA STRONA”, Kacper 03.12): treść ekranu dopasowana do usługi, zasłona 74% w kolorze kafla, rozmycie 6/5 px.
 // Telefon: każdy rząd jako karta swipe ze wskaźnikiem od 01 (makieta 375 / S4).
+import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 const u = t.uslugi;
 const kafel = (x: any, styl: string, duzy = false) => ({ ...x, styl, duzy });
+const zdjecia = ['glowna-s6-strony', 'glowna-s6-wordpress', 'glowna-s6-naprawa', 'glowna-s6-prowadzenie', 'glowna-s6-sklepy', 'glowna-s6-migracje', 'glowna-s6-automatyzacje', 'glowna-s6-seo'];
 const wszystkie = [
   kafel(u[0], 'zielen', true), kafel(u[1], 'niebieski'),
   kafel(u[2], 'bialy'), kafel(u[3], 'bialy'), kafel(u[4], 'bialy'), kafel(u[5], 'bialy'),
   kafel(u[6], 'fiolet', true), kafel(u[7], 'wkrotce'),
-].filter((x) => x.nazwa);
+].map((x, i) => ({ ...x, zdjecie: zdjecia[i] })).filter((x) => x.nazwa);
 ---
 <section class="s4 baza segment" id="oferta" data-segment="S4 Oferta" aria-labelledby="s4-h">
   <div class="kontener s4-wnetrze">
@@ -28,6 +31,7 @@ const wszystkie = [
     <ul role="list" class="bento swipe" data-swipe="s4-wskaznik">
       {wszystkie.map((x, i) => (
         <li class:list={['usluga', x.styl, { duzy: x.duzy, grupa: x.styl === 'bialy', w1: x.styl === 'wkrotce' }]} data-i={i + 1}>
+          <ZdjecieTla nazwa={x.zdjecie} zaslona={74} rozmycie={6} sizes={x.duzy ? '(min-width: 1024px) 50vw, 90vw' : '(min-width: 1024px) 33vw, 90vw'} />
           {x.styl === 'bialy' && (i === 2 || i === 4) && <p class="t-maly grupa-nazwa">{i === 2 ? t.grupa_opieka : t.grupa_sklepy}</p>}
           <div class="usluga-gora">
             <h3 class="t-h4">{x.nazwa}</h3>
@@ -63,7 +67,7 @@ const wszystkie = [
   .podpozycje { display: flex; flex-wrap: wrap; gap: 8px; }
   .podpozycje li { padding: 8px 12px; border: 1px solid currentColor; border-radius: var(--radius-control); }
   .zielen { background: var(--fk-grad-kafel-7); color: var(--fk-kafel-7-tekst); border: 1px solid var(--fk-kafel-7-obrys); } /* Kacper 25.11: morski zamiast zielonego, biały tekst */
-  .niebieski { background: var(--fk-grad-przelamanie); color: var(--fk-tekst-na-akcencie); }
+  .niebieski { background: var(--fk-grad-przelamanie); color: var(--fk-tekst-na-gradiencie); }
   .fiolet { background: var(--fk-grad-kafel-4); color: var(--fk-kafel-4-tekst); border: 1px solid var(--fk-kafel-4-obrys); }
   .wkrotce { border: 1.5px solid var(--fk-obrys-kontrolka); color: var(--fk-kafel-3-tekst); background: var(--fk-tlo); }
   :global(:root[data-theme='dark']) .wkrotce { color: var(--fk-tekst); }
@@ -105,6 +109,7 @@ const wszystkie = [
   .bento > li[data-i='8'] { --k: var(--fk-panel-czern); }
   .bento > li.usluga.usluga[data-i] { background: color-mix(in srgb, var(--k) 50%, var(--fk-panel-grafit)); color: #fff; border: 1px solid rgb(255 255 255 / 0.14); }
   .bento > li :is(h3, p, li) { color: inherit; }
+  .bento > li.usluga { position: relative; isolation: isolate; }
 
   @media (max-width: 1023.98px) {
     .s4-gora { padding-bottom: 0; }

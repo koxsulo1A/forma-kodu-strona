@@ -12,6 +12,7 @@
   --fk-tekst: #1f2937;
   --fk-tekst-pomocniczy: #4b5563;
   --fk-tekst-na-akcencie: #ffffff;
+  --fk-tekst-na-gradiencie: #ffffff; /* ciemne gradienty (przełamanie, zakładka, s9, zieleń) mają ciemne tło w obu motywach, więc tekst zawsze biały */
   --fk-akcent: #5638cc;
   --fk-akcent-hover: #4e34be;
   --fk-akcent-active: #432ca6;

@@ -2,7 +2,11 @@
 // 32 S2 Wybierz kategorię: 6 kart w 2 rzędach po 3. „Miejsca” obok nazwy: wolne zielone, zajęte przerywane; kategoria wkrótce ma kartę z przerywaną ramką, bez miejsc.
 // Przycisk zależy od statusu: nabór → „Zapytaj o pilotaż” (do formularza), komplet → „Zapisz się na listę”, wkrótce → „Powiadom mnie” (oba: sheet „Powiadom mnie”).
 // Liczby miejsc ustawia Kacper w panelu; plakietka pod leadem jest pusta (zasada 25.11: bez dopisków „przykładowe dane”). Telefon: jedna karta swipe ze wskaźnikiem od 01.
+// Zdjęcie w tle każdej karty (32 S2 „ŻYWA STRONA”, Kacper 03.12): ekran zgodny z kategorią, zasłona 80% w kolorze karty, rozmycie 6/5 px.
+// Hover (plansza 848:1536): karta ×1,03, zdjęcie ×1,08, 300 ms ease-out, cień; na telefonie to samo przy naciśnięciu; przy ograniczeniu ruchu tylko cień.
+import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any }
+const zdjecia = ['pilotaze-s2-strony', 'pilotaze-s2-sklepy', 'pilotaze-s2-aplikacje', 'pilotaze-s2-naprawa', 'pilotaze-s2-automatyzacje', 'pilotaze-s2-seo'];
 const { t } = Astro.props;
 const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce}`.trim()
   : k.status === 'komplet' || k.wolne === 0 ? `Komplet: 0 z ${k.miejsca}. Możesz zapisać się na listę oczekujących.`
@@ -17,11 +21,12 @@ const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce
       {t.plakietka && <p><span class="t-etykieta plak">{t.plakietka}</span></p>}
     </header>
     <ul role="list" class="siatka swipe" data-swipe="s2-wskaznik">
-      {t.kategorie.map((k: any) => {
+      {t.kategorie.map((k: any, i: number) => {
         const wkrotce = k.status === 'wkrótce';
         const komplet = !wkrotce && (k.status === 'komplet' || k.wolne === 0);
         return (
           <li class:list={['karta', { wkrotce }]}>
+            {zdjecia[i] && <ZdjecieTla nazwa={zdjecia[i]} zaslona={80} rozmycie={6} sizes="(min-width: 1024px) 33vw, 90vw" />}
             <div class="gora">
               <h3 class="t-h4 naglowkowy">{k.nazwa}</h3>
               {!wkrotce && <span class="miejsca" aria-hidden="true">{Array.from({ length: k.miejsca }, (_, i) => <i class={i < k.wolne ? 'wolne' : 'zajete'}></i>)}</span>}
@@ -48,6 +53,14 @@ const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce
   .plak { display: inline-block; padding: 4px 12px; border-radius: var(--radius-pill); border: 1px solid var(--fk-obrys-kontrolka); }
   .siatka { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .karta { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); border: 1px solid var(--fk-obrys); }
+  .karta { isolation: isolate; overflow: hidden; transition: transform 300ms cubic-bezier(0, 0, 0.2, 1), box-shadow 300ms cubic-bezier(0, 0, 0.2, 1); }
+  .karta:hover, .karta:focus-within, .karta:active { transform: scale(1.03); box-shadow: 0 12px 32px rgb(14 17 23 / 0.22); z-index: 1; }
+  .karta:hover :global(.zdjecie-tla img), .karta:focus-within :global(.zdjecie-tla img), .karta:active :global(.zdjecie-tla img) { transform: scale(1.08); }
+  @media (prefers-reduced-motion: reduce) {
+    .karta, .karta :global(.zdjecie-tla img) { transition: box-shadow 300ms; }
+    .karta:hover, .karta:focus-within, .karta:active { transform: none; }
+    .karta:hover :global(.zdjecie-tla img), .karta:focus-within :global(.zdjecie-tla img), .karta:active :global(.zdjecie-tla img) { transform: scale(1.06); }
+  }
   .wkrotce { background: var(--fk-tlo-podniesione); border: 1px dashed var(--fk-obrys-kontrolka); }
   .gora { display: flex; align-items: center; gap: 16px; }
   /* Trzy „miejsca” zamiast pierścienia (wariant 1 „Delight” z impeccable live, 01.12). */

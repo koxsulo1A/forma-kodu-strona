@@ -3,7 +3,10 @@
 // Wskazana (mysz albo klawiatura) rozszerza się, pozostałe przygasają; domyślnie szersza jest pierwsza. Plakietka „wkrótce” i link w każdej.
 // Ruch (Figma 513:934, Kacper 25.11 16:06): segment przypięty, każdy odcinek przewijania wsuwa z lewej kolejną kartę (ruch.ts, krokiPrzypiete).
 // Bez JS, przy „ogranicz ruch” i na telefonie: karty widać od razu, jedna pod drugą.
+// Tła kolumn (30 S3 „ŻYWA STRONA”, Kacper 03.12): lejek i wykresy ruchu, analityka, wyniki wyszukiwania z AI; zasłona 72%, rozmycie 6 (pierwsza) i 3 (pozostałe).
+import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any }
+const zdjecia = ['analiza-s3-1', 'analiza-s3-2', 'analiza-s3-3'];
 const { t } = Astro.props;
 const n = t.punkty.length;
 ---
@@ -16,6 +19,7 @@ const n = t.punkty.length;
     <ul role="list" class="karty">
       {t.punkty.map((p: any, i: number) => (
         <li class:list={['karta', { szeroka: i === n - 1, waska: i === 0 && n > 2 }]} data-krok={i + 1}>
+          {zdjecia[i] && <ZdjecieTla nazwa={zdjecia[i]} zaslona={72} rozmycie={i === 0 ? 6 : 3} sizes="(min-width: 1024px) 45vw, 90vw" />}
           <h3 class="tytul">{p.tytul}</h3>
           <p class="opis">{p.opis}</p>
           <p class="dol"><span class="t-etykieta plak">wkrótce</span><a class="link" href="#mierzymy">Zobacz zakres<span class="sr-only">: {p.tytul}</span></a></p>
@@ -32,6 +36,7 @@ const n = t.punkty.length;
   .naglowek > * { margin: 0; }
   .karty { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
   .karta {
+    position: relative; isolation: isolate; overflow: hidden;
     display: grid; gap: 12px; align-content: end; min-height: 300px; padding: 28px 32px 32px; border-radius: 16px; color: #f1f4f9;
     background: radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.18), transparent 55%), linear-gradient(0deg, #0e1117 8%, var(--k, var(--fk-kafel-7-tlo)));
   }

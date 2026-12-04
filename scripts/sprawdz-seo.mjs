@@ -68,7 +68,7 @@ for (const f of pliki) {
     } catch (e) { blad(`JSON-LD nie jest poprawnym JSON: ${e.message}`); }
   }
 
-  for (const m of h.matchAll(/<img\b[^>]*>/gi)) if (!/\salt=/i.test(m[0])) blad(`obraz bez alt: ${m[0].slice(0, 80)}`);
+  for (const m of h.matchAll(/<img\b[^>]*>/gi)) if (!/\salt(=|[\s>])/i.test(m[0])) // samo „alt” (bez wartości) = alt="" po minifikacji Astro: obraz dekoracyjny blad(`obraz bez alt: ${m[0].slice(0, 80)}`);
   for (const m of h.matchAll(/<input\b(?![^>]*type=["'](?:hidden|submit|button)["'])[^>]*>/gi)) {
     const id = m[0].match(/\sid=["']([^"']+)["']/)?.[1];
     if (!id || !new RegExp(`<label[^>]*for=["']${id}["']`).test(h)) if (!/aria-label/.test(m[0])) blad(`pole formularza bez etykiety: ${m[0].slice(0, 80)}`);

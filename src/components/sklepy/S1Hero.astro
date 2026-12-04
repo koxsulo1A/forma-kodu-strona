@@ -3,6 +3,9 @@
 // Makieta to ilustracja (aria-hidden): treść karty z panelu, nie prawdziwy produkt. Telefon: makieta pod tekstem, pełna szerokość.
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
 import { rt } from '../../lib/tresc';
+import { Image } from 'astro:assets';
+import kubek from '../../assets/zdjecia/sklepy-s1-kubek.webp';
+// Zdjęcie produktu w karcie (36 S1 „ŻYWA STRONA”, Kacper 03.12): zielony kubek ceramiczny, bez rozmycia.
 interface Props { t: any }
 const { t } = Astro.props;
 const kwota = cenaTekst(cena(t.cena)).replace(/ netto.*$/, '');
@@ -24,7 +27,7 @@ const uwaga = rt(t.uwaga);
     <div class="okno">
       <div class="pasek"><i></i><i></i><i></i><span class="adres t-maly">twojsklep.pl/produkt</span></div>
       <div class="karta">
-        <div class="zdjecie"><span class="kubek"></span></div>
+        <div class="zdjecie"><Image src={kubek} alt="" widths={[320, 640]} sizes="(min-width: 1024px) 18vw, 45vw" loading="eager" /></div>
         <div class="dane">
           {t.produkt_kategoria && <p class="t-etykieta pomocniczy">{t.produkt_kategoria}</p>}
           <p class="t-h4 naglowkowy nazwa">{t.produkt_nazwa}</p>
@@ -59,13 +62,14 @@ const uwaga = rt(t.uwaga);
   .adres { margin-left: 12px; padding: 2px 12px; border-radius: var(--radius-pill); background: var(--fk-tlo); color: var(--fk-tekst-pomocniczy); }
   .karta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 20px; }
   .zdjecie { display: grid; place-items: center; min-height: 220px; border-radius: 12px; background: var(--fk-tlo-podniesione); }
-  .kubek { width: 84px; height: 96px; border-radius: 10px 10px 28px 28px; background: var(--fk-sukces-jasne-tlo); box-shadow: inset -10px 0 0 rgb(0 0 0 / 0.08); }
+  .zdjecie { overflow: hidden; }
+  .zdjecie img { display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
   .dane { display: grid; gap: 8px; align-content: start; }
   .dane > * { margin: 0; }
   .warianty { display: flex; gap: 6px; flex-wrap: wrap; }
   .wariant { padding: 3px 10px; border: 1px solid var(--fk-obrys); border-radius: var(--radius-pill); }
   .wariant.on { border-color: var(--fk-akcent); color: var(--fk-akcent); }
-  .koszyk { padding: 10px 14px; border-radius: 10px; background: var(--fk-akcent); color: #fff; text-align: center; font-weight: 600; }
+  .koszyk { padding: 10px 14px; border-radius: 10px; background: var(--fk-akcent); color: var(--fk-tekst-na-akcencie); text-align: center; font-weight: 600; }
   .gosc b { color: var(--fk-akcent); }
   @media (max-width: 1023.98px) {
     .s1-wnetrze { grid-template-columns: minmax(0, 1fr); gap: 28px; }

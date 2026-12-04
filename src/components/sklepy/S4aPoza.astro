@@ -1,6 +1,9 @@
 ---
 // 36 S4a Poza prostym sklepem (Figma 734:1224): cztery karty (wyszukiwarki AI, Allegro, B2B, przeniesienie sklepu). Telefon: karty jedna pod drugą.
+// Zdjęcie w tle każdej karty (36 S4 „ŻYWA STRONA”, Kacper 03.12): produkt w czacie AI, oferta w serwisie aukcyjnym, panel B2B, przeniesienie sklepu; zasłona 85%, rozmycie 6/5 px.
+import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any }
+const zdjecia = ['sklepy-s4-1', 'sklepy-s4-2', 'sklepy-s4-3', 'sklepy-s4-4'];
 const { t } = Astro.props;
 ---
 <section class="s4a baza segment" id="rozszerzenia" data-segment="S4a Poza prostym sklepem" aria-labelledby="s4a-h">
@@ -11,8 +14,9 @@ const { t } = Astro.props;
       {t.lead && <p class="t-tresc-l pomocniczy lead">{t.lead}</p>}
     </header>
     <ul role="list" class="karty">
-      {t.karty.map((k: any) => (
+      {t.karty.map((k: any, i: number) => (
         <li class="karta" tabindex="0">
+          {zdjecia[i] && <ZdjecieTla nazwa={zdjecia[i]} zaslona={85} rozmycie={6} sizes="(min-width: 1024px) 40vw, 90vw" />}
           <p class="t-etykieta etykieta">{k.etykieta}</p>
           <h3 class="t-h4 naglowkowy">{k.tytul}</h3>
           <p class="t-tresc">{k.opis}</p>
@@ -30,7 +34,7 @@ const { t } = Astro.props;
   .lead { max-width: 720px; }
   /* Paski rozwijane (wariant 2 z live, 02.12): najechany lub aktywny pasek rośnie i pokazuje opis; domyślnie otwarty pierwszy. */
   .karty { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
-  .karta { flex: 1 1 0; min-height: 280px; display: grid; gap: 10px; align-content: space-between; overflow: hidden; padding: 28px; border: 1px solid var(--fk-obrys); border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); transition: flex-grow 420ms var(--fk-krzywa-wejscie), background-color var(--fk-czas-szybki); }
+  .karta { position: relative; isolation: isolate; flex: 1 1 0; min-height: 280px; display: grid; gap: 10px; align-content: space-between; overflow: hidden; padding: 28px; border: 1px solid var(--fk-obrys); border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); transition: flex-grow 420ms var(--fk-krzywa-wejscie), background-color var(--fk-czas-szybki); }
   .karty:not(:hover):not(:focus-within) .karta:first-child, .karta:hover, .karta:focus-within { flex-grow: 2; background: var(--fk-tlo-podniesione); }
   .karta:focus-visible { outline: 3px solid var(--fk-fokus); outline-offset: 2px; }
   .karta h3 { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.1; }
