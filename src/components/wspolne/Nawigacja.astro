@@ -4,6 +4,7 @@
 // Pod paskiem fioletowy pasek postępu 0–100%. Gdy pasek schowany, po prawej pojawia się boczny wskaźnik segmentów (WskaznikSegmentow.astro).
 // Przyciski: W1 (linki), W2 (Opisz projekt), W3 (menu < 1024 px), W12 (motyw). Bez JS: linki widoczne, menu i motyw ukryte.
 import Logo from './Logo.astro';
+import LogoAnimowane from './LogoAnimowane.astro';
 import { getEntry } from 'astro:content';
 // Kacper 25.11: rozwijane przyciski Oferta, Pilotaże, Realizacje, Case study, Kontakt (panel rozwija się w dół, jak opis „Linki” 93:38).
 const firma = (await getEntry('firma', 'firma'))!.data;
@@ -39,7 +40,7 @@ const sciezka = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <header class="pasek" data-pasek>
   <div class="pasek-wnetrze">
-    <a class="pasek-logo" href="/" aria-label="Forma Kodu, strona główna"><Logo /></a>
+    <a class="pasek-logo" href="/" aria-label="Forma Kodu, strona główna"><LogoAnimowane /></a>
     <nav class="pasek-linki" aria-label="Główna">
       <ul role="list" class="grupy">
         {grupy.map((g) => g.link ? (
