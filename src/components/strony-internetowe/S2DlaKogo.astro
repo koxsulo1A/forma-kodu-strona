@@ -148,12 +148,14 @@ const { t } = Astro.props;
   .karnet { background: var(--fk-tlo); border: 1px solid var(--fk-obrys); }
   .pierwszy { background: var(--fk-zielen-przycisk); color: var(--fk-krok-koncowy-tekst); }
   @media (prefers-reduced-motion: reduce) { .ik *, .blok:hover .m-trasa { transition: none; animation: none; } }
-  .blok { padding: 16px; }
+  .blok { padding: 16px; gap: 10px; }
+  .blok h3 { margin-top: 2px; }
   .notka { margin-top: 4px; }
+  /* Kacper 04.12: mniejsze odstępy: komponent → nagłówek 10 px, nagłówek → pytania 10 px. */
   /* Wybór jak w „Więcej niż prosty sklep” (wariant 2 z live, 02.12): od 1024 px blok najechany lub aktywny rośnie, ciemnieje i pokazuje pytania i notkę; domyślnie otwarty pierwszy. */
 @media (min-width: 1024px) {
 .bloki { display: flex; gap: 12px; }
-.bloki .blok { flex: 1 1 0; min-width: 0; min-height: 420px; overflow: hidden; align-content: space-between; padding: 24px; background: var(--fk-tlo-powierzchnia); transition: flex-grow 420ms var(--fk-krzywa-wejscie), background 260ms, color 260ms; }
+.bloki .blok { flex: 1 1 0; min-width: 0; overflow: hidden; align-content: start; gap: 10px; padding: 20px; background: var(--fk-tlo-powierzchnia); transition: flex-grow 420ms var(--fk-krzywa-wejscie), background 260ms, color 260ms; }
 .bloki:not(:hover):not(:focus-within) .blok:first-child, .bloki .blok:hover, .bloki .blok:focus-within { flex-grow: 2; background: var(--fk-grad-czern); color: var(--fk-panel-czern-tekst); border-color: transparent; }
 .bloki:not(:hover):not(:focus-within) .blok:first-child h3, .bloki .blok:hover h3, .bloki .blok:focus-within h3, .bloki:not(:hover):not(:focus-within) .blok:first-child .pytania li, .bloki .blok:hover .pytania li, .bloki .blok:focus-within .pytania li { color: inherit; }
 .bloki:not(:hover):not(:focus-within) .blok:first-child .notka, .bloki .blok:hover .notka, .bloki .blok:focus-within .notka { background: var(--fk-zielen-przycisk); color: var(--fk-krok-koncowy-tekst); font-weight: 600; }

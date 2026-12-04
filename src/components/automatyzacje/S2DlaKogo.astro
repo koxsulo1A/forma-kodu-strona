@@ -2,12 +2,13 @@
 // 29 S2 Dla kogo: nagłówek i sześć sytuacji w dwóch rzędach po trzy (wycięcie w bazie: widać kratkę W1).
 // Telefon: jedna karta swipe ze wskaźnikiem od 01.
 // Pas za nagłówkiem (29 S2 „ŻYWA STRONA”, Kacper 03.12): skrzynka zapytań, wygaszenie w lewo, tylko od 1024 px.
+// Kacper 04.12: S1 i S2 mają to samo zdjęcie (Figma 29 zmieniona najpierw).
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 ---
 <section class="s2 baza segment" id="dla-kogo" data-segment="S2 Dla kogo" aria-labelledby="s2-h">
-  <div class="s2-foto"><ZdjecieTla nazwa="automatyzacje-s2" zaslona={74} rozmycie={6} zanik="lewo" szerokosci={[640, 960]} sizes="60vw" /></div>
+  <div class="s2-foto"><ZdjecieTla nazwa="automatyzacje-s1" zaslona={74} rozmycie={6} zanik="lewo" szerokosci={[640, 960]} sizes="60vw" /></div>
   <div class="kontener s2-wnetrze">
     <header class="naglowek">
       <h2 id="s2-h" class="t-h2 naglowkowy">{t.naglowek}</h2>

@@ -1,7 +1,8 @@
 ---
 // 36 S2 Dla kogo, wariant D (Figma 733:1224): „Kim jesteś?”, przełącznik czterech sytuacji, po wybraniu opis po lewej i lista „W Twoim sklepie” po prawej.
 // Bez JS widać wszystkie cztery panele jeden pod drugim; z JS jeden aktywny (przyciski z aria-pressed, strzałki lewo/prawo).
-// Zdjęcie przy każdej sytuacji (36 S2 „ŻYWA STRONA”, Kacper 03.12): ekran sklepu dopasowany do wybranej zakładki, trzecia kolumna panelu.
+// Zdjęcie przy każdej sytuacji (36 S2 „ŻYWA STRONA”, Kacper 03.12/04.12): tło prawej części panelu (330 px, pełna wysokość) z zanikiem w lewo do koloru panelu;
+// na telefonie tło całego panelu pod zasłoną 84%. Zdjęcie leży w panelu aktywnej zakładki, więc zmienia się razem z nią.
 import { Image } from 'astro:assets';
 import z0 from '../../assets/zdjecia/sklepy-s2-pracownia.webp';
 import z1 from '../../assets/zdjecia/sklepy-s2-stacjonarny.webp';
@@ -32,7 +33,7 @@ const { t } = Astro.props;
             <h4 class="t-h4 naglowkowy">{t.panel_naglowek}</h4>
             <ul role="list">{o.punkty.map((p: string) => <li><span class="znak" aria-hidden="true">✓</span><span class="t-tresc">{p}</span></li>)}</ul>
           </div>
-          {zdjecia[i] && <div class="foto" aria-hidden="true"><Image src={zdjecia[i]} alt="" widths={[360, 720]} sizes="(min-width: 1024px) 354px, 90vw" /></div>}
+          {zdjecia[i] && <div class="foto" aria-hidden="true"><Image src={zdjecia[i]} alt="" widths={[360, 720]} sizes="(min-width: 1024px) 330px, 90vw" /></div>}
         </div>
       ))}
     </div>
@@ -63,7 +64,7 @@ const { t } = Astro.props;
   .s2-wnetrze { display: grid; gap: 28px; }
   .naglowek { display: grid; gap: 8px; }
   .naglowek > * { margin: 0; }
-  .panel { display: grid; gap: 28px; padding: 32px; background: var(--fk-tlo-powierzchnia); }
+  .panel { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 28px; padding: 32px; background: var(--fk-tlo-powierzchnia); }
   /* Przełącznik z przesuwającą się tabletką (wariant „ruch” z live, 02.12). Panel ma dokładnie cztery sytuacje (Keystatic: 4 do 4). */
   .przelacznik { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 4px; border: 1px solid var(--fk-obrys-kontrolka); border-radius: var(--radius-pill); background: var(--fk-tlo); }
   .przelacznik::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: var(--radius-pill); background: var(--fk-panel-czern); transition: transform 345ms var(--fk-krzywa-wejscie); }
@@ -74,9 +75,14 @@ const { t } = Astro.props;
   .opcja[aria-pressed='true'] { color: #fff; }
   .opcja:focus-visible { outline: 2px solid var(--fk-fokus); outline-offset: 2px; }
   .zawartosc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-  .foto { border-radius: 16px; overflow: hidden; background: var(--fk-tlo-podniesione); }
-  .foto img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
-  @media (min-width: 1024px) { .zawartosc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 354px); gap: 40px; } }
+  .foto { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .foto img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.16; filter: blur(2.5px); transform: scale(1.06); }
+  @media (min-width: 1024px) {
+    .zawartosc { padding-right: 330px; gap: 40px; }
+    .foto { left: auto; width: 330px; mask-image: linear-gradient(to right, transparent, #000 60%); }
+    .foto img { opacity: 1; filter: blur(3px); }
+    :global(:root[data-theme='dark']) .foto img { opacity: 0.55; }
+  }
   .zawartosc[hidden] { display: none; }
   .zawartosc:not([hidden]) { animation: odslon 509ms var(--fk-krzywa-wejscie) both; }
   @keyframes odslon { from { clip-path: inset(0 100% 0 0); opacity: 0.2; } to { clip-path: inset(0); opacity: 1; } }

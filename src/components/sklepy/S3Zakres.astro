@@ -1,10 +1,11 @@
 ---
 // 36 S3 Co dostajesz, wariant B (Figma 733:1252), układ „mozaika” wybrany w trybie live 02.12: sześć elementów standardu w kolorowych kaflach 4 kolumny. Telefon: jedna karta swipe ze wskaźnikiem (wzorzec makiety 28), start od 01.
-// Zdjęcie w tle każdego kafla (36 S3 „ŻYWA STRONA”, Kacper 03.12): zasłona 68% na kaflach niebieskim, fioletowym i piaskowym, 85% na pozostałych; rozmycie 6/5 px.
+// Zdjęcie w tle każdego kafla (36 S3 „ŻYWA STRONA”, Kacper 03.12): zasłona 68% na kaflach niebieskim i fioletowym, 85% na pozostałych; rozmycie 6/5 px.
+// Kacper 04.12: pod rozmytym zdjęciem kratka 24 px (jak 27b S4); kafle zielony i piaskowy z mocniejszą zasłoną i ciemniejszym tekstem (kontrast).
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any }
 const zdjecia = ['sklepy-s3-1', 'sklepy-s3-2', 'sklepy-s3-3', 'sklepy-s3-4', 'sklepy-s3-5', 'sklepy-s3-6'];
-const zaslony = [85, 68, 68, 68, 85, 85] as const;
+const zaslony = [85, 68, 68, 85, 85, 85] as const;
 const { t } = Astro.props;
 const dwa = (i: number) => String(i + 1).padStart(2, '0');
 ---
@@ -47,9 +48,22 @@ const dwa = (i: number) => String(i + 1).padStart(2, '0');
   .karta:nth-child(5) { background: var(--fk-grad-kafel-7); color: var(--fk-kafel-7-tekst); }
   .karta:nth-child(6) { background: var(--fk-grad-kafel-6); color: var(--fk-kafel-6-tekst); }
   .karta > * { margin: 0; }
+  .karta::before {
+    content: ''; position: absolute; inset: 0; z-index: -2; border-radius: inherit; pointer-events: none;
+    background-image: linear-gradient(to right, rgb(255 255 255 / 0.18) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.18) 1px, transparent 1px);
+    background-size: 24px 24px; filter: blur(1px);
+  }
+  .karta:nth-child(1)::before, .karta:nth-child(4)::before, .karta:nth-child(5)::before, .karta:nth-child(6)::before {
+    background-image: linear-gradient(to right, rgb(0 0 0 / 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgb(0 0 0 / 0.08) 1px, transparent 1px);
+  }
+  /* Kontrast (Kacper 04.12): ciemniejszy tekst na zielonym i piaskowym, opis pełnym kolorem, nie pomocniczym. */
+  .karta:nth-child(1) { color: #04170d; }
+  .karta:nth-child(4) { color: #121006; }
+  .karta:nth-child(1) p, .karta:nth-child(4) p { font-weight: 500; }
   .znak { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgb(255 255 255 / 0.22); color: inherit; font-weight: 700; }
   .karta:nth-child(1) .znak, .karta:nth-child(4) .znak { background: rgb(0 0 0 / 0.1); }
   .numer { display: none; color: inherit; opacity: 0.75; }
+  @media (max-width: 767.98px) { .karta::before { background-size: 20px 20px; } }
   @media (max-width: 1023.98px) {
     .siatka { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; }
     .karta { flex: 0 0 85%; scroll-snap-align: start; }
