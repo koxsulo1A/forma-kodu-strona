@@ -1,9 +1,12 @@
 ---
 // 35 S3 Zamknięcie „Nie wiesz, który zakres wybrać?” (Figma 662:2416): nagłówek, lead, dwa przyciski (Opisz projekt otwiera sheet, drugi prowadzi do pilotaży).
+// Tło na całą szerokość: porównanie zakresów (35 S3 „ŻYWA STRONA”, Kacper 03.12), zasłona 72%, rozmycie 6/5 px.
+import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 ---
 <section class="s3 baza segment" id="zapytaj" data-segment="S3 Zamknięcie" aria-labelledby="s3-h">
+  <ZdjecieTla nazwa="cennik-s3" zaslona={72} rozmycie={6} szerokosci={[640, 1200]} sizes="100vw" />
   <div class="kontener s3-wnetrze">
     <h2 id="s3-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
     {t.lead && <p class="t-tresc-l lead">{t.lead}</p>}
@@ -15,7 +18,7 @@ const { t } = Astro.props;
 </section>
 
 <style>
-  .s3 { padding-block: clamp(48px, 5vw, 72px) clamp(56px, 6vw, 88px); }
+  .s3 { isolation: isolate; overflow: hidden; padding-block: clamp(48px, 5vw, 72px) clamp(56px, 6vw, 88px); }
   .s3-wnetrze { display: grid; gap: 24px; justify-items: center; text-align: center; }
   .s3-wnetrze > * { margin: 0; }
   .lead { max-width: 720px; }

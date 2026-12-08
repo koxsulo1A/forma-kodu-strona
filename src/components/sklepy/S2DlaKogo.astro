@@ -1,6 +1,8 @@
 ---
 // 36 S2 Dla kogo, wariant D (Figma 733:1224): „Kim jesteś?”, przełącznik czterech sytuacji, po wybraniu opis po lewej i lista „W Twoim sklepie” po prawej.
 // Bez JS widać wszystkie cztery panele jeden pod drugim; z JS jeden aktywny (przyciski z aria-pressed, strzałki lewo/prawo).
+// Tło przy każdej sytuacji (Kacper 08.12, zastępuje zdjęcia z 03.12/04.12): rozmyta kratka W1 w prawej części panelu (330 px, pełna wysokość) z zanikiem w lewo;
+// na telefonie słabsza kratka pod całym panelem.
 interface Props { t: any }
 const { t } = Astro.props;
 ---
@@ -27,6 +29,7 @@ const { t } = Astro.props;
           </div>
         </div>
       ))}
+      <div class="foto" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -55,7 +58,7 @@ const { t } = Astro.props;
   .s2-wnetrze { display: grid; gap: 28px; }
   .naglowek { display: grid; gap: 8px; }
   .naglowek > * { margin: 0; }
-  .panel { display: grid; gap: 28px; padding: 32px; background: var(--fk-tlo-powierzchnia); }
+  .panel { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 28px; padding: 32px; background: var(--fk-tlo-powierzchnia); }
   /* Przełącznik z przesuwającą się tabletką (wariant „ruch” z live, 02.12). Panel ma dokładnie cztery sytuacje (Keystatic: 4 do 4). */
   .przelacznik { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 4px; border: 1px solid var(--fk-obrys-kontrolka); border-radius: var(--radius-pill); background: var(--fk-tlo); }
   .przelacznik::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: var(--radius-pill); background: var(--fk-panel-czern); transition: transform 345ms var(--fk-krzywa-wejscie); }
@@ -66,6 +69,15 @@ const { t } = Astro.props;
   .opcja[aria-pressed='true'] { color: #fff; }
   .opcja:focus-visible { outline: 2px solid var(--fk-fokus); outline-offset: 2px; }
   .zawartosc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  /* Kacper 08.12: zamiast zdjęcia rozmyta kratka W1 (wycięcie w bazie, warstwa pod bazą). */
+  .foto { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.35;
+    background-color: var(--fk-tlo-powierzchnia);
+    background-image: linear-gradient(to right, var(--fk-obrys-kontrolka) 1px, transparent 1px), linear-gradient(to bottom, var(--fk-obrys-kontrolka) 1px, transparent 1px);
+    background-size: 24px 24px; filter: blur(1.5px); }
+  @media (min-width: 1024px) {
+    .zawartosc { padding-right: 330px; gap: 40px; }
+    .foto { left: auto; width: 330px; opacity: 0.9; mask-image: linear-gradient(to right, transparent, #000 45%); }
+  }
   .zawartosc[hidden] { display: none; }
   .zawartosc:not([hidden]) { animation: odslon 509ms var(--fk-krzywa-wejscie) both; }
   @keyframes odslon { from { clip-path: inset(0 100% 0 0); opacity: 0.2; } to { clip-path: inset(0); opacity: 1; } }

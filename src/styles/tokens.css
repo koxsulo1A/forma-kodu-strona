@@ -12,6 +12,7 @@
   --fk-tekst: #1f2937;
   --fk-tekst-pomocniczy: #4b5563;
   --fk-tekst-na-akcencie: #ffffff;
+  --fk-tekst-na-gradiencie: #ffffff; /* ciemne gradienty (przełamanie, zakładka, s9, zieleń) mają ciemne tło w obu motywach, więc tekst zawsze biały */
   --fk-akcent: #5638cc;
   --fk-akcent-hover: #4e34be;
   --fk-akcent-active: #432ca6;
@@ -156,6 +157,11 @@
   --fk-krzywa-wejscie: cubic-bezier(0.16, 1, 0.3, 1);
   --fk-krzywa-standard: cubic-bezier(0.2, 0, 0.2, 1);
   --fk-krzywa-wyjscie: cubic-bezier(0.4, 0, 1, 1);
+  /* Rozszerzane bloki obok siebie (28 S2, 36 S4a, 30 S3; Kacper 08.12: „przeskakuje, ostre odczucie”): duża zmiana układu = 700 ms,
+     symetryczne ease-in-out (łagodny start i koniec, bez szarpnięcia krzywej expo-out); start po 90 ms, żeby przejechanie myszą nie migało. */
+  --fk-czas-akordeon: 700ms;
+  --fk-krzywa-akordeon: cubic-bezier(0.45, 0, 0.25, 1);
+  --fk-opoznienie-akordeon: 90ms;
   --fk-krycie-zaslona: 0.56;
   --fk-cien-zakladka: 0 1px 2px rgb(14 17 23 / 0.2), 0 8px 24px rgb(14 17 23 / 0.18), 0 16px 48px rgb(14 17 23 / 0.12);
   --fk-cien-przycisk: 0 2px 6px rgb(14 17 23 / 0.12), 0 12px 32px rgb(14 17 23 / 0.18);
