@@ -25,6 +25,7 @@ const { t } = Astro.props;
                 <dl class="cennik">
                   <div><dt>Depilacja laserowa, całe nogi</dt><dd>350 zł</dd><p class="pod">Zabieg trwa ok. 60 min</p></div>
                   <div><dt>Depilacja woskiem, całe nogi</dt><dd>150 zł</dd><p class="pod">Zabieg trwa ok. 30 min</p></div>
+                  <div><dt>Depilacja pastą cukrową, pachy</dt><dd>80 zł</dd><p class="pod">Zabieg trwa ok. 20 min</p></div>
                 </dl>
                 <p class="zapis"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5.2 1.8 3.4 2.2c-.8.2-1.3 1-1.1 1.8 1.3 5 5 8.7 10 10 .8.2 1.6-.3 1.8-1.1l.4-1.8-3-1.4-1.3 1.3c-2-.9-3.6-2.5-4.5-4.5L7 5.1Z" fill="currentColor"/></svg>Zapis tylko telefonicznie</p>
               </div>
@@ -57,10 +58,11 @@ const { t } = Astro.props;
                   <thead><tr><th></th><th>Pn</th><th>Wt</th><th>Śr</th><th>Cz</th><th>Pt</th></tr></thead>
                   <tbody>
                     <tr><th>7:00</th><td><span class="z sila">Siła</span></td><td></td><td><span class="z sila">Siła</span></td><td></td><td><span class="z cardio">Cardio</span></td></tr>
+                    <tr><th>12:00</th><td></td><td><span class="z joga">Joga</span></td><td><span class="z cardio">Cardio</span></td><td></td><td></td></tr>
                     <tr><th>18:00</th><td><span class="z joga">Joga</span></td><td><span class="z cardio">Cardio</span></td><td></td><td><span class="z joga">Joga</span></td><td><span class="z sila">Siła</span></td></tr>
                   </tbody>
                 </table>
-                <p class="studio-dol"><span class="karnet">Karnet 8 wejść · 240 zł</span><span class="pierwszy">Pierwszy trening gratis →</span></p>
+                <p class="studio-dol"><span class="karnet">Karnet 8 wejść · 240 zł</span><span class="karnet dod">Wejście jednorazowe · 40 zł</span><span class="pierwszy">Pierwszy trening gratis →</span></p>
               </div>
             )}
             <h3 class="t-h3 naglowkowy">{b.branza}</h3>
@@ -161,17 +163,47 @@ const { t } = Astro.props;
 .bloki:not(:hover):not(:focus-within) .blok:first-child, .bloki .blok:hover, .bloki .blok:focus-within { flex-grow: 2; background: var(--fk-grad-czern); color: var(--fk-panel-czern-tekst); border-color: transparent; }
 .bloki:not(:hover):not(:focus-within) .blok:first-child h3, .bloki .blok:hover h3, .bloki .blok:focus-within h3, .bloki:not(:hover):not(:focus-within) .blok:first-child .pytania li, .bloki .blok:hover .pytania li, .bloki .blok:focus-within .pytania li { color: inherit; }
 .bloki:not(:hover):not(:focus-within) .blok:first-child .notka, .bloki .blok:hover .notka, .bloki .blok:focus-within .notka { background: var(--fk-zielen-przycisk); color: var(--fk-krok-koncowy-tekst); font-weight: 600; }
-.bloki .ik { border: 1px solid var(--fk-obrys); height: var(--ik-h); min-height: 0; align-content: start; }
+.bloki .ik { border: 1px solid var(--fk-obrys); height: var(--ik-h); min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+/* Kacper 08.12: komponenty wypełnione na całą wysokość: cennik rozciąga wiersze, grafik rozciąga godziny, mapa zajmuje wolne miejsce. */
+.bloki .ik-salon .cennik { flex: 1; grid-auto-rows: 1fr; }
+.bloki .ik-salon .cennik > div { align-content: center; }
+.bloki .ik-studio .grafik { flex: 1; height: 100%; }
+.bloki .ik-studio .grafik td { height: auto; }
+/* Wąski blok (zwinięty lub ekran 1024–1280 px): grafik i żetony ściśnięte bez ucinania, dodatkowa cena tylko w szerokim bloku. */
+.bloki .ik-studio { container: studio / inline-size; }
+.bloki .studio-dol > span { white-space: nowrap; }
+@container studio (max-width: 330px) {
+  .grafik { border-spacing: 2px; }
+  .grafik th { font-size: 8px; }
+  .grafik tbody th { width: 26px; }
+  .z { font-size: 8px; letter-spacing: -0.02em; }
+  .karnet, .pierwszy { padding: 5px 8px; font-size: 11px; }
+  .karnet.dod { display: none; }
+}
+.bloki .ik-gabinet-wnetrze { height: 100%; grid-template-rows: minmax(0, 1fr) auto; }
 /* Gabinet w układzie flex: zawsze mapa nad kafelkami (bez przełączania układu w trakcie ruchu), mapa stałej wysokości. */
 .bloki .ik-gabinet { container-type: normal; }
 .bloki .ik-gabinet-wnetrze { grid-template-columns: 1fr; align-items: start; }
-.bloki .mapa { height: 140px; aspect-ratio: auto; }
+.bloki .mapa { height: 100%; min-height: 0; aspect-ratio: auto; }
 .bloki .karta-info { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .bloki .karta-info dd { font-size: 11px; }
+/* Wąski gabinet (zwinięty przy 1024–1180 px): mniejsze kafelki, słowa dzielone z łącznikiem zamiast łamania w środku. */
+.bloki .ik-gabinet-wnetrze { container: gab / inline-size; }
+@container gab (max-width: 220px) {
+  .karta-info { gap: 4px; }
+  .karta-info > div { padding: 5px 4px; overflow-wrap: normal; hyphens: auto; }
+  .karta-info dt { font-size: 8px; letter-spacing: 0; }
+  .karta-info dd { font-size: 10px; }
+}
 /* Treść: znika szybko i bez opóźnienia, pojawia się dopiero, gdy blok jest prawie rozszerzony. */
 .bloki .pytania, .bloki .notka { opacity: 0; transform: translateY(6px); transition: opacity 180ms var(--fk-krzywa-akordeon), transform 180ms var(--fk-krzywa-akordeon); }
 .bloki:not(:hover):not(:focus-within) .blok:first-child .pytania, .bloki .blok:hover .pytania, .bloki .blok:focus-within .pytania, .bloki:not(:hover):not(:focus-within) .blok:first-child .notka, .bloki .blok:hover .notka, .bloki .blok:focus-within .notka { opacity: 1; transform: none; transition: opacity 420ms var(--fk-krzywa-akordeon) 480ms, transform 420ms var(--fk-krzywa-akordeon) 480ms; }
 .bloki .blok:focus-visible { outline: 3px solid var(--fk-fokus); outline-offset: 2px; }
+/* Ruch jak w Sklepach S2 (Kacper 08.12): treść wybranego bloku odsłania się od lewej (clip-path), a komponent lekko się powiększa. */
+.bloki:not(:hover):not(:focus-within) .blok:first-child .ik, .bloki .blok:hover .ik, .bloki .blok:focus-within .ik { animation: ik-powieksz var(--fk-czas-akordeon) var(--fk-krzywa-akordeon) var(--fk-opoznienie-akordeon) both; }
+.bloki:not(:hover):not(:focus-within) .blok:first-child :is(.pytania, .notka), .bloki .blok:hover :is(.pytania, .notka), .bloki .blok:focus-within :is(.pytania, .notka) { animation: s2-odslon 509ms var(--fk-krzywa-akordeon) 480ms both; }
 }
-@media (prefers-reduced-motion: reduce) { .bloki .blok, .bloki .pytania, .bloki .notka, .blok :global(.zdjecie-tla) { transition: none; } }
+@keyframes ik-powieksz { from { transform: scale(0.96); } to { transform: none; } }
+@keyframes s2-odslon { from { clip-path: inset(0 100% 0 0); opacity: 0.2; } to { clip-path: inset(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bloki .ik, .bloki .pytania, .bloki .notka { animation: none !important; } .bloki .blok, .bloki .pytania, .bloki .notka, .blok :global(.zdjecie-tla) { transition: none; } }
 </style>
