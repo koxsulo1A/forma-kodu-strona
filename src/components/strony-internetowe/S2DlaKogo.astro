@@ -152,16 +152,25 @@ const { t } = Astro.props;
   .blok h3 { margin-top: 2px; }
   .notka { margin-top: 4px; }
   /* Kacper 04.12: mniejsze odstępy: komponent → nagłówek 10 px, nagłówek → pytania 10 px. */
-  /* Wybór jak w „Więcej niż prosty sklep” (wariant 2 z live, 02.12): od 1024 px blok najechany lub aktywny rośnie, ciemnieje i pokazuje pytania i notkę; domyślnie otwarty pierwszy. */
+  /* Wybór jak w „Więcej niż prosty sklep” (wariant 2 z live, 02.12): od 1024 px blok najechany lub aktywny rośnie, ciemnieje i pokazuje pytania i notkę; domyślnie otwarty pierwszy.
+     Kacper 08.12: segment ma stałą wysokość (przy 1440 px ok. 570 px, na węższych ekranach trochę wyższy, żeby mapa gabinetu się mieściła), infografiki jednej wysokości (nagłówki w jednej linii), wolniejszy i płynny ruch (tokeny akordeonu). */
 @media (min-width: 1024px) {
-.bloki { display: flex; gap: 12px; }
-.bloki .blok { flex: 1 1 0; min-width: 0; overflow: hidden; align-content: start; gap: 10px; padding: 20px; background: var(--fk-tlo-powierzchnia); transition: flex-grow 420ms var(--fk-krzywa-wejscie), background 260ms, color 260ms; }
+.bloki { --ik-h: clamp(270px, 610px - 23vw, 360px); display: flex; gap: 12px; height: calc(var(--ik-h) + 300px); }
+.bloki .blok { flex: 1 1 0; min-width: 0; overflow: hidden; align-content: start; gap: 10px; padding: 20px; background: var(--fk-tlo-powierzchnia);
+  transition: flex-grow var(--fk-czas-akordeon) var(--fk-krzywa-akordeon) var(--fk-opoznienie-akordeon), background 500ms var(--fk-krzywa-akordeon) var(--fk-opoznienie-akordeon), color 500ms var(--fk-krzywa-akordeon) var(--fk-opoznienie-akordeon), border-color 500ms; }
 .bloki:not(:hover):not(:focus-within) .blok:first-child, .bloki .blok:hover, .bloki .blok:focus-within { flex-grow: 2; background: var(--fk-grad-czern); color: var(--fk-panel-czern-tekst); border-color: transparent; }
 .bloki:not(:hover):not(:focus-within) .blok:first-child h3, .bloki .blok:hover h3, .bloki .blok:focus-within h3, .bloki:not(:hover):not(:focus-within) .blok:first-child .pytania li, .bloki .blok:hover .pytania li, .bloki .blok:focus-within .pytania li { color: inherit; }
 .bloki:not(:hover):not(:focus-within) .blok:first-child .notka, .bloki .blok:hover .notka, .bloki .blok:focus-within .notka { background: var(--fk-zielen-przycisk); color: var(--fk-krok-koncowy-tekst); font-weight: 600; }
-.bloki .ik { border: 1px solid var(--fk-obrys); }
-.bloki .pytania, .bloki .notka { opacity: 0; transform: translateY(8px); transition: opacity 260ms 120ms, transform 320ms 120ms var(--fk-krzywa-wejscie); }
-.bloki:not(:hover):not(:focus-within) .blok:first-child .pytania, .bloki .blok:hover .pytania, .bloki .blok:focus-within .pytania, .bloki:not(:hover):not(:focus-within) .blok:first-child .notka, .bloki .blok:hover .notka, .bloki .blok:focus-within .notka { opacity: 1; transform: none; }
+.bloki .ik { border: 1px solid var(--fk-obrys); height: var(--ik-h); min-height: 0; align-content: start; }
+/* Gabinet w układzie flex: zawsze mapa nad kafelkami (bez przełączania układu w trakcie ruchu), mapa stałej wysokości. */
+.bloki .ik-gabinet { container-type: normal; }
+.bloki .ik-gabinet-wnetrze { grid-template-columns: 1fr; align-items: start; }
+.bloki .mapa { height: 140px; aspect-ratio: auto; }
+.bloki .karta-info { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bloki .karta-info dd { font-size: 11px; }
+/* Treść: znika szybko i bez opóźnienia, pojawia się dopiero, gdy blok jest prawie rozszerzony. */
+.bloki .pytania, .bloki .notka { opacity: 0; transform: translateY(6px); transition: opacity 180ms var(--fk-krzywa-akordeon), transform 180ms var(--fk-krzywa-akordeon); }
+.bloki:not(:hover):not(:focus-within) .blok:first-child .pytania, .bloki .blok:hover .pytania, .bloki .blok:focus-within .pytania, .bloki:not(:hover):not(:focus-within) .blok:first-child .notka, .bloki .blok:hover .notka, .bloki .blok:focus-within .notka { opacity: 1; transform: none; transition: opacity 420ms var(--fk-krzywa-akordeon) 480ms, transform 420ms var(--fk-krzywa-akordeon) 480ms; }
 .bloki .blok:focus-visible { outline: 3px solid var(--fk-fokus); outline-offset: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .bloki .blok, .bloki .pytania, .bloki .notka, .blok :global(.zdjecie-tla) { transition: none; } }

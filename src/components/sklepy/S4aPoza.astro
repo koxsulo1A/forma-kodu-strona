@@ -33,13 +33,17 @@ const { t } = Astro.props;
   .naglowek > * { margin: 0; }
   .lead { max-width: 720px; }
   /* Paski rozwijane (wariant 2 z live, 02.12): najechany lub aktywny pasek rośnie i pokazuje opis; domyślnie otwarty pierwszy. */
+  /* Kacper 08.12: stała wysokość pasków (430 px) i wolniejszy, płynny ruch (tokeny akordeonu). */
   .karty { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
-  .karta { position: relative; isolation: isolate; flex: 1 1 0; min-height: 280px; display: grid; gap: 10px; align-content: space-between; overflow: hidden; padding: 28px; border: 1px solid var(--fk-obrys); border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); transition: flex-grow 420ms var(--fk-krzywa-wejscie), background-color var(--fk-czas-szybki); }
+  @media (min-width: 1024px) { .karty { height: 430px; } .karta { min-height: 0; } }
+  .karta { position: relative; isolation: isolate; flex: 1 1 0; min-height: 280px; display: grid; gap: 10px; align-content: space-between; overflow: hidden; padding: 28px; border: 1px solid var(--fk-obrys); border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); transition: flex-grow var(--fk-czas-akordeon) var(--fk-krzywa-akordeon) var(--fk-opoznienie-akordeon), background-color 500ms var(--fk-krzywa-akordeon) var(--fk-opoznienie-akordeon); }
   .karty:not(:hover):not(:focus-within) .karta:first-child, .karta:hover, .karta:focus-within { flex-grow: 2; background: var(--fk-tlo-podniesione); }
   .karta:focus-visible { outline: 3px solid var(--fk-fokus); outline-offset: 2px; }
   .karta h3 { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.1; }
-  .karta > p:last-child { opacity: 0; transform: translateY(8px); transition: opacity 260ms 120ms, transform 320ms 120ms var(--fk-krzywa-wejscie); }
-  .karty:not(:hover):not(:focus-within) .karta:first-child > p:last-child, .karta:hover > p:last-child, .karta:focus-within > p:last-child { opacity: 1; transform: none; }
+  .karta > p:last-child { opacity: 0; transform: translateY(6px); transition: opacity 180ms var(--fk-krzywa-akordeon), transform 180ms var(--fk-krzywa-akordeon), max-height 0ms 180ms; }
+  /* Zwinięty pasek: opis nie zajmuje miejsca, więc nic nie wystaje poza stałą wysokość. */
+  @media (min-width: 1024px) { .karta > p:last-child { max-height: 0; overflow: hidden; } .karty:not(:hover):not(:focus-within) .karta:first-child > p:last-child, .karta:hover > p:last-child, .karta:focus-within > p:last-child { max-height: 16em; } }
+  .karty:not(:hover):not(:focus-within) .karta:first-child > p:last-child, .karta:hover > p:last-child, .karta:focus-within > p:last-child { opacity: 1; transform: none; transition: opacity 420ms var(--fk-krzywa-akordeon) 480ms, transform 420ms var(--fk-krzywa-akordeon) 480ms, max-height 0ms 480ms; }
   .karta > * { margin: 0; }
   .etykieta { color: var(--fk-akcent); }
   @media (max-width: 1023.98px) {

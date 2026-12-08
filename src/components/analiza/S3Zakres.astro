@@ -61,7 +61,7 @@ const n = t.punkty.length;
     .karty:hover .karta:not(:hover) { filter: brightness(0.6) saturate(0.7); }
   }
   /* Ruch: karta czeka poza ekranem po lewej, wsuwa się 500 ms (ease-out). Klasa „czeka” tylko z JS (ruch.ts). */
-  .karta { transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1), flex-grow 700ms cubic-bezier(0.16, 1, 0.3, 1), filter 400ms; }
+  .karta { transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1), flex-grow var(--fk-czas-akordeon) var(--fk-krzywa-akordeon) var(--fk-opoznienie-akordeon), filter 500ms var(--fk-krzywa-akordeon) var(--fk-opoznienie-akordeon); }
   @media (prefers-reduced-motion: reduce) { .karta { transition: none; } }
   .karta:global(.czeka) { opacity: 0; transform: translate3d(-160px, 0, 0); pointer-events: none; }
   @media (max-width: 1023.98px) {
