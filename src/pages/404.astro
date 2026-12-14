@@ -11,7 +11,7 @@ const nazwy: Record<string, string> = {
   '/dostepnosc': 'Deklaracja dostępności',
 };
 const strony = (await getCollection('seo')).filter((s) => !s.data.noindex).map((s) => ({ url: s.data.adres, nazwa: nazwy[s.data.adres] ?? s.data.seo_tytul }));
-const realizacje = (await getCollection('realizacje')).filter((r) => r.data.typ !== 'przykład układu')
+const realizacje = (await getCollection('realizacje')).filter((r) => r.data.typ !== 'przykład układu' && !r.data.ukryta)
   .map((r) => ({ url: `/realizacje/${r.id}`, nazwa: `Realizacja: ${r.data.naglowek}` }));
 const adresy = JSON.stringify([...strony, ...realizacje]);
 const podstrona = { tytul: 'Nie ma takiej strony', opis: 'Ten adres nie istnieje albo został przeniesiony. Wróć na stronę główną lub opisz swój projekt.', aktualizacja: '' };

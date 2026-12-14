@@ -40,7 +40,7 @@ const kafle = lista.length;
                   <div><dt class="t-etykieta pomocniczy">Rodzaj</dt><dd class="t-maly">{wyrozniona.entry.kategoria}</dd></div>
                   <div><dt class="t-etykieta pomocniczy">Status</dt><dd class="t-maly">{status(wyrozniona.entry)}</dd></div>
                   {wyrozniona.entry.zakres.map((z: any) => <div><dt class="t-etykieta pomocniczy">{z.tytul}</dt><dd class="t-maly">{z.opis}</dd></div>)}
-                  <div><dt class="t-etykieta pomocniczy">Wyniki</dt><dd class="t-maly">brak danych: strona przed startem</dd></div>
+                  <div><dt class="t-etykieta pomocniczy">Wyniki</dt><dd class="t-maly">{wyrozniona.entry.status === 'gotowe' ? 'brak pomiaru' : 'jeszcze nie zmierzone: projekt w toku'}</dd></div>
                 </dl>
               </div>
             </li>
