@@ -28,6 +28,7 @@ const plakietka = `${d.typ === 'klient' ? 'Projekt klienta' : 'Projekt własny'}
   <p class="opis">{d.opis}</p>
   {d.technologie.length > 0 && <ul class="tagi" aria-label="Technologie">{d.technologie.map((t) => <li class="t-etykieta">{t}</li>)}</ul>}
   {miejsceData && <p class="t-etykieta pomocniczy">{miejsceData}</p>}
+  {d.zdjecie_ilustracja && !brakZdjecia && <p class="t-etykieta pomocniczy">Ilustracja motywu, nie zrzut ekranu</p>}
   <p><span class="t-etykieta plakietka">{plakietka}</span></p>
   <p class="t-etykieta akcentowy wiecej" aria-hidden="true">Zobacz realizację →</p>
 </article>
