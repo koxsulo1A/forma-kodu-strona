@@ -17,7 +17,7 @@ const dwa = (i: number) => String(i).padStart(2, '0');
             <h3 class="t-h2 naglowkowy">{w.nazwa}</h3>
             <p class="t-tresc-l">{w.opis}</p>
             {w.uwaga && <p class="t-tresc pomocniczy">{w.uwaga}</p>}
-            <div><a class="przycisk przycisk--drugi" href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis={`Interesuje mnie wariant: ${w.nazwa}.`} aria-haspopup="dialog">{w.cta} <span class="sr-only">: {w.nazwa}</span></a></div>
+            <div><a class="przycisk przycisk--drugi" href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis={`Interesuje mnie wariant: ${w.nazwa}.`} aria-haspopup="dialog">{w.cta}<span class="sr-only">: {w.nazwa}</span></a></div>
           </div>
           <div class="podglad" aria-hidden="true">
             <div class:list={['schemat', w.schemat]}>
