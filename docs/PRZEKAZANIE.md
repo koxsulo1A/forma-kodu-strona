@@ -5,6 +5,10 @@
 1. Wejdź na `https://formakodu.pl/keystatic` (do czasu publikacji: adres workers.dev) i zaloguj się kontem GitHub z dostępem do repozytorium.
 2. Zmień treść i kliknij **Save**. Zapis tworzy commit w `main`, a Cloudflare sam przebuduje stronę (zwykle 1–3 minuty).
 
+## Przebudowa po dacie
+
+Strona jest statyczna, a okres realizacji (`src/lib/okres.ts`) liczy się z daty builda. Po 18.12.2026 wpis „planowany koniec 18.12.2026” przy realizacji nagrobków zostanie widoczny, dopóki ktoś nie przebuduje strony. Przed publikacją i po każdej dacie końca z listy zrób nowy build albo zmień status realizacji.
+
 ## Najczęstsze zmiany
 
 | Co | Gdzie | Uwaga |

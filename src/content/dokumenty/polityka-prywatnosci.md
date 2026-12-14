@@ -89,6 +89,7 @@ O istotnych zmianach poinformujemy na tej stronie. Poprzednie wersje prześlemy 
 Wersja 1.1: dodano Google Analytics, okienko zgód i zasady usługi „Powiadom mnie”.
 Wersja 1.2: dodano widżety opinii Trustpilot i Google (kategoria „treści zewnętrzne”).
 Wersja 1.3: widżety opinii zastąpione opiniami wpisywanymi przez nas za zgodą autorów; dodano zgłaszanie błędów (Sentry); uzupełniono dane administratora (działalność nierejestrowana).
+Wersja 1.4: §2 uzupełniony o pola zgłoszenia do pilotażu, §6 zgodny z polami wymaganymi.
 
 ## 10. Zasady usługi „Powiadom mnie” (regulamin)
 1. Usługodawca: administrator z §1.
