@@ -2,11 +2,12 @@
 // S14 Stopka (makieta 27, 93:1131; telefon 487:2649 „zmieszczona” 2×2). Panel satynowa czerń, cztery kolumny, pasek marki z misją i CTA.
 // Dane firmy z jednego źródła (Dane firmy w panelu): art. 206 KSH / art. 5 UŚUDE. Zaślepki [..] blokują publikację (sprawdz-zaslepki).
 import { getEntry } from 'astro:content';
+import { adresPelny } from '../../lib/adres';
 import Logo from './Logo.astro';
 import { ustawieniaZgod } from '../../lib/zgody';
 const zgody = await ustawieniaZgod();
 const firma = (await getEntry('firma', 'firma'))!.data;
-const adres = firma.adres_publiczny ? `${firma.adres.ulica}, ${firma.adres.kod} ${firma.adres.miasto}` : firma.adres.miasto;
+const adres = firma.adres_publiczny ? adresPelny(firma) : firma.adres.miasto;
 const godziny = firma.godziny_otwarcia.map((g) => g.replace('Mo-Fr', 'pn–pt').replace(/(\d\d):00/g, (_, h) => String(Number(h)))).join(', ');
 const rok = new Date().getFullYear();
 ---

@@ -2,10 +2,11 @@
 // P3: zgoda przy „Powiadom mnie” (art. 398 PKE + art. 6 ust. 1 lit. a i art. 7 RODO).
 // Checkbox NIEZAZNACZONY, osobny, wymagany do wysłania tego formularza. Wersja tekstu wysyłana z formularzem jako dowód zgody (P10).
 import { getEntry } from 'astro:content';
+import { adresPelny } from '../../lib/adres';
 interface Props { usluga: string; dniUsuniecia?: number; wersja?: string; id?: string }
 const firma = (await getEntry('firma', 'firma'))!.data;
 const { usluga, dniUsuniecia = 30, wersja = '1.1', id = 'zgoda-powiadomienie' } = Astro.props;
-const adres = `${firma.adres.ulica}, ${firma.adres.kod} ${firma.adres.miasto}`;
+const adres = adresPelny(firma);
 ---
 <div class="zgoda">
   <input type="checkbox" id={id} name="zgoda_powiadomienie" value="tak" required aria-describedby={`${id}-klauzula`} />
