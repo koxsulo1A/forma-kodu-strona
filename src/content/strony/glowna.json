@@ -178,7 +178,7 @@
         "status": "dostępne"
       },
       {
-        "nazwa": "Analiza SEO/GEO, ruchu i reklam",
+        "nazwa": "Analiza SEO/GEO",
         "pytanie": "Ktoś obiecuje Ci pierwsze miejsce w Google, a Ty nie masz jak tego sprawdzić?",
         "opis": "Przygotujemy analizę, w której każda liczba ma źródło i datę, a braki w danych są nazwane wprost. Pozycji nie obiecujemy. Usługa jeszcze niedostępna.",
         "podpozycje": [],
@@ -717,7 +717,7 @@
         "podpis": "SEO, GEO, analiza reklam",
         "uslugi": [
           {
-            "nazwa": "Analiza SEO/GEO, ruchu i reklam",
+            "nazwa": "Analiza SEO/GEO",
             "opis": "Przygotowujemy analizę, w której każda liczba będzie miała źródło i datę, a braki w danych będą nazwane wprost.",
             "ograniczenie": "pozycji w wynikach nie będziemy obiecywać.",
             "ceny": [],
