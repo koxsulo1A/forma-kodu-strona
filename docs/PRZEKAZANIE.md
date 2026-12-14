@@ -19,7 +19,7 @@
 
 - **Co kwartał:** `npm run przeglad` (treści starsze niż 90 dni), ceny i daty.
 - **W ciągu 3 miesięcy od startu:** przegląd polityki prywatności, klauzul i oświadczenia o dostępności przez prawnika (decyzja 14B), potem w panelu „zatwierdzone przez prawnika”.
-- **Profile zewnętrzne do ujednolicenia** (zasada 11): Profil Firmy w Google, LinkedIn, Facebook, GitHub, Trustpilot – nazwa „Kacper Przychodzień Centrum usług”, adres „ul. Prądzyńskiego 3, 50-434 Wrocław”, e-mail `kontakt@formakodu.pl`, co do znaku jak w stopce.
+- **Profile zewnętrzne do ujednolicenia** (zasada 11): Profil Firmy w Google, LinkedIn, Facebook, GitHub, Trustpilot – nazwa „Kacper Przychodzień Centrum usługowe”, adres „ul. Prądzyńskiego 3, 50-434 Wrocław”, telefon „+48 737 494 297”, e-mail `kontakt@formakodu.pl`, godziny pn–pt 9–17, co do znaku jak w stopce (źródło: `src/content/ustawienia/firma.json`). Działalność jest nierejestrowana, więc nie wpisuj NIP ani formy „JDG”.
 
 ## Zmiana dostawcy wysyłki (Brevo → własne narzędzie)
 
