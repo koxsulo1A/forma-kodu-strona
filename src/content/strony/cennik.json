@@ -59,12 +59,12 @@
     "koszty_podpis": "płacisz dostawcom, nie nam",
     "koszty": [
       { "nazwa": "Domena", "kwota": "{{koszt_domena_zakres}}", "okres": "rocznie" },
-      { "nazwa": "Hosting", "kwota": "{{koszt_hosting_zakres}}", "okres": "rocznie, od publikacji (WordPress: od początku prac)" },
+      { "nazwa": "Hosting", "kwota": "{{koszt_hosting_zakres}}", "okres": "rocznie, od publikacji" },
       { "nazwa": "SSL", "kwota": "{{koszt_ssl_zakres}}", "okres": "rocznie" },
       { "nazwa": "Licencje", "kwota": "{{koszt_licencje_zakres}}", "okres": "zależnie od wtyczek" },
       { "nazwa": "Opieka (opcjonalnie)", "kwota": "{{koszt_opieka_zakres}}", "okres": "miesięcznie" }
     ],
-    "uwaga": "Sklep: do tego prowizje operatora płatności. Automatyzacje: koszty narzędzi i modeli AI podajemy przed startem."
+    "uwaga": "Hosting liczy się od publikacji strony; przy stronie na WordPressie od początku prac. Sklep: do tego prowizje operatora płatności. Automatyzacje: koszty narzędzi i modeli AI podajemy przed startem."
   },
   "s3_zamkniecie": {
     "naglowek": "Nie wiesz, który zakres wybrać?",
