@@ -30,7 +30,14 @@ ustawy z 4 kwietnia 2019 r., która dotyczy podmiotów publicznych.
 - Formularze działają także bez JavaScriptu, a błędy są opisane tekstem przy polu.
 
 ## Znane ograniczenia
-- Nie znamy obecnie barier. Jeśli trafisz na jakąś, daj znać, a poprawimy ją jak najszybciej.
+Znamy kilka niedoskonałości. Wymieniamy je tutaj, nawet jeśli nie wszystkie od razu poprawimy.
+
+- **Boczny wskaźnik segmentów** (pionowa lista sekcji przy krawędzi strony) ma w ciemnym motywie za niski kontrast, bo jest celowo półprzezroczysty. To nasz wybór projektowy i na razie go nie zmieniamy. Cała treść strony jest dostępna bez tego wskaźnika.
+- **Na telefonie** przycisk ustawień dostępności może zasłonić fragment treści albo przycisku, a okienko cookies zakrywa ten przycisk, dopóki go nie zamkniesz. Problem wykryliśmy w testach z 26 listopada i 1 grudnia 2026 r.
+- **Część małych celów dotyku** (m.in. linki do źródeł, linki w stopce, terminy w ilustracjach) może mieć mniej niż 44 px wysokości. Część takich miejsc już poprawiliśmy, ale nie sprawdziliśmy jeszcze wszystkich.
+- **Test z czytnikiem ekranu** (NVDA, VoiceOver) jeszcze się nie odbył, więc nie wiemy, jak strona zachowuje się w tych programach.
+
+Przed publikacją strony sprawdzimy te punkty ponownie i zaktualizujemy tę listę. Jeśli trafisz na inną barierę, daj znać, a poprawimy ją jak najszybciej.
 
 ## Skróty klawiszowe
 Strona nie używa własnych skrótów klawiszowych. Zakładki obsługują standardowo strzałki, Home i End, a klawisz Escape zamyka otwarte menu i okna.
