@@ -8,14 +8,14 @@
     "fakty": [
       "4 kategorie z naborem, po 3 miejsca w każdej; 2 kategorie wkrótce.",
       "Wykonanie bezpłatne.",
-      "Hosting płacisz Ty, dopiero po publikacji strony.",
+      "Hosting płacisz Ty: od publikacji strony, a przy stronie na WordPressie od początku prac.",
       "Zakres, termin, zgoda na pokazanie realizacji i zasady danych na piśmie przed startem."
     ]
   },
   "s2_kategorie": {
     "etykieta": "Kategorie pilotaży",
     "naglowek": "Wybierz kategorię",
-    "lead": "Każda kategoria z naborem ma 3 miejsca. Przy każdej widzisz, ile zostało. Nie wiesz, która pasuje? Opisz potrzebę w formularzu, a dobierzemy ją razem.",
+    "lead": "Każda kategoria z naborem ma do 3 miejsc. Gdy któreś się zajmie, pokażemy, ile zostało. Nie wiesz, która pasuje? Opisz potrzebę w formularzu, a dobierzemy ją razem.",
     "plakietka": "",
     "kategorie": [
       { "nazwa": "Strony", "opis": "Strona dopasowana do Twojej firmy: wizytówka, landing albo strona firmowa.", "status": "nabór", "wolne": 3, "miejsca": 3, "notka_wkrotce": "" },
@@ -44,10 +44,10 @@
     "lead": "Wszystko, co ważne, ustalamy z Tobą na piśmie, zanim zaczniemy.",
     "warunki": [
       { "tytul": "Wykonanie jest bezpłatne.", "opis": "Za naszą pracę w pilotażu nie płacisz." },
-      { "tytul": "Hosting opłacasz dopiero po publikacji strony.", "opis": "Płacisz go bezpośrednio dostawcy, gdy strona jest gotowa do publikacji. Wyjątek to WordPress: potrzebuje serwera już w czasie budowy. Pozostałe koszty działania, np. domenę, i ich kwoty podamy na piśmie przed startem." },
+      { "tytul": "Hosting opłacasz od publikacji strony.", "opis": "Płacisz go bezpośrednio dostawcy. Przy stronie na WordPressie robi się to od początku prac, bo potrzebuje serwera już w czasie budowy; w pozostałych przypadkach od publikacji. Pozostałe koszty działania, np. domenę, i ich kwoty podamy na piśmie przed startem." },
       { "tytul": "Wszystko na piśmie przed startem.", "opis": "Spisujemy zakres, termin, zgodę na pokazanie realizacji i zasady dotyczące danych. Praca zaczyna się dopiero po Twojej akceptacji." },
       { "tytul": "Zgoda na pokazanie realizacji.", "opis": "Warunkiem jest zgoda na pokazanie projektu. Co dokładnie pokażemy (nazwa, zrzuty, liczby), ustalamy razem i zapisujemy." },
-      { "tytul": "3 miejsca w każdej kategorii z naborem.", "opis": "Przy każdej kategorii widzisz, ile miejsc zostało. Gdy miejsc zabraknie, możesz zapisać się na listę oczekujących." }
+      { "tytul": "Do 3 miejsc w każdej kategorii z naborem.", "opis": "Gdy któreś miejsce się zajmie, pokażemy, ile ich zostało. Gdy zabraknie miejsc, możesz zapisać się na listę oczekujących." }
     ]
   },
   "s5_faq": {

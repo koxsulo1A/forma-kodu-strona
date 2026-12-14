@@ -59,7 +59,7 @@
     "koszty_podpis": "płacisz dostawcom, nie nam",
     "koszty": [
       { "nazwa": "Domena", "kwota": "{{koszt_domena_zakres}}", "okres": "rocznie" },
-      { "nazwa": "Hosting", "kwota": "{{koszt_hosting_zakres}}", "okres": "rocznie, od publikacji" },
+      { "nazwa": "Hosting", "kwota": "{{koszt_hosting_zakres}}", "okres": "rocznie, od publikacji (WordPress: od początku prac)" },
       { "nazwa": "SSL", "kwota": "{{koszt_ssl_zakres}}", "okres": "rocznie" },
       { "nazwa": "Licencje", "kwota": "{{koszt_licencje_zakres}}", "okres": "zależnie od wtyczek" },
       { "nazwa": "Opieka (opcjonalnie)", "kwota": "{{koszt_opieka_zakres}}", "okres": "miesięcznie" }
