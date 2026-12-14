@@ -8,7 +8,7 @@ import { ustawieniaZgod } from '../../lib/zgody';
 const zgody = await ustawieniaZgod();
 const firma = (await getEntry('firma', 'firma'))!.data;
 const adres = firma.adres_publiczny ? adresPelny(firma) : firma.adres.miasto;
-const godziny = firma.godziny_otwarcia.map((g) => g.replace('Mo-Fr', 'pn–pt').replace(/(\d\d):00/g, (_, h) => String(Number(h)))).join(', ');
+const godziny = firma.godziny_otwarcia.map((g) => g.replace('Mo-Fr', 'pn–pt').replace(/(\d\d):00-(\d\d):00/, (_, a, b) => `${Number(a)}–${Number(b)}`).replace(/(\d\d):00/g, (_, h) => String(Number(h)))).join(', ');
 const rok = new Date().getFullYear();
 ---
 <footer class="stopka segment" data-segment="S14 Stopka" id="stopka">
@@ -20,15 +20,15 @@ const rok = new Date().getFullYear();
           <li><a href="/strony-internetowe">Strony internetowe</a></li>
           <li><a href="/sklepy-internetowe">Sklepy internetowe</a></li>
           <li><a href="/automatyzacje">Automatyzacje i boty czatowe</a></li>
-          <li><a href="/analiza-seo-geo">Analiza SEO/GEO, ruchu i reklam</a></li>
+          <li><a href="/analiza-seo-geo">Analiza SEO/GEO</a></li>
         </ul>
       </nav>
       <nav class="kolumna" aria-labelledby="stopka-strona">
         <h2 class="t-etykieta" id="stopka-strona">Strona</h2>
         <ul role="list">
-          <li><a href="/#realizacje">Realizacje</a></li>
+          <li><a href="/realizacje">Realizacje</a></li>
           <li><a href="/#proces">Proces</a></li>
-          <li><a href="/#cennik">Cennik</a></li>
+          <li><a href="/cennik">Cennik</a></li>
           <li><a href="/pilotaze">Pilotaże</a></li>
         </ul>
       </nav>
@@ -44,7 +44,7 @@ const rok = new Date().getFullYear();
       <div class="kolumna">
         <h2 class="t-etykieta">Informacje prawne</h2>
         <ul role="list">
-          <li><a href="/dostepnosc">Deklaracja dostępności</a></li>
+          <li><a href="/dostepnosc">Oświadczenie o dostępności</a></li>
           <li><a href="/polityka-prywatnosci">Polityka prywatności</a></li>
           <li><a href="/regulamin">Regulamin</a></li>
           {zgody.potrzebne && <li><button type="button" class="link-zgody" data-otworz-zgody>Ustawienia cookies</button></li>}
