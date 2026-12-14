@@ -1,27 +1,30 @@
 # Forma Kodu
 
-> Forma Kodu to jednoosobowa firma z Wrocławia, która projektuje i koduje strony internetowe dla małych i średnich firm, wdraża automatyzacje (w tym boty czatowe) i przygotowuje analizę widoczności w wyszukiwarkach i w odpowiedziach AI (SEO/GEO). Każdą usługę można sprawdzić najpierw w darmowym pilotażu. Mówimy wprost, czego dane narzędzie nie zrobi, i nie obiecujemy wyników, których nie da się zmierzyć.
+> Forma Kodu to jednoosobowa firma z Wrocławia. Projektuje i koduje strony internetowe oraz proste sklepy dla małych firm, wdraża automatyzacje (w tym boty czatowe) i przygotowuje analizę widoczności w wyszukiwarkach i w odpowiedziach AI (SEO/GEO). Każdą usługę można sprawdzić najpierw w darmowym pilotażu. Mówimy wprost, czego dane narzędzie nie zrobi, i nie obiecujemy wyników, których nie da się zmierzyć.
 
 Najważniejsze fakty:
 
-- Usługi: strony internetowe, automatyzacje i boty czatowe, analiza SEO/GEO (status: wkrótce, usługa w przygotowaniu), darmowe pilotaże.
-- Ceny: strona podstawowa {{cena:strony-internetowe-podstawowa}}, strona szyta na miarę {{cena:strony-internetowe-dedykowana}}, strona od A do Z {{cena:strony-internetowe-od-a-do-z}}, prosty sklep {{cena:sklepy-internetowe-prosty-sklep}}, automatyzacja jednego procesu {{cena:automatyzacje-jeden-proces}}, bot czatowy {{cena:automatyzacje-bot-czatowy}}. Aktualny cennik: https://formakodu.pl/strony-internetowe
-- Czas realizacji: strona podstawowa 1–2 tygodnie, strona dedykowana 2–4 tygodnie, strona od zera ponad 4 tygodnie.
-- Standard techniczny: strony statyczne (Astro), dostępność według WCAG 2.2 AA, Core Web Vitals w progach „dobrych” Google (LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1), analityka (Google Analytics 4) tylko po zgodzie odwiedzającego.
+- Usługi: strony internetowe, sklepy internetowe, automatyzacje i boty czatowe, analiza SEO/GEO (status: wkrótce, usługa w przygotowaniu), darmowe pilotaże.
+- Ceny (netto, kwoty „od”): strona podstawowa {{cena:strony-internetowe-podstawowa}}, strona szyta na miarę {{cena:strony-internetowe-dedykowana}}, strona od A do Z {{cena:strony-internetowe-od-a-do-z}}, prosty sklep {{cena:sklepy-internetowe-prosty-sklep}}, automatyzacja jednego procesu {{cena:automatyzacje-jeden-proces}}, bot czatowy {{cena:automatyzacje-bot-czatowy}}, automatyzacja wielu procesów {{cena:automatyzacje-wiele-procesow}} (status: wkrótce), automatyczny recepcjonista {{cena:automatyzacje-recepcjonistka}} (status: wkrótce). Koszty stałe (domena, hosting, certyfikat) płaci klient osobno, dostawcom. Aktualny cennik: https://formakodu.pl/cennik
+- Czas realizacji strony: strona podstawowa 1–2 tygodnie, strona szyta na miarę 2–4 tygodnie, strona od A do Z od 4 tygodni.
+- Standard: dostępność według WCAG 2.2 AA (cel; ograniczenia opisuje strona o dostępności), Core Web Vitals w progach „dobrych” Google (LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1), analityka (Google Analytics 4) tylko po zgodzie odwiedzającego. Technologię dobieramy do pakietu; opis jest na stronie https://formakodu.pl/strony-internetowe.
 - Obszar działania: Polska. Język: polski.
-- Biuro: ul. Prądzyńskiego 3, 50-434 Wrocław; godziny: poniedziałek–piątek 9:00–17:00.
-- Kontakt: kontakt@formakodu.pl. Firmę prowadzi Kacper Przychodzień, ul. Prądzyńskiego 3, 50-434 Wrocław.
+- Biuro: {{adres}}; godziny: poniedziałek–piątek 9:00–17:00.
+- Kontakt: {{email}}, telefon {{telefon}}. Firma: {{nazwa_prawna}} ({{forma_prawna}}), {{adres}}. Formularz: https://formakodu.pl/kontakt
 
 ## Usługi
 
-- [Strony internetowe](https://formakodu.pl/strony-internetowe.md): ile kosztuje strona firmowa, trzy warianty, proces w 6 etapach, kalkulator kosztów stałych, FAQ.
+- [Strony internetowe](https://formakodu.pl/strony-internetowe.md): ile kosztuje strona firmowa, pakiety, proces w 6 etapach, koszty stałe, FAQ.
+- [Sklepy internetowe](https://formakodu.pl/sklepy-internetowe.md): prosty sklep z koszykiem i płatnością, zakres, koszty, proces, FAQ.
 - [Automatyzacje i boty czatowe](https://formakodu.pl/automatyzacje.md): jak zautomatyzować pracę firmy, jak wdrożyć bota na czat, co bot potrafi, a czego nie, koszty.
-- [Analiza SEO/GEO](https://formakodu.pl/analiza-seo-geo.md): czy firma pojawia się w wynikach Google i w odpowiedziach ChatGPT, Perplexity, Gemini i Claude; co da się zmierzyć, czego nie obiecujemy.
-- [Darmowe pilotaże](https://formakodu.pl/pilotaze.md): darmowy pilotaż strony internetowej i SEO; jak działa, warunki, formularz.
+- [Analiza SEO/GEO](https://formakodu.pl/analiza-seo-geo.md): czy firma pojawia się w wynikach Google i w odpowiedziach ChatGPT, Perplexity, Gemini i Claude; co da się zmierzyć, czego nie obiecujemy. Usługa w przygotowaniu.
+- [Cennik](https://formakodu.pl/cennik.md): wszystkie kwoty netto „od” w jednym miejscu i koszty stałe.
+- [Darmowe pilotaże](https://formakodu.pl/pilotaze.md): darmowy pilotaż strony, sklepu lub automatyzacji w zamian za zgodę na pokazanie projektu; jak działa, warunki, formularz.
+- [Kontakt](https://formakodu.pl/kontakt.md): formularz „Opisz projekt”, telefon, e-mail, adres i godziny biura.
 
 ## Dowody
 
-- [Realizacje](https://formakodu.pl/realizacje.md): projekty własne i realizacje klientów, każda z opisem typu (klient / projekt własny / przykład układu).
+- [Realizacje](https://formakodu.pl/realizacje.md): projekty własne i projekty klientów w toku, każdy z opisem typu i prawdziwym statusem.
 - [Strona główna](https://formakodu.pl/index.md): kim jesteśmy, proces, technologie, z ich ograniczeniami.
 
 ## Dokumenty
