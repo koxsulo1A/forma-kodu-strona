@@ -50,6 +50,20 @@ cele.forEach(przejdz);
   for (const [klucz, z] of zmienne()) if (uzyte.has(klucz) && !z.wartosc) wyniki.push(`zmienna {{${klucz}}} (panel: Zmienne)  [${z.opis}]`);
 }
 
+// Podgląd opinii (R-060): wpis `podglad: true` w opinie.json albo znacznik data-podglad w zbudowanym HTML blokuje publikację.
+{
+  const opinie = 'src/content/ustawienia/opinie.json';
+  if (existsSync(opinie)) {
+    const n = (JSON.parse(readFileSync(opinie, 'utf8')).opinie ?? []).filter((o) => o.podglad === true).length;
+    if (n) wyniki.push(`${opinie}  ${n} wpis(y) podglądu opinii (podglad: true): usuń albo zastąp prawdziwymi opiniami`);
+  }
+  (function html(p) {
+    if (!existsSync(p)) return;
+    if (statSync(p).isDirectory()) { for (const x of readdirSync(p)) if (!POMIN.has(x)) html(join(p, x)); return; }
+    if (extname(p) === '.html' && /\sdata-podglad[\s=>]/.test(readFileSync(p, 'utf8'))) wyniki.push(`${p}  znacznik data-podglad (podgląd opinii w buildzie)`);
+  })('dist');
+}
+
 if (wyniki.length) {
   console.error(`Zaślepki do uzupełnienia: ${wyniki.length}`);
   for (const w of wyniki) console.error('  ' + w);

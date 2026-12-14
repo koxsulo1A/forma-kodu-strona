@@ -3,6 +3,7 @@
 // Dane wyłącznie z CMS (src/content/seo/*.json + ustawienia). Żadnych tekstów na sztywno.
 import { getEntry } from 'astro:content';
 import { grafStrony, type Podstrona } from '../../lib/schema';
+import { TYMCZASOWY_NOINDEX } from '../../lib/publikacja';
 
 interface Props {
   strona: 'glowna' | 'strony-internetowe' | 'automatyzacje' | 'analiza-seo-geo' | 'realizacje' | 'pilotaze' | 'cennik' | 'sklepy-internetowe' | 'polityka-prywatnosci' | 'dostepnosc' | 'regulamin' | 'kontakt';
@@ -26,8 +27,7 @@ const opis = podstrona?.opis || seo.seo_opis || seoG.opis_domyslny;
 const ogTytul = podstrona?.tytul ?? seo.seo_tytul;
 const mdAlt = new URL(strona === 'glowna' ? '/index.md' : `${podstrona ? Astro.url.pathname.replace(/\/$/, '') : seo.adres}.md`, domena).href;
 const graf = await grafStrony(strona, { url: new URL(canonical), nazwaStrony, okruszki, podstrona });
-// TYMCZASOWE (Kacper 02.12): cała strona z noindex do czasu domknięcia zaślepek i dat. Po publikacji ustaw false (i usuń wpis X-Robots-Tag z public/_headers).
-const TYMCZASOWY_NOINDEX = true;
+// Flaga TYMCZASOWY_NOINDEX: src/lib/publikacja.ts (Kacper 02.12; po publikacji false i usuń X-Robots-Tag z public/_headers).
 const robots = TYMCZASOWY_NOINDEX || noindex || seo.noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 ---
 <title>{tytul}</title>

@@ -1,4 +1,41 @@
 {
   "pokaz_segment": true,
-  "opinie": []
+  "opinie": [
+    {
+      "podglad": true,
+      "autor": "Anna",
+      "ocena": 5,
+      "zrodlo": "google",
+      "data": "2026-12-01",
+      "link": null,
+      "tekst": "DO PODMIANY. Wreszcie klienci sami widzą cennik i wolne terminy. Mniej telefonów w trakcie zabiegów."
+    },
+    {
+      "podglad": true,
+      "autor": "Marek",
+      "ocena": 5,
+      "zrodlo": "trustpilot",
+      "data": "2026-11-20",
+      "link": null,
+      "tekst": "DO PODMIANY. Dostałem zakres i cenę na piśmie przed startem, a potem instrukcję do panelu. Ceny zmieniam sam."
+    },
+    {
+      "podglad": true,
+      "autor": "Katarzyna",
+      "ocena": 4,
+      "zrodlo": "google",
+      "data": "2026-11-05",
+      "link": null,
+      "tekst": "DO PODMIANY. Dłuższy tekst do sprawdzenia układu: rozmowa, makieta, adres testowy i poprawki przed publikacją. Jedna rzecz trwała dłużej, niż zakładaliśmy, ale dostałam informację z wyprzedzeniem."
+    },
+    {
+      "podglad": true,
+      "autor": "Piotr",
+      "ocena": 5,
+      "zrodlo": "google",
+      "data": null,
+      "link": null,
+      "tekst": "DO PODMIANY. Krótko."
+    }
+  ]
 }
