@@ -1,7 +1,7 @@
 {
   "s1_hero": {
     "h1": "Twoja strona nie pojawia się w Google? Najpierw sprawdzimy dlaczego.",
-    "cta": "Zobacz zakres usług",
+    "cta": "Powiadom mnie o starcie",
     "os": [
       {
         "etykieta": "Teraz",
@@ -23,8 +23,8 @@
     "naglowek": "Ta usługa jest w przygotowaniu",
     "opis": "Poniżej planowany zakres. Ceny ani terminu jeszcze nie podajemy, bo ich nie znamy.",
     "dzis_tytul": "Co możesz zrobić dziś",
-    "dzis_opis": "Przeczytać, czego nie obiecujemy, i zobaczyć planowany zakres.",
-    "cta": "Zobacz zakres usług"
+    "dzis_opis": "Zostawić adres e-mail. Dostaniesz jedną wiadomość, gdy usługa ruszy. Planowany zakres możesz przeczytać już teraz.",
+    "cta": "Powiadom mnie o starcie"
   },
   "s3_zakres": {
     "naglowek": "Trzy rzeczy, które sprawdzimy na Twojej stronie",
@@ -45,7 +45,7 @@
     ]
   },
   "s4_mierzymy": {
-    "naglowek": "Klient wpisuje „fizjoterapeuta Kraków”. Co dzieje się dalej?",
+    "naglowek": "Klient wpisuje „fizjoterapeuta Wrocław”. Co dzieje się dalej?",
     "lead": "Każdy krok drogi klienta da się zmierzyć innym narzędziem. Datę i nazwę narzędzia zapisujemy w raporcie.",
     "etapy": [
       {
@@ -83,31 +83,31 @@
       "Wzrostu sprzedaży o określony procent",
       "Kupowania opinii ani pomocy w ich kupowaniu"
     ],
-    "podpis": "Nie obiecujemy też wzrostu sprzedaży ani nie pomagamy kupować opinii."
+    "podpis": "Obiecujemy raport, w którym każda liczba ma źródło i datę."
   },
   "s6_lejek": {
     "naglowek": "Tak będziemy opisywać drogę klienta",
     "etykieta": "Lejek: od wyświetlenia do zapytania",
     "etapy": [
       {
-        "liczba": 12000,
+        "liczba": 0,
         "nazwa": "Wyświetlenia w wyszukiwarce"
       },
       {
-        "liczba": 480,
+        "liczba": 0,
         "nazwa": "Kliknięcia w stronę"
       },
       {
-        "liczba": 160,
+        "liczba": 0,
         "nazwa": "Wejścia na podstronę cennika"
       },
       {
-        "liczba": 12,
+        "liczba": 0,
         "nazwa": "Wysłane zapytania"
       }
     ],
-    "wskaznik": "7,5%",
-    "obserwacja": "Jedna obserwacja: ze 160 wejść na podstronę cennika zostało 12 wysłanych zapytań (7,5%).",
+    "wskaznik": "",
+    "obserwacja": "Tu wpiszemy liczby z Twojej Search Console i analityki, z datą pomiaru.",
     "uwaga": "Wysokość słupków jest orientacyjna, nie w skali.",
     "zrodlo": "",
     "data": ""

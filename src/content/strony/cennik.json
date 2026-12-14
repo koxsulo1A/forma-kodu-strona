@@ -29,9 +29,9 @@
         "link_url": "/automatyzacje",
         "pozycje": [
           { "nazwa": "Automatyzacja jednego procesu", "opis": "Jedna powtarzalna czynność, sprawdzona na Twoich przykładach.", "cena": "automatyzacje-jeden-proces", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
-          { "nazwa": "Automatyzacja wielu procesów", "opis": "Kilka powiązanych czynności w jednym przepływie.", "cena": "automatyzacje-wiele-procesow", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
+          { "nazwa": "Automatyzacja wielu procesów", "opis": "Kilka powiązanych czynności w jednym przepływie.", "cena": "automatyzacje-wiele-procesow", "tekst_zamiast_ceny": "", "podpis_ceny": "wkrótce" },
           { "nazwa": "Bot czatowy", "opis": "Odpowiada z zatwierdzonych treści, trudne sprawy oddaje Tobie.", "cena": "automatyzacje-bot-czatowy", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
-          { "nazwa": "Automatyczny recepcjonista", "opis": "Przyjmuje zgłoszenia, przekazuje do kalendarza lub do Ciebie.", "cena": "automatyzacje-recepcjonistka", "tekst_zamiast_ceny": "", "podpis_ceny": "" }
+          { "nazwa": "Automatyczny recepcjonista", "opis": "Przyjmuje zgłoszenia, przekazuje do kalendarza lub do Ciebie.", "cena": "automatyzacje-recepcjonistka", "tekst_zamiast_ceny": "", "podpis_ceny": "wkrótce" }
         ]
       },
       {
@@ -51,7 +51,7 @@
         "pozycje": [
           { "nazwa": "Naprawa stron", "opis": "Najpierw diagnoza i lista usterek z priorytetami.", "cena": "", "tekst_zamiast_ceny": "wycena", "podpis_ceny": "po diagnozie" },
           { "nazwa": "Prowadzenie stron", "opis": "Zmiany treści, aktualizacje, kontrola działania.", "cena": "", "tekst_zamiast_ceny": "wycena", "podpis_ceny": "po rozmowie" },
-          { "nazwa": "Analiza SEO/GEO, ruchu i reklam", "opis": "Jak widzą Cię Google i asystenci AI.", "cena": "", "tekst_zamiast_ceny": "wycena indywidualna", "podpis_ceny": "" }
+          { "nazwa": "Analiza SEO/GEO, ruchu i reklam", "opis": "Jak widzą Cię Google i asystenci AI.", "cena": "", "tekst_zamiast_ceny": "wkrótce", "podpis_ceny": "usługa w przygotowaniu" }
         ]
       }
     ],

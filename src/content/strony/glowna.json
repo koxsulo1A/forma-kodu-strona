@@ -133,9 +133,9 @@
         "status": "dostępne"
       },
       {
-        "nazwa": "Strony WordPress",
+        "nazwa": "Strony WordPress poza pakietami",
         "pytanie": "Chcesz sam dodawać wpisy, a obecna strona Ci na to nie pozwala?",
-        "opis": "Budujemy stronę na WordPressie, gdy wymaga tego Twój sposób pracy. WordPress wymaga regularnych aktualizacji motywu i wtyczek.",
+        "opis": "Pakiety podstawowy i na miarę działają na WordPressie, ceny są niżej. Stronę na WordPressie poza pakietami wyceniamy po rozmowie. Wymaga aktualizacji motywu i wtyczek.",
         "podpozycje": [],
         "status": "na zapytanie"
       },
@@ -649,8 +649,8 @@
             "status": "wycena po rozmowie"
           },
           {
-            "nazwa": "Strony WordPress",
-            "opis": "Gdy chcesz sam dodawać wpisy i podstrony.",
+            "nazwa": "Strony WordPress poza pakietami",
+            "opis": "Gdy chcesz sam dodawać wpisy i podstrony. Pakiety podstawowy i na miarę działają na WordPressie, ich ceny są wyżej.",
             "ograniczenie": "WordPress wymaga regularnych aktualizacji motywu i wtyczek.",
             "ceny": [],
             "status": "wycena po rozmowie"

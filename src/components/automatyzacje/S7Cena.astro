@@ -8,7 +8,9 @@ interface Props { t: any }
 const { t } = Astro.props;
 const karty = t.zakresy.map((z: any, i: number) => {
   const c = cena(z.cena);
-  return { ...z, nr: String(i + 1).padStart(2, '0'), tekst: c ? cenaTekst(c) : 'Zakres i cenę ustalamy po rozmowie', ma: !!c };
+  // „Wkrótce” w opisie = usługa jeszcze niedostępna: karta prowadzi do „Powiadom mnie”, nie do „Opisz projekt” (R-003, review 14.12).
+  const wkrotce = /^wkrótce/i.test(z.opis ?? '');
+  return { ...z, wkrotce, nr: String(i + 1).padStart(2, '0'), tekst: c ? cenaTekst(c) : 'Zakres i cenę ustalamy po rozmowie', ma: !!c };
 });
 ---
 <section class="s7 baza segment" id="cena" data-segment="S7 Cena" aria-labelledby="s7-h">
@@ -22,12 +24,14 @@ const karty = t.zakresy.map((z: any, i: number) => {
         <li class="karta w1 wyciecie">
           <div class="pasek-c" aria-hidden="true"><span class="nr t-etykieta">{k.nr}</span><span class="t-etykieta">{k.nazwa}</span></div>
           <h3 class="t-h3 naglowkowy">
-            <a href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis={`Pytam o zakres: ${k.nazwa}.`} aria-haspopup="dialog">{k.nazwa}</a>
+            {k.wkrotce
+              ? <a href="/kontakt" data-otworz-sheet="sheet-powiadom" data-usluga={k.nazwa} aria-haspopup="dialog">{k.nazwa}</a>
+              : <a href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis={`Pytam o zakres: ${k.nazwa}.`} aria-haspopup="dialog">{k.nazwa}</a>}
           </h3>
           <p class="t-tresc">{k.opis}</p>
           <div class:list={['cena', { pusta: !k.ma }]}>
             <span class:list={[k.ma ? 't-liczba-m' : 't-tresc', 'naglowkowy', 'kwota']}>{k.tekst}</span>
-            <span class="dalej t-maly" aria-hidden="true">Opisz projekt <span class="strzalka">→</span></span>
+            <span class="dalej t-maly" aria-hidden="true">{k.wkrotce ? 'Powiadom mnie' : 'Opisz projekt'} <span class="strzalka">→</span></span>
           </div>
         </li>
       ))}

@@ -15,7 +15,7 @@ import FaqKolumny from '../components/sekcje/FaqKolumny.astro';
 
 const t = await trescStrony('strona-analiza-seo-geo');
 if (!t) throw new Error('Brak treści strony: src/content/strony/analiza-seo-geo.json');
-const okruszki = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'Analiza', url: '/analiza-seo-geo' }];
+const okruszki = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'Analiza SEO/GEO', url: '/analiza-seo-geo' }];
 ---
 <Uklad strona="analiza-seo-geo" nazwaStrony="Analiza SEO/GEO" okruszki={okruszki}>
   <S1Hero t={t.s1_hero} />
