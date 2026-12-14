@@ -1,7 +1,7 @@
 ---
-pytanie: "Dlaczego nie ma realizacji dla klientów?"
+pytanie: "Dlaczego nie ma ukończonych realizacji?"
 strony: ["realizacje"]
 kolejnosc: 1
 aktualizacja: "{{data_publikacji}}"
 ---
-Dopiero zaczynamy i mówimy o tym otwarcie. Pierwsze zrobimy w pilotażach.
+Dopiero zaczynamy i mówimy o tym otwarcie. Projekty klientów są w toku, żaden nie jest jeszcze ukończony. Pierwsze ukończone pokażemy za zgodą klienta.
