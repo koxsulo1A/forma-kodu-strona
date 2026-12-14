@@ -33,7 +33,7 @@ const robots = TYMCZASOWY_NOINDEX || noindex || seo.noindex ? 'noindex, nofollow
 <title>{tytul}</title>
 <meta name="description" content={opis} />
 {/* Przy noindex bez canonical: nie wysyłamy Google sprzecznych sygnałów „nie indeksuj” i „to wersja główna”. */}
-{!seo.noindex && <link rel="canonical" href={canonical} />}
+{!(TYMCZASOWY_NOINDEX || noindex || seo.noindex) && <link rel="canonical" href={canonical} />}
 <meta name="robots" content={robots} />
 <meta property="og:type" content={strona === 'glowna' ? 'website' : 'article'} />
 <meta property="og:locale" content="pl_PL" />

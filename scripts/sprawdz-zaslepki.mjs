@@ -30,6 +30,8 @@ function przejdz(p) {
   if (extname(p) === '.html') {
     const wyczysc = (m) => m.replace(/[^\n]/g, ' ');
     tresc = tresc.replace(/<style[\s\S]*?<\/style>/gi, wyczysc).replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/gi, wyczysc);
+    // Wartości atrybutów data-* (np. data-slowa z listą słów animacji H1) to dane dla skryptów, nie treść strony (R-001).
+    tresc = tresc.replace(/\sdata-[\w-]+="[^"]*"/g, wyczysc);
   }
   const linie = tresc.split('\n');
   linie.forEach((l, i) => {
