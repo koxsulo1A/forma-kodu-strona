@@ -27,7 +27,7 @@ const miesiac = okresRealizacji(d); // w toku: „start …, planowany koniec �
 const zgoda = zgodaKlienta(d); // R-047: bez zgody klienta: bez linku, galerii i zdjęcia z projektu (ilustracja motywu zostaje)
 const zdjecie = d.zdjecie_glowne && (zgoda || d.zdjecie_ilustracja) ? d.zdjecie_glowne : null;
 const link = zgoda ? d.link : undefined;
-const naglowekZakres = d.status === 'gotowe' ? 'Co zrobiliśmy' : 'Zakres prac'; // R-050 // zakres dat albo miesiąc; zaślepka [RRRR-MM] zostaje widoczna
+const naglowekZakres = d.status === 'gotowe' ? 'Co zrobiliśmy' : 'Zakres prac'; // R-050
 const status = `${d.typ === 'klient' ? 'Projekt klienta' : 'Projekt własny'} · ${d.status === 'w toku' ? 'w przygotowaniu' : 'zakończony'}`;
 // S6: najpierw ta sama kategoria, potem pozostałe (makieta pokazuje 3 karty, także przykład układu); bez bieżącej.
 const inne = wszystkie.filter((x) => x.id !== r.id);
@@ -54,7 +54,7 @@ const wsk = (id: string, n: number) => ({ id, n });
     obraz: og,
     obrazAlt: zdjecie ? d.zdjecie_alt : 'Realizacje: strony i automatyzacje',
     aktualizacja: d.aktualizacja,
-    dzielo: { nazwa: d.naglowek, opis: d.opis, obraz: og, data: d.data, miasto: d.miasto, technologie: d.technologie },
+    dzielo: { nazwa: d.naglowek, opis: d.opis, obraz: og, data: /^\[.*\]$/.test((d.data ?? '').trim()) ? undefined : d.data, miasto: d.miasto, technologie: d.technologie },
   }}
 >
   <section class="r1 baza segment" id="start" data-segment="S1 Hero realizacji" aria-labelledby="r1-h">
