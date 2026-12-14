@@ -1,8 +1,8 @@
 ---
-naglowek: Centrum Renowacji Nagrobków
-zdjecie_glowne: ../../assets/realizacje/miejsce-na-zrzut.png
-zdjecie_alt: Miejsce na prawdziwy zrzut ekranu projektu (zrzut pokażemy, gdy strona powstanie)
-opis: 'Strona świeżo założonej wrocławskiej firmy, która czyści i odnawia nagrobki.'
+naglowek: Czyszczenie i renowacja nagrobków
+zdjecie_glowne: ../../assets/realizacje/ilustracja-strona-firmowa.png
+zdjecie_alt: 'Ilustracja: monitor z uproszczonym układem strony firmowej, bez zdjęć i bez tekstu'
+opis: 'Strona wrocławskiej firmy, która czyści i odnawia nagrobki.'
 technologie: []
 miasto: Wrocław
 data: '2026-11'
@@ -21,5 +21,10 @@ zakres:
     opis: 'Portfolio z porównaniami nagrobków przed i po pracach.'
 galeria: []
 aktualizacja: "{{data_publikacji}}"
+zdjecie_ilustracja: true
+do_podmiany: true
+zgoda_klienta: do potwierdzenia
+problem: 'Firma dopiero zaczyna działać we Wrocławiu. Potrzebuje strony z ofertą czyszczenia i renowacji oraz miejsca na zdjęcia przed i po pracach.'
+notatka_wewnetrzna: 'WEWNĘTRZNE. Zgoda klienta (e-mail wystarczy) na nazwę, zrzuty i zdjęcia przed/po: do potwierdzenia. Po zgodzie: naglowek = Centrum Renowacji Nagrobków (adres pliku zostaw), zgoda_klienta: tak, dodaj link i zrzuty. Na zdjęciach nagrobków zamaż imiona, nazwiska, daty i zdjęcia zmarłych. Punkt wyjścia popraw słowami klienta z rozmowy wstępnej. Efekt: tylko pomiar techniczny z datą po odbiorze 18.12.'
 ---
-Centrum Renowacji Nagrobków to świeżo założona wrocławska firma, która czyści i odnawia nagrobki.
+Strona dla świeżo założonej wrocławskiej firmy, która czyści i odnawia nagrobki. Zawiera wizytówkę, ofertę czyszczenia jednorazowego i w abonamencie oraz renowacji, formularz zapytania i zestawienia zdjęć przed i po pracach.

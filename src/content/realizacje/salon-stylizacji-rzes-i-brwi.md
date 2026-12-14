@@ -1,7 +1,7 @@
 ---
-naglowek: BeddiEyes
-zdjecie_glowne: ../../assets/realizacje/miejsce-na-zrzut.png
-zdjecie_alt: Miejsce na prawdziwy zrzut ekranu projektu (zrzut pokażemy, gdy powstanie prototyp)
+naglowek: Salon stylizacji rzęs i brwi
+zdjecie_glowne: ../../assets/realizacje/ilustracja-rezerwacje.png
+zdjecie_alt: 'Ilustracja: monitor z uproszczonym widokiem kalendarza rezerwacji, bez tekstu'
 opis: 'Strona dla jednoosobowej działalności: stylizacja rzęs i brwi. W planie rezerwacja wizyt i samodzielne dodawanie ofert.'
 technologie: []
 miasto: ''
@@ -19,7 +19,11 @@ zakres:
     opis: Samodzielne dodawanie ofert i wykonanych prac.
 galeria: []
 aktualizacja: "{{data_publikacji}}"
+zdjecie_ilustracja: true
+do_podmiany: true
+zgoda_klienta: do potwierdzenia
+notatka_wewnetrzna: 'WEWNĘTRZNE. Nazwa klientki: BeddiEyes. Zgoda na piśmie na pokazanie nazwy: do potwierdzenia (bez niej nie wpisuj nazwy ani linku). Brakuje daty (pole data ma zaślepkę [RRRR-MM], blokuje publikację) i problemu słowami klientki. Efekt dopiero po starcie strony.'
 ---
 Strona dla jednoosobowej działalności: stylizacja rzęs i brwi. W planie rezerwacja wizyt połączona z kalendarzem w telefonie oraz samodzielne dodawanie ofert i wykonanych prac.
 
-Status: strona klientki, w przygotowaniu. Zgoda na pokazanie: do potwierdzenia przy publikacji. Wyniki: brak danych, strona przed startem.
+Projekt klientki, w przygotowaniu. Wyniki: brak danych, strona przed startem.
