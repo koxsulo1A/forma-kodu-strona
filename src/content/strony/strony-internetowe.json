@@ -112,9 +112,9 @@
     "pakiety": [
       {
         "nazwa": "Strona podstawowa",
-        "opis": "Szablon dobrany do Twojej branży i problemów Twoich klientów. Sprawdzone układy, które stawiają Cię co najmniej na równi z konkurencją.",
+        "opis": "Układ dobrany do Twojej branży i problemów Twoich klientów. Sprawdzone rozwiązania, które stawiają Cię co najmniej na równi z konkurencją.",
         "zawiera": [
-          "szablon dobrany do branży i potrzeb Twoich klientów",
+          "układ dobrany do branży i potrzeb Twoich klientów",
           "sprawdzone układy sekcji",
           "optymalizacja kodu i wtyczek",
           "podstawowe SEO: tytuły, opisy, mapa strony"
@@ -122,7 +122,7 @@
       },
       {
         "nazwa": "Strona szyta na miarę",
-        "opis": "Szablon zaprojektowany specjalnie pod Twoją firmę i Twoich klientów. Wygląd i układ, który daje realną przewagę nad konkurencją.",
+        "opis": "Projekt zrobiony specjalnie pod Twoją firmę i Twoich klientów. Wygląd i układ, który daje realną przewagę nad konkurencją.",
         "zawiera": [
           "projekt graficzny tylko dla Twojej firmy",
           "układ treści pod Twoich klientów",
@@ -510,12 +510,12 @@
       {
         "etykieta": "Strona podstawowa",
         "nazwa": "Strona podstawowa",
-        "opis": "Szablon dobrany do Twojej branży i problemów Twoich klientów. Sprawdzone układy, które stawiają Cię co najmniej na równi z konkurencją.",
+        "opis": "Układ dobrany do Twojej branży i problemów Twoich klientów. Sprawdzone rozwiązania, które stawiają Cię co najmniej na równi z konkurencją.",
         "cena": "strony-internetowe-podstawowa",
         "podpis_ceny": "",
         "polecany": false,
         "zawiera": [
-          "szablon dobrany do branży i potrzeb Twoich klientów",
+          "układ dobrany do branży i potrzeb Twoich klientów",
           "sprawdzone układy sekcji",
           "optymalizacja kodu i wtyczek",
           "podstawowe SEO: tytuły, opisy, mapa strony",
@@ -526,7 +526,7 @@
       {
         "etykieta": "Polecany pakiet",
         "nazwa": "Strona szyta na miarę",
-        "opis": "Szablon zaprojektowany specjalnie pod Twoją firmę i Twoich klientów. Wygląd i układ, który daje realną przewagę nad konkurencją.",
+        "opis": "Projekt zrobiony specjalnie pod Twoją firmę i Twoich klientów. Wygląd i układ, który daje realną przewagę nad konkurencją.",
         "cena": "strony-internetowe-dedykowana",
         "podpis_ceny": "",
         "polecany": true,
