@@ -31,7 +31,7 @@ function przejdz(p) {
     const wyczysc = (m) => m.replace(/[^\n]/g, ' ');
     tresc = tresc.replace(/<style[\s\S]*?<\/style>/gi, wyczysc).replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/gi, wyczysc);
     // Wartości atrybutów data-* (np. data-slowa z listą słów animacji H1) to dane dla skryptów, nie treść strony (R-001).
-    tresc = tresc.replace(/\sdata-[\w-]+="[^"]*"/g, wyczysc);
+    tresc = tresc.replace(/\sdata-slowa="[^"]*"/g, wyczysc);
   }
   const linie = tresc.split('\n');
   linie.forEach((l, i) => {
@@ -59,11 +59,24 @@ cele.forEach(przejdz);
     const n = (JSON.parse(readFileSync(opinie, 'utf8')).opinie ?? []).filter((o) => o.podglad === true).length;
     if (n) wyniki.push(`${opinie}  ${n} wpis(y) podglądu opinii (podglad: true): usuń albo zastąp prawdziwymi opiniami`);
   }
-  (function html(p) {
+  function html(p) {
     if (!existsSync(p)) return;
     if (statSync(p).isDirectory()) { for (const x of readdirSync(p)) if (!POMIN.has(x)) html(join(p, x)); return; }
     if (extname(p) === '.html' && /\sdata-podglad[\s=>]/.test(readFileSync(p, 'utf8'))) wyniki.push(`${p}  znacznik data-podglad (podgląd opinii w buildzie)`);
-  })('dist');
+  }
+  // Katalogi z argumentów (np. dist/client), nie na sztywno 'dist' (N-05).
+  cele.forEach((c) => html(c));
+}
+
+// Realizacje z do_podmiany: true (ilustracje zamiast prawdziwych zrzutów) blokują publikację (N-05).
+{
+  const kat = 'src/content/realizacje';
+  if (existsSync(kat)) {
+    for (const n of readdirSync(kat)) {
+      if (!/\.(md|mdx)$/.test(n)) continue;
+      if (/^do_podmiany:\s*true\s*$/m.test(readFileSync(join(kat, n), 'utf8'))) wyniki.push(`${join(kat, n)}  do_podmiany: true (podmień ilustrację na prawdziwy zrzut albo zdejmij flagę)`);
+    }
+  }
 }
 
 if (wyniki.length) {
