@@ -14,7 +14,7 @@ type Pozycja = { url?: string; nazwa: string; opis?: string; sheet?: boolean; wk
 // „Case study” nie ma jeszcze własnej strony, więc prowadzi na /realizacje.
 const grupy: { id: string; nazwa: string; sciezki: string[]; pozycje: Pozycja[]; notka?: string; link?: string; cel?: string }[] = [
   { id: 'oferta', nazwa: 'Oferta', sciezki: ['/strony-internetowe', '/automatyzacje', '/sklepy-internetowe', '/analiza-seo-geo', '/cennik'], pozycje: [
-    { url: '/strony-internetowe', nazwa: 'Strony internetowe', opis: 'Od strony na szablonie po stronę pisaną od zera.' },
+    { url: '/strony-internetowe', nazwa: 'Strony internetowe', opis: 'Od strony podstawowej po stronę pisaną od zera.' },
     { url: '/sklepy-internetowe', nazwa: 'Sklepy internetowe', opis: 'Katalog, koszyk, płatności i wysyłka.' },
     { url: '/automatyzacje', nazwa: 'Automatyzacje', opis: 'Boty, przypomnienia i formularze, które pracują same.' },
     { url: '/analiza-seo-geo', nazwa: 'Analiza SEO/GEO', opis: 'Jak widzą Cię Google i asystenci AI.' },
@@ -29,10 +29,10 @@ const grupy: { id: string; nazwa: string; sciezki: string[]; pozycje: Pozycja[];
   { id: 'realizacje', nazwa: 'Realizacje', sciezki: ['/realizacje'], link: '/realizacje', pozycje: [] },
   { id: 'case-study', nazwa: 'Case study', sciezki: [], cel: '/realizacje', notka: 'Pierwsze opisy z liczbami (przed i po) opublikujemy po zakończeniu pilotażu.', pozycje: [
     { url: '/realizacje', nazwa: 'Zobacz realizacje', opis: 'Na razie: co zrobiliśmy i jak to sprawdzić.' },
-    { url: '/pilotaze', nazwa: 'Zostań pierwszym case study', opis: 'Zgłoś firmę do pilotażu.' },
+    { url: '/pilotaze', nazwa: 'Zgłoś firmę do pilotażu', opis: 'Bezpłatny pilotaż w zamian za zgodę na pokazanie realizacji.' },
   ] },
   { id: 'kontakt', nazwa: 'Kontakt', sciezki: ['/kontakt'], pozycje: [
-    { url: '/kontakt', nazwa: 'Opisz projekt', opis: 'Formularz: odpowiadamy na e-mail.', sheet: true },
+    { url: '/kontakt', nazwa: 'Opisz projekt', opis: 'Formularz: odpowiadamy na e-mail w ciągu 14 dni.', sheet: true },
     { url: `mailto:${firma.email}`, nazwa: firma.email, opis: 'Napisz bezpośrednio.' },
   ], notka: 'Biuro: poniedziałek–piątek, 9:00–17:00.' },
 ];

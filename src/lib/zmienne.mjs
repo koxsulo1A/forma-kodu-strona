@@ -31,7 +31,7 @@ export function zmienne() {
     ['forma_prawna', f.forma_prawna, 'forma prawna, np. działalność nierejestrowana albo jednoosobowa działalność gospodarcza'],
     ['adres', adres, 'adres biura'],
     ['email_dane_osobowe', f.email_dane_osobowe, 'e-mail w sprawach danych osobowych'],
-    ['czas_odpowiedzi', f.dostepnosc?.czas_odpowiedzi_dni, 'czas odpowiedzi w sprawie dostępności, np. 24 godzin'],
+    ['czas_odpowiedzi', f.dostepnosc?.czas_odpowiedzi_dni, 'czas odpowiedzi w sprawie dostępności, np. 14 dni'],
     ['metoda_oceny', f.dostepnosc?.metoda_oceny, 'sposób oceny dostępności: samoocena (klawiatura, czytnik ekranu, axe, powiększenie 200%, szerokość 320 px) albo audyt zewnętrzny: nazwa, data'],
   ]) mapa.set(klucz, { wartosc: pusteGdyZaslepka(wartosc), opis });
   const lista = existsSync(PLIK) ? JSON.parse(readFileSync(PLIK, 'utf8')).zmienne ?? [] : [];
