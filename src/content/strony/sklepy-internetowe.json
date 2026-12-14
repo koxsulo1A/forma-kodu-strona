@@ -170,33 +170,14 @@
         "zawiera": []
       }
     ],
-    "koszty_naglowek": "Koszty stałe po Twojej stronie",
+    "koszty_naglowek": "Koszty po Twojej stronie",
     "koszty": [
-      {
-        "nazwa": "Domena",
-        "kwota": "{{koszt_domena_zakres}}",
-        "okres": "rocznie"
-      },
-      {
-        "nazwa": "Hosting",
-        "kwota": "{{koszt_hosting_zakres}}",
-        "okres": "rocznie"
-      },
-      {
-        "nazwa": "SSL",
-        "kwota": "{{koszt_ssl_zakres}}",
-        "okres": "rocznie"
-      },
-      {
-        "nazwa": "Prowizje płatności",
-        "kwota": "zależne od operatora",
-        "okres": "od każdej transakcji"
-      },
-      {
-        "nazwa": "Licencje i wtyczki",
-        "kwota": "{{koszt_licencje_zakres}}",
-        "okres": "zmienne"
-      }
+      { "nazwa": "Domena", "kwota": "{{koszt_domena_zakres}}", "okres": "rocznie" },
+      { "nazwa": "Hosting", "kwota": "{{koszt_hosting_zakres}}", "okres": "rocznie" },
+      { "nazwa": "Certyfikat SSL", "kwota": "{{koszt_ssl_zakres}}", "okres": "rocznie" },
+      { "nazwa": "Opieka", "kwota": "{{koszt_opieka_zakres}}", "okres": "miesięcznie" },
+      { "nazwa": "Licencje i wtyczki", "kwota": "{{koszt_licencje_zakres}}", "okres": "zależnie od wtyczek" },
+      { "nazwa": "Prowizja za płatności", "kwota": "według operatora", "okres": "od każdej transakcji" }
     ]
   },
   "s4b_proces": {
@@ -215,7 +196,7 @@
       },
       {
         "tytul": "Budowa sklepu",
-        "opis": "Budujemy stronę według zatwierdzonej makiety.",
+        "opis": "Budujemy sklep według zatwierdzonej makiety.",
         "opcjonalny": false
       },
       {
@@ -225,7 +206,7 @@
       },
       {
         "tytul": "Publikacja",
-        "opis": "Podpinamy domenę i strona startuje.",
+        "opis": "Podpinamy domenę i sklep startuje.",
         "opcjonalny": false
       },
       {
@@ -271,17 +252,17 @@
         "odpowiedz": "Do Ciebie. Sklep należy do kupującego, tak samo jak strona."
       }
     ],
-    "stopka": "Masz inne pytanie? [Napisz w formularzu](#opisz-sklep) →"
+    "stopka": "Masz inne pytanie? [Napisz w formularzu](/sklepy-internetowe#opisz-sklep) →"
   },
   "s8_formularz": {
     "etykieta": "Kontakt",
     "naglowek": "Opisz swój sklep",
     "kroki_naglowek": "Co stanie się po wysłaniu:",
     "kroki": [
-      "Odpowiadamy e-mailem w godzinach pracy, pn–pt 9–17.",
+      "Odpowiadamy e-mailem w ciągu 14 dni.",
       "Umawiamy krótką rozmowę i spis produktów.",
       "Dostajesz zakres i cenę na piśmie. Decydujesz bez presji."
     ],
-    "notka": "Wysyłając formularz, zgadzasz się na kontakt w sprawie sklepu."
+    "notka": "Odpiszemy tylko w sprawie Twojego sklepu."
   }
 }

@@ -12,10 +12,10 @@ const p = nr.toLowerCase();
       <h2 id={`${p}-h`} class="t-h2 naglowkowy">{t.naglowek}</h2>
       {t.etykieta && <p class="t-etykieta znacznik">{t.etykieta}</p>}
     </header>
-    <dl class="kwoty">
+    <dl class="kwoty" style={t.pozycje.length > 4 ? `--kol: ${t.pozycje.length === 6 ? 3 : t.pozycje.length}` : undefined}>
       {t.pozycje.map((p: any, i: number) => (
         <div>
-          <dt class="t-h4 naglowkowy"><span class={`znak znak-${i}`} aria-hidden="true"><i></i><i></i><i></i></span>{p.nazwa}</dt>
+          <dt class="t-h4 naglowkowy">{i < 4 && <span class={`znak znak-${i}`} aria-hidden="true"><i></i><i></i><i></i></span>}{p.nazwa}</dt>
           <dd class="t-h3 akcentowy">{p.zakres}</dd>
           <dd class="t-maly pomocniczy">{p.okres}</dd>
         </div>
@@ -29,7 +29,7 @@ const p = nr.toLowerCase();
   .s7-wnetrze { display: grid; gap: 20px; }
   .naglowek { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
   .znacznik { padding: 4px 12px; border-radius: var(--radius-pill); border: 1px solid var(--fk-obrys-kontrolka); }
-  .kwoty { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 8px; }
+  .kwoty { display: grid; grid-template-columns: repeat(var(--kol, 4), minmax(0, 1fr)); gap: 24px; padding-block: 8px; }
   .kwoty > div { display: grid; gap: 6px; align-content: start; padding: 24px; border: 1px solid var(--fk-obrys); border-radius: 16px; background: var(--fk-tlo); transition: translate 250ms var(--fk-krzywa-wejscie), box-shadow 250ms; }
   .kwoty > div:hover { translate: 0 -6px; box-shadow: var(--fk-cien-przycisk); }
   /* Rysunki: kula ziemska (domena), serwer (hosting), kłódka (SSL), serce (opieka). */

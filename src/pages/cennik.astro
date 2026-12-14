@@ -9,7 +9,7 @@ import S3Zamkniecie from '../components/cennik/S3Zamkniecie.astro';
 
 const t = await trescStrony('strona-cennik');
 if (!t) throw new Error('Brak treści strony: src/content/strony/cennik.json');
-const okruszki = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'Oferta', url: '/strony-internetowe' }, { nazwa: 'Cennik', url: '/cennik' }];
+const okruszki = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'Cennik', url: '/cennik' }];
 ---
 <Uklad strona="cennik" nazwaStrony="Cennik" okruszki={okruszki}>
   <S1Hero t={t.s1_hero} />
