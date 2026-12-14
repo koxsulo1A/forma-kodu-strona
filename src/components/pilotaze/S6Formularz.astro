@@ -90,6 +90,7 @@ const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
             <div class="t-maly klauzula-wrap"><KlauzulaInformacyjna id="s6-klauzula" /></div>
             <div class="sr-only" aria-hidden="true"><label for="p-strona-www">Nie wypełniaj</label> <input id="p-strona-www" name="strona_www" type="text" tabindex="-1" autocomplete="off" /></div>
             <p class="komunikat-blad t-maly" role="alert" data-blad-wysylki hidden>Nie udało się wysłać. Twoje dane zostały w formularzu. Spróbuj ponownie albo napisz na <a href={`mailto:${firma.email}`}>{firma.email}</a>.</p>
+            <p class="t-maly pomocniczy">Odezwiemy się w ciągu 14 dni.</p>
             <div class="przyciski">
               <button type="submit" class="przycisk przycisk--akcent" data-wyslij>{t.przycisk}</button>
               <button type="button" class="przycisk przycisk--drugi" data-zapisz-szkic hidden>Zapisz formularz w przeglądarce</button>
@@ -101,7 +102,7 @@ const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
         <div class="sukces etap" data-sukces hidden>
           <span class="ok" aria-hidden="true"><Ikona nazwa="check" rozmiar={20} /></span>
           <h3 class="t-h3 naglowkowy" tabindex="-1" data-sukces-naglowek>Zgłoszenie dotarło</h3>
-          <p class="t-tresc">{t.komunikat_sukcesu} Adres: <strong data-sukces-email></strong>.</p>
+          <p class="t-tresc">{t.komunikat_sukcesu} <strong data-sukces-email></strong>.</p>
         </div>
       </div>
     </div>

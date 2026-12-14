@@ -11,7 +11,7 @@ const kwoty = t.kwoty.map((k: any) => ({ nazwa: k.nazwa, kwota: cenaTekst(cena(k
     <p class="lead">{t.lead}</p>
     {kwoty.length > 0 && (
       <ul role="list" class="kwoty">
-        {kwoty.map((k: any) => <li><strong><small>od</small>{k.kwota.replace(/^od\s+/, '')}</strong><span>{k.nazwa}</span></li>)}
+        {kwoty.map((k: any) => <li><strong><small>od</small> {k.kwota.replace(/^od\s+/, '')}</strong><span>{k.nazwa}</span></li>)}
       </ul>
     )}
   </div>

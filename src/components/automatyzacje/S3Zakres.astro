@@ -25,7 +25,7 @@ const rzedy = [t.zakresy.slice(0, 2), t.zakresy.slice(2, 4)];
           <p class="t-tresc-l opis">{z.status === 'wkrótce' && !/^wkrótce/i.test(z.opis) ? `Wkrótce. ${z.opis}` : z.opis}</p>
           <div>
             {z.status === 'wkrótce'
-              ? <button type="button" class={`przycisk ${i % 4 === 0 || i % 4 === 3 ? 'na-ciemnym' : 'na-jasnym'}`} data-otworz-sheet="sheet-powiadom" data-usluga={z.nazwa} aria-haspopup="dialog">Powiadom mnie <span class="sr-only">: {z.nazwa}</span></button>
+              ? <button type="button" class={`przycisk ${i % 4 === 0 || i % 4 === 3 ? 'na-ciemnym' : 'na-jasnym'}`} data-otworz-sheet="sheet-powiadom" data-usluga={z.nazwa} aria-haspopup="dialog">Powiadom mnie<span class="sr-only">: {z.nazwa}</span></button>
               : <a class={`przycisk ${i % 4 === 0 || i % 4 === 3 ? 'na-ciemnym' : 'na-jasnym'}`} href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis={`Interesuje mnie: ${z.nazwa}.`} aria-haspopup="dialog">{z.cta || 'Opisz projekt'}</a>}
           </div>
         </div>

@@ -9,6 +9,7 @@
   "canonical": "",
   "aktualizacja": "{{data_publikacji}}",
   "schema": [
+    "Service",
     "WebPage",
     "BreadcrumbList"
   ]

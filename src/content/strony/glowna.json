@@ -64,7 +64,7 @@
     }
   },
   "s2b_badania": {
-    "naglowek": "Czy Twoja firma nie zostaje w tyle?",
+    "naglowek": "Ile firm w Polsce ma stronę i używa AI?",
     "lead": "Strona, wyszukiwarka i AI to dziś podstawa sprzedaży w internecie. Tak wygląda to w liczbach z oficjalnych badań.",
     "liczby": [
       {
@@ -90,7 +90,7 @@
       },
       {
         "wartosc": "8 na 100",
-        "opis": "firm w Polsce używa AI.",
+        "opis": "firm w Polsce (od 10 osób) używa AI.",
         "porownanie": "Średnia UE: 20 na 100",
         "zrodlo": "Eurostat, 2025",
         "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2"
@@ -133,9 +133,9 @@
         "status": "dostępne"
       },
       {
-        "nazwa": "Strony WordPress",
+        "nazwa": "Strony WordPress poza pakietami",
         "pytanie": "Chcesz sam dodawać wpisy, a obecna strona Ci na to nie pozwala?",
-        "opis": "Budujemy stronę na WordPressie, gdy wymaga tego Twój sposób pracy. WordPress wymaga regularnych aktualizacji motywu i wtyczek.",
+        "opis": "Pakiety podstawowy i na miarę działają na WordPressie, ceny są niżej. Stronę na WordPressie poza pakietami wyceniamy po rozmowie. Wymaga aktualizacji motywu i wtyczek.",
         "podpozycje": [],
         "status": "na zapytanie"
       },
@@ -318,12 +318,12 @@
       {
         "etykieta": "Strona podstawowa",
         "nazwa": "Strona podstawowa",
-        "opis": "Szablon dobrany do Twojej branży i problemów Twoich klientów. Sprawdzone układy, które stawiają Cię co najmniej na równi z konkurencją.",
+        "opis": "Układ dobrany do Twojej branży i problemów Twoich klientów. Sprawdzone rozwiązania, które stawiają Cię co najmniej na równi z konkurencją.",
         "cena": "strony-internetowe-podstawowa",
         "podpis_ceny": "",
         "polecany": false,
         "zawiera": [
-          "szablon dobrany do branży i potrzeb Twoich klientów",
+          "układ dobrany do branży i potrzeb Twoich klientów",
           "sprawdzone układy sekcji",
           "optymalizacja kodu i wtyczek",
           "podstawowe SEO: tytuły, opisy, mapa strony",
@@ -334,7 +334,7 @@
       {
         "etykieta": "Polecany pakiet",
         "nazwa": "Strona szyta na miarę",
-        "opis": "Szablon zaprojektowany specjalnie pod Twoją firmę i Twoich klientów. Wygląd i układ, który daje realną przewagę nad konkurencją.",
+        "opis": "Projekt zrobiony specjalnie pod Twoją firmę i Twoich klientów. Wygląd i układ, który daje realną przewagę nad konkurencją.",
         "cena": "strony-internetowe-dedykowana",
         "podpis_ceny": "",
         "polecany": true,
@@ -649,8 +649,8 @@
             "status": "wycena po rozmowie"
           },
           {
-            "nazwa": "Strony WordPress",
-            "opis": "Gdy chcesz sam dodawać wpisy i podstrony.",
+            "nazwa": "Strony WordPress poza pakietami",
+            "opis": "Gdy chcesz sam dodawać wpisy i podstrony. Pakiety podstawowy i na miarę działają na WordPressie, ich ceny są wyżej.",
             "ograniczenie": "WordPress wymaga regularnych aktualizacji motywu i wtyczek.",
             "ceny": [],
             "status": "wycena po rozmowie"

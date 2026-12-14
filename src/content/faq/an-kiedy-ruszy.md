@@ -4,4 +4,4 @@ strony: ["analiza-seo-geo"]
 kolejnosc: 6
 aktualizacja: "{{data_publikacji}}"
 ---
-Cenę podamy przy uruchomieniu usługi.
+Datę startu i cenę podamy przy uruchomieniu usługi. Jeśli zostawisz adres w formularzu „Powiadom mnie”, dostaniesz jedną wiadomość, kiedy usługa ruszy.

@@ -10,6 +10,8 @@ const zdjecia = ['pilotaze-s2-strony', 'pilotaze-s2-sklepy', 'pilotaze-s2-aplika
 const { t } = Astro.props;
 const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce}`.trim()
   : k.status === 'komplet' || k.wolne === 0 ? `Komplet: 0 z ${k.miejsca}. Możesz zapisać się na listę oczekujących.`
+  : k.wolne >= k.miejsca ? `Nabór otwarty: do ${k.miejsca} miejsc`
+  // Licznik „zostało X” tylko wtedy, gdy ktoś naprawdę zajął miejsce (R-040: bez sztucznego niedoboru).
   : `${k.wolne === 1 ? 'Wolne miejsce' : 'Wolne miejsca'}: ${k.wolne} z ${k.miejsca}`;
 ---
 <section class="s2 baza segment" id="kategorie" data-segment="S2 Wybierz kategorię" aria-labelledby="s2-h">

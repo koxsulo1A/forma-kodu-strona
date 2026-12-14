@@ -2,8 +2,16 @@
 // 28 S3 Trzy warianty (wariant I): bloki „opis + schemat strony”, schemat na zmianę po prawej i po lewej.
 // Schematy to dekoracja (aria-hidden): landing (jeden cel), firmowa (podstrony i kafle), WordPress (panel treści i edycja).
 // „Opisz ten zakres” otwiera sheet „Opisz projekt” z wpisaną nazwą wariantu. Telefon: bloki jeden pod drugim, schemat pod opisem.
+import { cena, cenaTekst } from '../../lib/ceny.mjs';
 interface Props { t: any }
 const { t } = Astro.props;
+// Każdy rodzaj strony wskazuje pakiet i cenę (R-022); kwota z jednego cennika.
+const pakiet: Record<string, string> = {
+  landing: 'Zwykle strona podstawowa',
+  firmowa: 'Zwykle strona podstawowa albo szyta na miarę',
+  wordpress: 'Pakiety podstawowy i szyty na miarę działają na WordPressie',
+};
+const cenaOd = cenaTekst(cena('strony-internetowe-podstawowa'));
 const dwa = (i: number) => String(i).padStart(2, '0');
 ---
 <section class="s3 baza segment" id="warianty" data-segment="S3 Trzy warianty" aria-labelledby="s3-h">
@@ -16,8 +24,9 @@ const dwa = (i: number) => String(i).padStart(2, '0');
             <p class="numer"><span class="t-liczba akcentowy" aria-hidden="true">{dwa(i + 1)}</span><span class:list={['t-etykieta status', w.status === 'dostępne' ? 'dostepne' : 'inne']}>{w.status === 'dostępne' ? 'Dostępne' : w.status === 'wkrótce' ? 'Wkrótce' : 'Na zapytanie'}</span></p>
             <h3 class="t-h2 naglowkowy">{w.nazwa}</h3>
             <p class="t-tresc-l">{w.opis}</p>
+            {pakiet[w.schemat] && <p class="t-tresc pomocniczy">{pakiet[w.schemat]}: {cenaOd}. <a href="#cennik">Zobacz pakiety</a></p>}
             {w.uwaga && <p class="t-tresc pomocniczy">{w.uwaga}</p>}
-            <div><a class="przycisk przycisk--drugi" href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis={`Interesuje mnie wariant: ${w.nazwa}.`} aria-haspopup="dialog">{w.cta} <span class="sr-only">: {w.nazwa}</span></a></div>
+            <div><a class="przycisk przycisk--drugi" href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis={`Interesuje mnie wariant: ${w.nazwa}.`} aria-haspopup="dialog">{w.cta}<span class="sr-only">: {w.nazwa}</span></a></div>
           </div>
           <div class="podglad" aria-hidden="true">
             <div class:list={['schemat', w.schemat]}>

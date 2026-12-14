@@ -18,10 +18,10 @@ import ProcesPasek from '../components/sekcje/ProcesPasek.astro';
 const t = await trescStrony('strona-sklepy-internetowe');
 if (!t) throw new Error('Brak treści strony: src/content/strony/sklepy-internetowe.json');
 const pilotaze = await trescStrony('strona-pilotaze');
-// Koszty stałe: ten sam segment „Koszta po stronie klienta” co na stronie głównej i w ofercie stron (Kacper 02.12); treść z „Strony internetowe”.
-const internetowe = await trescStrony('strona-strony-internetowe');
+// Koszty stałe: ten sam segment co na stronie głównej i w ofercie stron (Kacper 02.12); dla sklepu z licencjami i prowizją płatności (R-029).
+const koszty = { naglowek: t.s4_pakiety.koszty_naglowek, etykieta: 'Kwoty z rynku, nie nasz cennik', pozycje: t.s4_pakiety.koszty.map((k: any) => ({ nazwa: k.nazwa, zakres: k.kwota, okres: k.okres })) };
 const kat = pilotaze?.s2_kategorie?.kategorie?.find?.((k: any) => k.nazwa === 'Sklepy');
-const okruszki = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'Oferta', url: '/strony-internetowe' }, { nazwa: 'Sklepy internetowe', url: '/sklepy-internetowe' }];
+const okruszki = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'Sklepy internetowe', url: '/sklepy-internetowe' }];
 ---
 <Uklad strona="sklepy-internetowe" nazwaStrony="Sklepy internetowe" okruszki={okruszki}>
   <S1Hero t={t.s1_hero} />
@@ -29,7 +29,7 @@ const okruszki = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'Oferta', url
   <S3Zakres t={t.s3_zakres} />
   <S4aPoza t={t.s4a_poza} />
   <S4Pakiety t={t.s4_pakiety} />
-  <S7Koszta t={internetowe.s7_koszta} nr="S4c" />
+  <S7Koszta t={koszty} nr="S4c" />
   <ProcesPasek t={t.s4b_proces} nr="S4b" />
   <S6Pilotaz t={t.s6_pilotaz} wolne={kat?.wolne ?? 0} miejsca={kat?.miejsca ?? 0} />
   <S7Pytania t={t.s7_pytania} />
