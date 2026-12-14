@@ -1,9 +1,9 @@
 ---
 tytul: "Polityka prywatności"
-wersja: "1.3"
+wersja: "1.4"
 obowiazuje_od: "{{data_publikacji}}"
 data_przegladu: "{{data_publikacji}}"
-zatwierdzone_przez_prawnika: true
+zatwierdzone_przez_prawnika: false
 ---
 
 
@@ -18,7 +18,7 @@ Nie wyznaczyliśmy inspektora ochrony danych (IOD).
 
 | Sytuacja | Dane | Cel | Podstawa prawna | Jak długo |
 |--|--|--|--|--|
-| Wysyłasz formularz kontaktowy lub zgłoszenie do pilotażu | imię, e-mail, telefon, treść wiadomości, wybrana usługa | odpowiedź i przygotowanie oferty | art. 6 ust. 1 lit. b RODO (działania na Twoje żądanie przed zawarciem umowy); przy innych pytaniach art. 6 ust. 1 lit. f (nasz interes: obsługa korespondencji) | 12 miesięcy od ostatniej wiadomości, jeśli nie zawrzemy umowy |
+| Wysyłasz formularz kontaktowy lub zgłoszenie do pilotażu | imię, e-mail, telefon, treść wiadomości, wybrana usługa; w zgłoszeniu do pilotażu także preferowany sposób i godziny kontaktu oraz opis projektu (rodzaj strony, technologie, wymagania) | odpowiedź i przygotowanie oferty | art. 6 ust. 1 lit. b RODO (działania na Twoje żądanie przed zawarciem umowy); przy innych pytaniach art. 6 ust. 1 lit. f (nasz interes: obsługa korespondencji) | 12 miesięcy od ostatniej wiadomości, jeśli nie zawrzemy umowy |
 | Zapisujesz się na „Powiadom mnie” | e-mail, data i treść zgody | wysłanie jednej wiadomości o starcie usługi (zasady w §10) | art. 6 ust. 1 lit. a RODO (zgoda) | do 30 dni po wysłaniu wiadomości albo do wycofania zgody, jeśli nastąpi wcześniej |
 | Zawieramy umowę | dane z umowy i faktur | wykonanie umowy, rozliczenia | art. 6 ust. 1 lit. b i c RODO | przez czas umowy, a dokumenty księgowe 5 lat od końca roku, w którym minął termin płatności podatku |
 | Możliwe roszczenia | dane z korespondencji i umowy | ustalenie, dochodzenie i obrona roszczeń | art. 6 ust. 1 lit. f RODO (nasz interes: ochrona praw) | do przedawnienia roszczeń |
@@ -57,8 +57,8 @@ Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych,
 ul. Stawki 2, 00-193 Warszawa, uodo.gov.pl.
 
 ## 6. Czy musisz podać dane
-Nie. Bez adresu e-mail albo telefonu nie odpowiemy jednak na zgłoszenie,
-a bez adresu e-mail nie wyślemy powiadomienia.
+Nie, ale bez imienia, adresu e-mail i telefonu formularz kontaktowy ani zgłoszenie do pilotażu się nie wyśle, bo potrzebujemy ich do odpowiedzi.
+Do zapisu na „Powiadom mnie” wystarczy adres e-mail.
 
 ## 7. Decyzje automatyczne
 Nie podejmujemy decyzji w sposób zautomatyzowany. Google Analytics tworzy zbiorcze
