@@ -3,8 +3,8 @@
 // Bez opinii nic się nie renderuje (zero wymyślonych ocen). Kotwica prowadzi do segmentu opinii na stronie głównej.
 import { getEntry } from 'astro:content';
 import { TYMCZASOWY_NOINDEX } from '../../lib/publikacja';
-interface Props { href?: string; srodek?: boolean }
-const { srodek: wysrodkowane = false } = Astro.props;
+interface Props { href?: string; srodek?: boolean; wsuw?: boolean }
+const { srodek: wysrodkowane = false, wsuw = false } = Astro.props;
 // Klik prowadzi do segmentu z opiniami: na stronach, które go mają (główna, Strony internetowe), kotwica lokalna, na pozostałych na główną.
 const MA_SEGMENT = ['/', '/strony-internetowe'];
 const sciezka = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -17,7 +17,7 @@ const tekst = srodek.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximum
 const zaokr = Math.round(srodek);
 ---
 {lista.length > 0 && (
-  <span class:list={['ocena-mala', { srodek: wysrodkowane }]} data-podglad={lista.some((o) => o.podglad) ? '' : undefined}>
+  <span class:list={['ocena-mala', { srodek: wysrodkowane, wsuw }]} data-podglad={lista.some((o) => o.podglad) ? '' : undefined}>
     {href ? <a href={href} class="ocena-link"><Fragment><span class="gw" aria-hidden="true">{[1, 2, 3, 4, 5].map((g) => <i class={g <= zaokr ? 'p' : 'o'}>★</i>)}</span><strong>{tekst}</strong><span class="sr-only"> na 5, średnia ocena z opinii</span></Fragment></a> : (
       <><span class="gw" aria-hidden="true">{[1, 2, 3, 4, 5].map((g) => <i class={g <= zaokr ? 'p' : 'o'}>★</i>)}</span><strong>{tekst}</strong><span class="sr-only"> na 5, średnia ocena z opinii</span></>
     )}
@@ -25,7 +25,14 @@ const zaokr = Math.round(srodek);
 )}
 
 <style>
-  .ocena-mala { display: inline-flex; align-items: center; gap: 8px; margin: 0; align-self: center; font-size: 15px; line-height: 1; color: var(--fk-tekst); }
+  .ocena-mala { display: inline-flex; align-items: center; gap: 8px; margin: 0; align-self: center; font-size: 15px; line-height: 1; color: inherit; }
+  /* Wsuwanie obok przycisku (Kacper 16.12): widoczny tylko na wybranym bloku oferty (najechanie, fokus, zaznaczenie), reszta czeka schowana. */
+  .ocena-mala.wsuw { flex: none; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transform: translateX(-14px); transition: max-width 240ms cubic-bezier(0.2, 0, 0.2, 1), opacity 200ms ease-out, transform 240ms cubic-bezier(0.2, 0, 0.2, 1); }
+  :global([data-ocena-blok]:hover) .ocena-mala.wsuw,
+  :global([data-ocena-blok]:has(:focus-visible)) .ocena-mala.wsuw,
+  :global([data-ocena-blok].wybrany) .ocena-mala.wsuw { max-width: 170px; opacity: 1; transform: none; }
+  @media (hover: none) { .ocena-mala.wsuw { max-width: 170px; opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .ocena-mala.wsuw { transition: none; } }
   .ocena-mala.srodek { justify-self: center; }
   .ocena-link { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
   .ocena-link:hover strong { text-decoration: underline; }

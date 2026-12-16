@@ -20,7 +20,6 @@ const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce
     <header class="naglowek">
       {t.etykieta && <p class="t-etykieta pomocniczy">{t.etykieta}</p>}
       <h2 id="s2-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
-        <OcenaMala />
       {t.lead && <p class="t-tresc-l">{t.lead}</p>}
       {t.plakietka && <p><span class="t-etykieta plak">{t.plakietka}</span></p>}
     </header>
@@ -29,7 +28,7 @@ const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce
         const wkrotce = k.status === 'wkrótce';
         const komplet = !wkrotce && (k.status === 'komplet' || k.wolne === 0);
         return (
-          <li class:list={['karta', { wkrotce }]}>
+          <li data-ocena-blok class:list={['karta', { wkrotce }]}>
             {zdjecia[i] && <ZdjecieTla nazwa={zdjecia[i]} zaslona={80} rozmycie={6} sizes="(min-width: 1024px) 33vw, 90vw" />}
             <div class="gora">
               <h3 class="t-h4 naglowkowy">{k.nazwa}</h3>
@@ -41,6 +40,7 @@ const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce
               {wkrotce || komplet
                 ? <button type="button" class="przycisk przycisk--drugi" data-otworz-sheet="sheet-powiadom" aria-haspopup="dialog" data-usluga={komplet ? `lista oczekujących: pilotaż ${k.nazwa}` : `pilotaż ${k.nazwa}`}>{komplet ? 'Zapisz się na listę' : 'Powiadom mnie'}<span class="sr-only">: {k.nazwa}</span></button>
                 : <a class="przycisk przycisk--drugi" href="#zgloszenie">Zapytaj o pilotaż<span class="sr-only"> w kategorii {k.nazwa}</span></a>}
+              <OcenaMala wsuw />
             </div>
           </li>
         );
@@ -74,8 +74,8 @@ const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce
   .zielony { color: var(--fk-zielen-srednia); }
   /* Ciemny motyw: #2a6e45 na #0e0e10 ma kontrast 3,1:1 (axe 26.11), jaśniejsza zieleń sukcesu spełnia 4,5:1. */
   :global(:root[data-theme='dark']) .zielony { color: var(--fk-sukces); }
-  .dol { margin-top: auto; }
+  .dol { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   @media (max-width: 1023.98px) {
-    .dol .przycisk { width: 100%; justify-content: center; }
+    .dol .przycisk { flex: 1; justify-content: center; }
   }
 </style>

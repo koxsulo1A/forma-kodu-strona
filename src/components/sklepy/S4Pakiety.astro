@@ -18,14 +18,13 @@ const pakiety = t.pakiety.map((p: any) => ({ ...p, kwota: p.cena ? cenaTekst(cen
       <div>
         {t.etykieta && <p class="t-etykieta pomocniczy">{t.etykieta}</p>}
         <h2 id="s4-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
-        <OcenaMala />
         {t.lead && <p class="t-tresc pomocniczy">{t.lead}</p>}
       </div>
       {t.link_tekst && t.link_url && <a class="t-maly link" href={t.link_url}>{t.link_tekst} →</a>}
     </header>
     <ol role="list" class="pakiety">
       {pakiety.map((p: any, i: number) => (
-        <li class:list={['pakiet', `kolor-${i % 3}`, { glowny: i === 0 }]}>
+        <li data-ocena-blok class:list={['pakiet', `kolor-${i % 3}`, { glowny: i === 0 }]}>
           <div class="pasek">
             <span class="nr t-etykieta" aria-hidden="true">{i + 1}</span>
             <span class="t-etykieta pasek-etykieta">{p.etykieta}</span>
@@ -47,7 +46,10 @@ const pakiety = t.pakiety.map((p: any) => ({ ...p, kwota: p.cena ? cenaTekst(cen
                 <ul role="list" class="t-maly">{p.zawiera.map((z: string) => <li><span aria-hidden="true">✓</span> {z}</li>)}</ul>
               </div>
             )}
-            <a class="przycisk opisz" href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis={`Pytam o pakiet: ${p.nazwa}.`} aria-haspopup="dialog">Opisz projekt<span class="sr-only">: {p.nazwa}</span></a>
+            <div class="opisz-wiersz">
+              <a class="przycisk opisz" href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis={`Pytam o pakiet: ${p.nazwa}.`} aria-haspopup="dialog">Opisz projekt<span class="sr-only">: {p.nazwa}</span></a>
+              <OcenaMala wsuw />
+            </div>
           </div>
         </li>
       ))}
@@ -96,8 +98,10 @@ const pakiety = t.pakiety.map((p: any) => ({ ...p, kwota: p.cena ? cenaTekst(cen
   .zawiera li span { color: var(--pakiet-obrys); font-weight: 700; }
   .glowny .zawiera li span { color: var(--fk-sukces-jasne-tlo); }
   /* Przycisk „Opisz projekt” w każdym pakiecie (wariant 1 z live, 02.12): na dole treści, w obrysie; otwiera okno „Opisz projekt” z nazwą pakietu. */
-  .opisz { margin-top: auto; width: 100%; justify-content: center; min-height: 44px; background: transparent; color: var(--fk-tekst-naglowek); border: 2px solid var(--pakiet-obrys); }
+  .opisz-wiersz { margin-top: auto; display: flex; align-items: center; gap: 12px; }
+  .opisz { flex: 1; min-width: 0; justify-content: center; min-height: 44px; background: transparent; color: var(--fk-tekst-naglowek); border: 2px solid var(--pakiet-obrys); }
   .opisz:hover { background: var(--fk-tlo-powierzchnia); }
+  .glowny .opisz-wiersz :global(.ocena-mala) { color: var(--fk-panel-czern-tekst); }
   .glowny .opisz { color: var(--fk-panel-czern-tekst); border-color: var(--fk-akcent-na-ciemnym); }
   .glowny .opisz:hover { background: var(--fk-panel-grafit); }
   @media (max-width: 1023.98px) {

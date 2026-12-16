@@ -21,12 +21,12 @@ const wszystkie = [
     <div class="s4-gora">
       <header class="s4-naglowek">
         <h2 id="s4-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
-        <OcenaMala />
         <p class="t-tresc-l">{t.lead}</p>
       </header>
-      <div class="s4-akcja">
+      <div class="s4-akcja" data-ocena-blok>
         <p class="t-tresc-l">{t.akcja_tekst}</p>
         <a class="przycisk przycisk--glowny" href="/kontakt" data-otworz-sheet="sheet-projekt" aria-haspopup="dialog">{t.cta}</a>
+        <OcenaMala wsuw />
       </div>
     </div>
 
