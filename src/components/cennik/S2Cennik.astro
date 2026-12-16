@@ -3,6 +3,7 @@
 // Ceny z jednego cennika (relacja do kolekcji „Ceny”); pozycje bez ceny pokazują tekst („wycena”, „wkrótce”) z podpisem.
 // Telefon (Figma 664:2152): grupy jedna pod drugą, cena pod opisem; koszty stałe w siatce 2 kolumn.
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
+import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 const kwotaBez = (slug: string) => cenaTekst(cena(slug)).replace(/ netto.*$/, '');
@@ -19,6 +20,7 @@ const ukl = [[grupy[0], grupy[2]], [grupy[1], grupy[3]]];
     <header class="naglowek">
       <div>
         <h2 id="s2-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+        <OcenaMala />
       </div>
       {t.lead && <p class="t-tresc lead">{t.lead}</p>}
     </header>

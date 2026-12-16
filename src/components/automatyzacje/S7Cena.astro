@@ -4,6 +4,7 @@
 // Kacper 25.11 16:06: segment interaktywny jak cennik na stronie głównej: klik w kartę otwiera „Opisz projekt” z wpisanym zakresem.
 // Bez przypisu „kwoty od z naszego cennika”. Telefon: jedna karta swipe ze wskaźnikiem od 01.
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
+import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 const karty = t.zakresy.map((z: any, i: number) => {
@@ -17,6 +18,7 @@ const karty = t.zakresy.map((z: any, i: number) => {
   <div class="kontener s7-wnetrze">
     <header class="naglowek">
       <h2 id="s7-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+        <OcenaMala />
       {t.lead && <p class="t-tresc-l">{t.lead}</p>}
     </header>
     <ul role="list" class="karty swipe" data-swipe="s7-wskaznik">

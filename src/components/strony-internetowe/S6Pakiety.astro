@@ -4,6 +4,7 @@
 // Zdjęcie w tle każdego pakietu (28 S6 „ŻYWA STRONA”, Kacper 03.12): podstawowa = galeria prostych szablonów, szyta na miarę = narzędzie projektowe,
 // od A do Z = zaawansowany kod i makieta. Zasłona 74% w kolorze karty, rozmycie 6/5 px.
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
+import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any }
 const zdjecia = ['strony-s6-podstawowa', 'strony-s6-dedykowana', 'strony-s6-od-a-do-z'];
 const { t } = Astro.props;
@@ -11,6 +12,7 @@ const { t } = Astro.props;
 <section class="s6 baza segment" id="pakiety" data-segment="S6 Pakiety" aria-labelledby="s6-h">
   <div class="kontener s6-wnetrze">
     <h2 id="s6-h" class="t-h2 naglowkowy s6-naglowek">{t.naglowek}</h2>
+        <OcenaMala srodek />
     <ul role="list" class="pakiety swipe" data-swipe="s6-wskaznik">
       {t.pakiety.map((p: any, i: number) => (
         <li class="wyciecie satyna">

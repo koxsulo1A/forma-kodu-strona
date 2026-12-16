@@ -7,6 +7,7 @@
 // „Zapytaj o ten pakiet” otwiera sheet „Opisz projekt” z wpisaną nazwą pakietu (data-opis).
 // Makieta: etykieta „Przykład z rynku, nie nasz cennik”. Kod: „Cena Forma Kodu”, bo cennik ma nasza_cena: true (decyzja Kacpra 24.11).
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
+import OcenaMala from '../opinie/OcenaMala.astro';
 // kosztyStale={false} (strona główna, Kacper 01.12): bez ramki kosztów stałych, bo pod cennikiem jest segment „Koszta po stronie klienta”.
 interface Props { t: any; nr?: string; nazwa?: string; kosztyStale?: boolean }
 const { t, nr = 'S8', nazwa = 'Cennik', kosztyStale = true } = Astro.props;
@@ -23,6 +24,7 @@ const pakiety = t.pakiety.map((p: any, i: number) => {
 <section class="s8 baza segment" id="cennik" data-segment={`${nr} ${nazwa}`} aria-labelledby="s8-h">
   <div class="kontener s8-wnetrze">
     <h2 id="s8-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+        <OcenaMala />
     <div class="pakiety-ramka" data-rozwin-grupa>
       <ul role="list" class="pakiety swipe" data-swipe="s8-wskaznik">
         {pakiety.map((p: any, i: number) => (

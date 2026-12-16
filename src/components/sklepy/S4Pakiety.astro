@@ -1,6 +1,7 @@
 ---
 // 36 S4 Pakiety i ceny (Figma 653:315): trzy bloki pakietów (kwota z cennika albo „wycena”). Koszty stałe: segment „Koszta po stronie klienta” pod spodem (S7Koszta, jak na stronie głównej). Telefon: bloki jeden pod drugim.
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
+import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 // Ikony pasków pakietów: te same co w cenniku na stronie głównej.
@@ -17,6 +18,7 @@ const pakiety = t.pakiety.map((p: any) => ({ ...p, kwota: p.cena ? cenaTekst(cen
       <div>
         {t.etykieta && <p class="t-etykieta pomocniczy">{t.etykieta}</p>}
         <h2 id="s4-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+        <OcenaMala />
         {t.lead && <p class="t-tresc pomocniczy">{t.lead}</p>}
       </div>
       {t.link_tekst && t.link_url && <a class="t-maly link" href={t.link_url}>{t.link_tekst} →</a>}

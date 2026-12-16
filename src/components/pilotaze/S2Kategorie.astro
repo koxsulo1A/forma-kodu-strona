@@ -5,6 +5,7 @@
 // Zdjęcie w tle każdej karty (32 S2 „ŻYWA STRONA”, Kacper 03.12): ekran zgodny z kategorią, zasłona 80% w kolorze karty, rozmycie 6/5 px.
 // Hover (plansza 848:1536): karta ×1,03, zdjęcie ×1,08, 300 ms ease-out, cień; na telefonie to samo przy naciśnięciu; przy ograniczeniu ruchu tylko cień.
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
+import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any }
 const zdjecia = ['pilotaze-s2-strony', 'pilotaze-s2-sklepy', 'pilotaze-s2-aplikacje', 'pilotaze-s2-naprawa', 'pilotaze-s2-automatyzacje', 'pilotaze-s2-seo'];
 const { t } = Astro.props;
@@ -19,6 +20,7 @@ const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce
     <header class="naglowek">
       {t.etykieta && <p class="t-etykieta pomocniczy">{t.etykieta}</p>}
       <h2 id="s2-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+        <OcenaMala />
       {t.lead && <p class="t-tresc-l">{t.lead}</p>}
       {t.plakietka && <p><span class="t-etykieta plak">{t.plakietka}</span></p>}
     </header>
