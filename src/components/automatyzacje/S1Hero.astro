@@ -5,6 +5,7 @@
 // Bez JS albo bez ruchu: okna jedno pod drugim.
 // Tło po prawej (29 S1 „ŻYWA STRONA”, Kacper 03.12): ekran przepływu automatyzacji, rozmycie 8 px, wygaszenie w lewo, tylko od 1024 px.
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
+import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 const kroki = [
@@ -24,6 +25,7 @@ const pola = [['Usługa', 'Trening personalny'], ['Termin', 'wtorek i czwartek, 
       <div class="akcje">
         <a class="przycisk przycisk--glowny" href="/kontakt" data-otworz-sheet="sheet-projekt" aria-haspopup="dialog">{t.cta_1}</a>
         {t.cta_2 && <a class="przycisk przycisk--drugi" href="#jak-pracujemy">{t.cta_2}</a>}
+        <OcenaMala />
       </div>
     </div>
     <div class="okna-blok">

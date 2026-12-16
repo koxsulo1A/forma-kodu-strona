@@ -2,6 +2,7 @@
 // 31 S1 Hero: tekst i 2 przyciski po lewej; po prawej karta wyróżnionego projektu (wybór w panelu) i blok „Realizacji klientów jeszcze nie ma”.
 // Blok znika sam, gdy w kolekcji jest realizacja klienta ze statusem „gotowe”.
 // Makieta: karta obraca się o 180° przy wejściu (500 ms, krzywa wejścia). Kod: to samo; przy „ogranicz ruch” karta stoi od razu w stanie końcowym.
+import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any; wyrozniony: any; slug: string | null; sakKlienta: boolean }
 const { t, wyrozniony, slug, sakKlienta } = Astro.props;
 const status = (e: any) => `${e.typ === 'klient' ? 'Projekt klienta' : e.typ === 'projekt własny' ? 'Projekt własny' : 'Przykład układu'} · ${e.status === 'w toku' ? 'w przygotowaniu' : 'zakończony'}`;
@@ -14,6 +15,7 @@ const status = (e: any) => `${e.typ === 'klient' ? 'Projekt klienta' : e.typ ===
       <p class="przyciski">
         <a class="przycisk przycisk--drugi" href="/kontakt" data-otworz-sheet="sheet-projekt" aria-haspopup="dialog">{t.cta_1}</a>
         {t.cta_2 && <a class="przycisk przycisk--drugi" href="/#proces">{t.cta_2}</a>}
+        <OcenaMala />
       </p>
     </div>
     <div class="karty" data-odslon>
