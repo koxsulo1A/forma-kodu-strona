@@ -5,6 +5,10 @@
 1. Wejdź na `https://formakodu.pl/keystatic` (do czasu publikacji: adres workers.dev) i zaloguj się kontem GitHub z dostępem do repozytorium.
 2. Zmień treść i kliknij **Save**. Zapis tworzy commit w `main`, a Cloudflare sam przebuduje stronę (zwykle 1–3 minuty).
 
+## Przebudowa po dacie
+
+Strona jest statyczna, a okres realizacji (`src/lib/okres.ts`) liczy się z daty builda. Po 18.12.2026 wpis „planowany koniec 18.12.2026” przy realizacji nagrobków zostanie widoczny, dopóki ktoś nie przebuduje strony. Przed publikacją i po każdej dacie końca z listy zrób nowy build albo zmień status realizacji.
+
 ## Najczęstsze zmiany
 
 | Co | Gdzie | Uwaga |
@@ -19,7 +23,7 @@
 
 - **Co kwartał:** `npm run przeglad` (treści starsze niż 90 dni), ceny i daty.
 - **W ciągu 3 miesięcy od startu:** przegląd polityki prywatności, klauzul i oświadczenia o dostępności przez prawnika (decyzja 14B), potem w panelu „zatwierdzone przez prawnika”.
-- **Profile zewnętrzne do ujednolicenia** (zasada 11): Profil Firmy w Google, LinkedIn, Facebook, GitHub, Trustpilot – nazwa „Kacper Przychodzień Centrum usług”, adres „ul. Prądzyńskiego 3, 50-434 Wrocław”, e-mail `kontakt@formakodu.pl`, co do znaku jak w stopce.
+- **Profile zewnętrzne do ujednolicenia** (zasada 11): Profil Firmy w Google, LinkedIn, Facebook, GitHub, Trustpilot – nazwa „Kacper Przychodzień Centrum usługowe”, adres „ul. Prądzyńskiego 3, 50-434 Wrocław”, telefon „+48 737 494 297”, e-mail `kontakt@formakodu.pl`, godziny pn–pt 9–17, co do znaku jak w stopce (źródło: `src/content/ustawienia/firma.json`). Działalność jest nierejestrowana, więc nie wpisuj NIP ani formy „JDG”.
 
 ## Zmiana dostawcy wysyłki (Brevo → własne narzędzie)
 

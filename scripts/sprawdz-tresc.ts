@@ -23,7 +23,7 @@ for (const f of existsSync(katalog) ? readdirSync(katalog).filter((n) => n.endsW
   const sciezka = readFileSync(`${katalog}/${f}`, 'utf8').match(/^zdjecie_glowne:\s*['"]?([^'"\r\n]+)/m)?.[1];
   const tekst = readFileSync(`${katalog}/${f}`, 'utf8');
   if (!/^typ:\s*['"]?przykład układu/m.test(tekst) && !tekst.replace(/^---[\s\S]*?\n---/, '').trim()) { bledy++; console.error(`✗ realizacje/${f}: brak opisu „O projekcie” (podstrona 31b)`); }
-  if (!sciezka) { bledy++; console.error(`✗ realizacje/${f}: brak zdjęcia głównego`); continue; }
+  if (!sciezka) { if (!/^ukryta:\s*true/m.test(tekst)) console.warn(`· realizacje/${f}: bez zdjęcia głównego (hero bez zdjęcia, og:image wspólny)`); continue; } // R-048: zdjęcie opcjonalne
   const { width = 0, height = 1 } = await sharp(resolve(dirname(`${katalog}/${f}`), sciezka)).metadata();
   if (Math.abs(width / height - 2) > 0.04) { bledy++; console.error(`✗ realizacje/${f}: zdjęcie ${width}×${height}, potrzebna proporcja 2:1 (np. 1600×800)`); }
 }

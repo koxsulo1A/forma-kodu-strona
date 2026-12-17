@@ -3,6 +3,7 @@
 // pod spodem pasek „W skrócie” (4 fakty z ✓, separatory). Kacper 25.11 16:06: segment 1:1 z Figmą.
 // Telefon: fakty jako jedna karta swipe ze wskaźnikiem od 01 (zasada 28).
 import Ikona from '../wspolne/Ikona.astro';
+import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 ---
@@ -13,7 +14,7 @@ const { t } = Astro.props;
       <h1 id="s1-h" class="naglowkowy tytul">{t.h1}</h1>
       <p class="lead">{t.lead}</p>
       {t.lead_2 && <p class="lead-2">{t.lead_2}</p>}
-      <p><a class="przycisk zielony" href="#zgloszenie">{t.cta}</a></p>
+      <p class="cta-linia"><a class="przycisk zielony" href="#zgloszenie">{t.cta}</a><OcenaMala /></p>
     </div>
     <h2 class="sr-only">W skrócie</h2>
     <ul role="list" class="fakty swipe" data-swipe="s1-wskaznik">
@@ -31,6 +32,7 @@ const { t } = Astro.props;
   .plak { display: inline-block; padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--fk-obrys-kontrolka); color: var(--fk-tekst-pomocniczy); }
   .tytul { font-size: clamp(40px, 4.45vw, 64px); font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; }
   .lead { font-size: 19px; line-height: 1.55; color: var(--fk-tekst); }
+  .cta-linia { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: center; }
   .lead-2 { font-size: 17px; line-height: 1.55; color: var(--fk-tekst-pomocniczy); }
   /* Przycisk z Figmy: zieleń 90:2, promień 10, podwójny cień. */
   .zielony { padding: 15px 24px; border-radius: 10px; background: var(--fk-zielen-przycisk); border-color: var(--fk-zielen-przycisk); color: #fff; font-weight: 600; box-shadow: 0 1px 2px rgb(26 31 37 / 0.4), 0 6px 16px rgb(26 31 37 / 0.35); }

@@ -6,13 +6,14 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { okresRealizacji } from '../../lib/okres';
+import { zgodaKlienta } from '../../lib/realizacje';
 interface Props { r: CollectionEntry<'realizacje'>; poziom?: 'h2' | 'h3' }
 const { r, poziom = 'h3' } = Astro.props;
 const d = r.data;
 const H = poziom;
 const link = `/realizacje/${r.id}`;
-// Zdjęcie zastępcze (miejsce-na-zrzut.png) → neutralna ramka bez napisu (Kacper 01.12: bez wskaźników zastępczych).
-const brakZdjecia = String(d.zdjecie_glowne?.src ?? '').includes('miejsce-na-zrzut');
+// Brak zdjęcia (albo klient bez zgody i zdjęcie nie jest ilustracją) → neutralna ramka bez napisu (Kacper 01.12: bez wskaźników zastępczych).
+const brakZdjecia = !d.zdjecie_glowne || !(zgodaKlienta(d) || d.zdjecie_ilustracja);
 // Wartości zastępcze z panelu w nawiasach („[RRRR-MM]”) nie trafiają na stronę.
 const wypelnione = (x: string) => Boolean(x) && !/^\[.*\]$/.test(x.trim());
 const miejsceData = [d.miasto ?? '', okresRealizacji(d)].filter(wypelnione).join(' · ');
@@ -21,12 +22,13 @@ const plakietka = `${d.typ === 'klient' ? 'Projekt klienta' : 'Projekt własny'}
 <article class:list={['karta-realizacji', { klikalna: link }]}>
   {brakZdjecia
     ? <div class="zdjecie zastepcze" aria-hidden="true" data-vt={r.id}></div>
-    : <div class="zdjecie"><Image src={d.zdjecie_glowne} alt={d.zdjecie_alt} widths={[400, 800]} sizes="(min-width: 1024px) 25vw, 80vw" data-vt={r.id} /></div>}
+    : <div class="zdjecie"><Image src={d.zdjecie_glowne} alt={d.zdjecie_alt ?? ''} widths={[400, 800]} sizes="(min-width: 1024px) 25vw, 80vw" data-vt={r.id} /></div>}
   <p class="t-etykieta pomocniczy">{d.podkategoria || d.kategoria}</p>
   <H class="tytul naglowkowy">{link ? <a href={link}>{d.naglowek}</a> : d.naglowek}</H>
   <p class="opis">{d.opis}</p>
   {d.technologie.length > 0 && <ul class="tagi" aria-label="Technologie">{d.technologie.map((t) => <li class="t-etykieta">{t}</li>)}</ul>}
   {miejsceData && <p class="t-etykieta pomocniczy">{miejsceData}</p>}
+  {d.zdjecie_ilustracja && !brakZdjecia && <p class="t-etykieta pomocniczy">Ilustracja motywu, nie zrzut ekranu</p>}
   <p><span class="t-etykieta plakietka">{plakietka}</span></p>
   <p class="t-etykieta akcentowy wiecej" aria-hidden="true">Zobacz realizację →</p>
 </article>

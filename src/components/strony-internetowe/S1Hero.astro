@@ -1,6 +1,7 @@
 ---
 // 28 S1 Hero (podział 60/40; okruszki nad hero rysuje Uklad.astro): pytanie klienta w H1, dwa przyciski, notka o sklepie, etykiety atutów; po prawej okno przykładowej strony.
 import OknoGabinetu from '../wspolne/OknoGabinetu.astro';
+import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 ---
@@ -14,7 +15,8 @@ const { t } = Astro.props;
         <p class="t-tresc-l">{t.lead}</p>
         <div class="akcje">
           <a class="przycisk przycisk--glowny" href="/kontakt" data-otworz-sheet="sheet-projekt" aria-haspopup="dialog">{t.cta_1}</a>
-          {t.cta_2 && <a class="przycisk przycisk--drugi" href="#pakiety">{t.cta_2}</a>}
+          {t.cta_2 && <a class="przycisk przycisk--drugi" href="#cennik">{t.cta_2}</a>}
+          <OcenaMala />
         </div>
         {t.notka && <p class="t-maly pomocniczy">{t.notka}</p>}
         {t.atuty.length > 0 && <ul role="list" class="atuty">{t.atuty.map((a: string) => <li class="t-etykieta">{a}</li>)}</ul>}

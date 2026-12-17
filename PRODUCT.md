@@ -30,7 +30,7 @@ web
 - Właściciele małych firm lokalnych, w których klientów zna się po imieniu: salon, gabinet, studio treningowe, pracownia lub rękodzieło, sklep stacjonarny, usługi z przedpłatą.
 - Sytuacja: klient dzwoni lub wchodzi na stronę z telefonu i nie znajduje ceny, wolnego terminu albo dojazdu. Właściciel traci telefony i czas, a obecna strona (albo jej brak) mu w tym nie pomaga.
 - Zadanie: wybrać wykonawcę strony, sklepu lub automatyzacji, który wytłumaczy, co robi i po co, w budżecie małej firmy.
-- Wiek i biegłość techniczna odbiorców: mieszane, część osób starsza, bez wiedzy technicznej (do potwierdzenia dla całej oferty; potwierdzone dla klienta Centrum Renowacji Nagrobków).
+- Wiek i biegłość techniczna odbiorców: mieszane, część osób starsza, bez wiedzy technicznej (do potwierdzenia dla całej oferty; potwierdzone dla klienta, firmy czyszczącej i renowującej nagrobki).
 
 ## Product Purpose
 
@@ -49,7 +49,7 @@ Nawigacja: rozwijane Oferta, Pilotaże, Case study, Kontakt. „Realizacje” to
 
 ## Operating Context
 
-- Firma: Kacper Przychodzień Centrum usług (JDG), Prądzyńskiego 3, 50-434 Wrocław, biuro pn–pt 9–17 (klienci przyjmowani w tych godzinach, adres publiczny, decyzja 9B), e-mail kontakt@formakodu.pl. Telefon i NIP: brak (wg ustaleń z 25.11 JDG jeszcze nie założona), pola ukryte na stronie. Ta sama nazwa w stopce i polityce prywatności (Kacper 25.11).
+- Firma: Kacper Przychodzień Centrum usługowe (działalność nierejestrowana), ul. Prądzyńskiego 3, 50-434 Wrocław, biuro pn–pt 9–17 (klienci przyjmowani w tych godzinach, adres publiczny, decyzja 9B), e-mail kontakt@formakodu.pl, telefon +48 737 494 297. NIP: brak (działalność nierejestrowana), pole ukryte na stronie. Ta sama nazwa w stopce i polityce prywatności (Kacper 25.11).
 - Osoba na stronie (S12): Kacper Przychodzień, „Założyciel, programista i inżynier”, na razie jedyna osoba odpowiedzialna za wszystko. Zdjęcie: brak.
 - Treści zmienia Kacper w panelu Keystatic. Dane realizacji (technologie, miasto, daty, opisy) wpisuje sam.
 
@@ -125,9 +125,9 @@ Sześć etapów (Kacper 29.11), ten sam segment na stronie głównej (S7) i na S
 
 ## Evidence on Hand
 
-- Realizacje w repozytorium (`src/content/realizacje/`): Centrum Renowacji Nagrobków (klient, Wrocław, 28.11–18.12.2026), BeddiEyes (strona klientki), Legit-check (1–14.11.2026), aplikacja fitness (6.11.2026–1.01.2027), zdjęcia sprzedażowe (1–14.12.2026), Przenoszenie playlist i inne. Dane BeddiEyes (data) i Przenoszenia playlist (data, opis, zakres) są niekompletne: Kacper uzupełnia je albo ukrywa na czas publikacji.
+- Realizacje w repozytorium (`src/content/realizacje/`): firma czyszcząca i renowująca nagrobki (klient, Wrocław, 28.11–18.12.2026), salon stylizacji rzęs i brwi (strona klientki), Legit-check (1–14.11.2026), aplikacja fitness (6.11.2026–1.01.2027), zdjęcia sprzedażowe (1–14.12.2026), Przenoszenie playlist i inne. Dane salonu rzęs i brwi (data) i Przenoszenia playlist (data, opis, zakres) są niekompletne: Kacper uzupełnia je albo ukrywa na czas publikacji.
 - Zweryfikowane dane do segmentu „Dane z badań” (28.11): Eurostat 2025, firmy używające AI: UE 20,0%, Polska 8,4%; firmy ze stroną: UE 79,02%, Polska 67,11%; McKinsey 2025: 88%; PwC 2025: 27% wobec 9% (korelacja, nie przyczyna); First Page Sage 2026, CTR: 22,6% / 3,6% / 5,2%; Gemius 2026: 65%. Liczby „9 na 10” i dane WK Dzik bez źródła: nie używać.
-- Brak: prawdziwych opinii Google i Trustpilot, numeru telefonu, NIP, zdjęcia osoby (pole puste), adresu profilu Google i Trustpilot. Nie wolno ich zmyślać.
+- Brak: prawdziwych opinii Google i Trustpilot, NIP, zdjęcia osoby (pole puste), adresu profilu Google i Trustpilot. Nie wolno ich zmyślać.
 
 ## Product Principles
 

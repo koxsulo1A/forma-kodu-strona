@@ -4,6 +4,7 @@
 // Zdjęcia w każdym kafelku (27b S6 „ŻYWA STRONA”, Kacper 03.12): treść ekranu dopasowana do usługi, zasłona 74% w kolorze kafla, rozmycie 6/5 px.
 // Telefon: każdy rząd jako karta swipe ze wskaźnikiem od 01 (makieta 375 / S4).
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
+import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 const u = t.uslugi;
@@ -22,9 +23,10 @@ const wszystkie = [
         <h2 id="s4-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
         <p class="t-tresc-l">{t.lead}</p>
       </header>
-      <div class="s4-akcja">
+      <div class="s4-akcja" data-ocena-blok>
         <p class="t-tresc-l">{t.akcja_tekst}</p>
         <a class="przycisk przycisk--glowny" href="/kontakt" data-otworz-sheet="sheet-projekt" aria-haspopup="dialog">{t.cta}</a>
+        <OcenaMala wsuw />
       </div>
     </div>
 

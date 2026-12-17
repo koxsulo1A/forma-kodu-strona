@@ -214,7 +214,7 @@
     ]
   },
   "s8_przyklad": {
-    "naglowek": "Pokazujemy projekt własny, bo realizacji klientów jeszcze nie ma",
+    "naglowek": "Pokazujemy projekt własny, bo automatyzacji dla klientów jeszcze nie zrobiliśmy",
     "lead": "Wolimy pusty kafel niż wymyśloną realizację.",
     "realizacje": [
       "zdjecia-sprzedazowe"

@@ -1,6 +1,7 @@
 ---
 // 35 S1 Hero Cennika (Figma 671:2182; układ „skala” wybrany w trybie live 02.12): H1 „Ile to kosztuje?”, lead, trzy najniższe kwoty jako duże liczby. Kwoty z jednego cennika (kolekcja „Ceny”).
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
+import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 const kwoty = t.kwoty.map((k: any) => ({ nazwa: k.nazwa, kwota: cenaTekst(cena(k.cena)).replace(/ netto.*$/, '') }));
@@ -9,9 +10,10 @@ const kwoty = t.kwoty.map((k: any) => ({ nazwa: k.nazwa, kwota: cenaTekst(cena(k
   <div class="kontener s1-wnetrze">
     <h1 id="s1-h" class="naglowkowy tytul">{t.h1}</h1>
     <p class="lead">{t.lead}</p>
+    <OcenaMala />
     {kwoty.length > 0 && (
       <ul role="list" class="kwoty">
-        {kwoty.map((k: any) => <li><strong><small>od</small>{k.kwota.replace(/^od\s+/, '')}</strong><span>{k.nazwa}</span></li>)}
+        {kwoty.map((k: any) => <li><strong><small>od </small>{k.kwota.replace(/^od\s+/, '')}</strong><span>{k.nazwa}</span></li>)}
       </ul>
     )}
   </div>
@@ -26,7 +28,7 @@ const kwoty = t.kwoty.map((k: any) => ({ nazwa: k.nazwa, kwota: cenaTekst(cena(k
   .kwoty { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 1180px); }
   .kwoty li { display: grid; gap: 10px; justify-items: center; padding: 16px 24px; }
   .kwoty strong { font-size: clamp(34px, 5.27vw, 81.6px); line-height: 1; font-weight: 700; letter-spacing: -0.03em; color: var(--fk-tekst-naglowek); white-space: nowrap; }
-  .kwoty small { font-size: 0.26em; font-weight: 500; letter-spacing: 0; margin-right: 0.35em; color: var(--fk-tekst-pomocniczy); }
+  .kwoty small { font-size: 0.26em; font-weight: 500; letter-spacing: 0; margin-right: 0.15em; color: var(--fk-tekst-pomocniczy); }
   .kwoty span { font-family: var(--fk-rodzina-mono); font-size: var(--fk-font-etykieta); text-transform: uppercase; letter-spacing: 0.08em; color: var(--fk-tekst-pomocniczy); }
   @media (max-width: 1023.98px) {
     .s1-wnetrze { justify-items: start; text-align: left; }

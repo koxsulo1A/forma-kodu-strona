@@ -3,6 +3,7 @@
 // Makieta to ilustracja (aria-hidden): treść karty z panelu, nie prawdziwy produkt. Telefon: makieta pod tekstem, pełna szerokość.
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
 import { rt } from '../../lib/tresc';
+import OcenaMala from '../opinie/OcenaMala.astro';
 import { Image } from 'astro:assets';
 import kubek from '../../assets/zdjecia/sklepy-s1-kubek.webp';
 // Zdjęcie produktu w karcie (36 S1 „ŻYWA STRONA”, Kacper 03.12): zielony kubek ceramiczny, bez rozmycia.
@@ -19,6 +20,7 @@ const uwaga = rt(t.uwaga);
       <p class="przyciski">
       <a class="przycisk przycisk--akcent" href="#opisz-sklep">{t.cta_1}</a>
       {t.cta_2 && <a class="przycisk" href="#pakiety">{t.cta_2}</a>}
+      <OcenaMala />
     </p>
       {t.uwaga && <p class="t-maly pomocniczy uwaga" set:html={uwaga} />}
       {t.tagi.length > 0 && <ul role="list" class="tagi">{t.tagi.map((x: string) => <li class="t-etykieta">{x}</li>)}</ul>}

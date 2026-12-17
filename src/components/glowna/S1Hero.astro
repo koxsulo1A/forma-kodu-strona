@@ -3,6 +3,7 @@
 // Ilustracja: Kacper 25.11 – bez dopisków „przykład” w komponentach (zasada projektu). Na start terminal macOS buduje stronę,
 // potem gaśnie i po kolei pojawiają się trzy komponenty (Terminal.astro + ruch.ts, terminale()).
 import Terminal from '../wspolne/Terminal.astro';
+import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 const slupki = [12, 18, 17, 26, 31, 38];
@@ -23,6 +24,7 @@ const reszta = poz < 0 ? '' : t.h1.slice(poz + slowa[0].length);
       <div class="s1-akcje">
         <a class="przycisk przycisk--glowny" href="/kontakt" data-otworz-sheet="sheet-projekt" aria-haspopup="dialog">{t.cta_1}</a>
         {t.cta_2 && <a class="przycisk przycisk--drugi" href="#oferta">{t.cta_2}</a>}
+        <OcenaMala />
       </div>
     </div>
     <div class="s1-ilustracja" role="group" aria-label="Strona gabinetu z rezerwacją terminów, czat z asystentem i wykres widoczności w wyszukiwarkach" data-terminal-scena>

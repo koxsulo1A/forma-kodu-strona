@@ -5,12 +5,16 @@
 // Tylko prawdziwe opinie z panelu („Ustawienia: opinie”). Bez opinii: stan pusty z zarysem kart, bez wymyślonych treści.
 // Telefon: jedna karta swipe w pętli ze wskaźnikiem. Bez JS i przy „ogranicz ruch”: zwykła siatka.
 import { getEntry } from 'astro:content';
+import { TYMCZASOWY_NOINDEX } from '../../lib/publikacja';
 interface Props { naglowek?: string; id?: string; nr?: string }
 const { naglowek = 'Opinie klientów', id = 'opinie', nr = 'S3' } = Astro.props;
 const op = (await getEntry('opinieUstawienia', 'opinie'))!.data;
 const firmaDane = (await getEntry('firma', 'firma'))!.data;
 const profile = firmaDane.profile ?? {};
-const lista = op.opinie;
+// R-060: wpisy z `podglad: true` widać tylko przy noindex i fladze PUBLIC_PODGLAD_OPINII=1 (lokalnie: PUBLIC_PODGLAD_OPINII=1 npm run dev).
+// Na stronie bez dopisku; znacznik data-podglad dla skryptu blokującego `release` (scripts/sprawdz-zaslepki.mjs). Wpisy usuń przed publikacją.
+const PODGLAD = TYMCZASOWY_NOINDEX && import.meta.env.PUBLIC_PODGLAD_OPINII === '1';
+const lista = op.opinie.filter((o) => !o.podglad || PODGLAD);
 const pusty = lista.length === 0;
 const srodek = pusty ? 0 : lista.reduce((a, o) => a + o.ocena, 0) / lista.length;
 const ocenaTekst = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -37,7 +41,7 @@ const gwiazdki = [1, 2, 3, 4, 5];
             <span class="gwiazdki" aria-hidden="true">{gwiazdki.map((g) => <i class={g <= Math.round(srodek) ? 'pelna' : 'pusta'}>★</i>)}</span>
             <strong>{ocenaTekst(srodek)}</strong><span class="sr-only"> na 5</span>
             <span>{ileOpinii}</span>
-            <span>Tyle osób nam zaufało</span>
+            {n >= 3 && <span>Tyle osób nam zaufało</span>}
           </p>
         )}
       </header>
@@ -62,7 +66,7 @@ const gwiazdki = [1, 2, 3, 4, 5];
         <div>
           <ul role="list" class="karty-opinii swipe" data-swipe={`${id}-wskaznik`} data-petla>
             {lista.map((o) => (
-              <li class="opinia">
+              <li class="opinia" data-podglad={o.podglad ? '' : undefined}>
                 <p class="gora">
                   <span class="inicjal" aria-hidden="true">{o.autor.trim().charAt(0).toUpperCase()}</span>
                   <span class:list={['zrodlo', 't-etykieta', o.zrodlo]}>{nazwy[o.zrodlo]}</span>
@@ -75,7 +79,7 @@ const gwiazdki = [1, 2, 3, 4, 5];
                 <p class="autor t-maly">
                   <strong>{o.autor}</strong>
                   {o.data && <span class="pomocniczy">{kiedy(o.data)}</span>}
-                  {o.link && <a href={o.link} rel="noopener" target="_blank">Zobacz w {nazwy[o.zrodlo]}<span class="sr-only">: {o.autor}</span></a>}
+                  {o.link && <a href={o.link} rel="noopener" target="_blank">Zobacz w {nazwy[o.zrodlo]}<span class="sr-only">: {o.autor} (otwiera się w nowej karcie)</span></a>}
                 </p>
               </li>
             ))}

@@ -1,7 +1,7 @@
 ---
 naglowek: Legit-check
-zdjecie_glowne: ../../assets/realizacje/miejsce-na-zrzut.png
-zdjecie_alt: Miejsce na prawdziwy zrzut ekranu projektu (zrzut pokażemy, gdy powstanie prototyp)
+zdjecie_glowne: ../../assets/realizacje/ilustracja-weryfikacja-ai.png
+zdjecie_alt: 'Ilustracja: ciemne biurko z monitorem, kodem i znakiem zatwierdzenia, bez tekstu'
 opis: 'Strona firmy, która sprawdza autentyczność ubrań za pomocą AI i wydaje certyfikaty.'
 technologie: []
 miasto: ''
@@ -21,5 +21,8 @@ zakres:
     opis: 'Pokazanie certyfikatów autentyczności, które firma wydaje.'
 galeria: []
 aktualizacja: "{{data_publikacji}}"
+zdjecie_ilustracja: true
+do_podmiany: true
+notatka_wewnetrzna: 'WEWNĘTRZNE. Okres 1–14.11.2026 minął, status „w toku”: zaktualizuj status lub datę. Dopisz punkt wyjścia (po co powstał projekt), efekt tylko z pomiaru.'
 ---
 Strona WWW dla firmy, która potwierdza autentyczność ubrań za pomocą AI. Firma wydaje certyfikaty autentyczności.

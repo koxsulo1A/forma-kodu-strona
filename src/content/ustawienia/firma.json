@@ -39,8 +39,8 @@
   },
   "dostepnosc": {
     "osoba_kontaktowa": "Kacper Przychodzień",
-    "metoda_oceny": "samoocena: obsługa wyłącznie klawiaturą, czytnik ekranu, automatyczny test axe, powiększenie tekstu do 200% i szerokość ekranu 320 px",
-    "czas_odpowiedzi_dni": "24 godzin"
+    "metoda_oceny": "samoocena: obsługa wyłącznie klawiaturą, automatyczny test axe, powiększenie tekstu do 200% i szerokość ekranu 320 px. Testu z czytnikiem ekranu jeszcze nie wykonaliśmy",
+    "czas_odpowiedzi_dni": "14 dni"
   },
   "przetwarzanie": {
     "hosting": "Cloudflare, Inc. (USA): strona, panel treści i formularze",

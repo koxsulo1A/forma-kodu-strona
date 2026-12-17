@@ -18,9 +18,9 @@
         "link_tekst": "Oferta stron",
         "link_url": "/strony-internetowe",
         "pozycje": [
-          { "nazwa": "Strona podstawowa", "opis": "Układ dobrany do Twojej branży i problemów Twoich klientów. Sprawdzone rozwiązania, które stawiają Cię co najmniej na równi z konkurencją. Optymalizacja kodu i podstawowe SEO.", "cena": "strony-internetowe-podstawowa", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
-          { "nazwa": "Strona szyta na miarę", "opis": "Projekt zrobiony specjalnie pod Twoją firmę, który daje realną przewagę nad konkurencją. Optymalizacja kodu i wtyczek, rozszerzone SEO.", "cena": "strony-internetowe-dedykowana", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
-          { "nazwa": "Strona od A do Z", "opis": "WordPress z całkowicie nowym motywem graficznym od A do Z albo Astro / Next.js z panelem treści. Pełna optymalizacja i najszersze SEO.", "cena": "strony-internetowe-od-a-do-z", "tekst_zamiast_ceny": "", "podpis_ceny": "" }
+          { "nazwa": "Strona podstawowa", "opis": "Układ dobrany do Twojej branży i problemów Twoich klientów. Sprawdzone rozwiązania, które stawiają Cię co najmniej na równi z konkurencją. Optymalizacja kodu i wtyczek, podstawowe SEO.", "cena": "strony-internetowe-podstawowa", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
+          { "nazwa": "Strona szyta na miarę", "opis": "Projekt zrobiony specjalnie pod Twoją firmę i Twoich klientów. Wygląd i układ, który daje realną przewagę nad konkurencją. Optymalizacja kodu, wtyczek i obrazów, rozszerzone SEO.", "cena": "strony-internetowe-dedykowana", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
+          { "nazwa": "Strona od A do Z", "opis": "Całkowicie nowy motyw graficzny na WordPressie, napisany od zera, albo strona na Astro lub Next.js z wygodnym panelem treści. Pełna optymalizacja i najszersze SEO.", "cena": "strony-internetowe-od-a-do-z", "tekst_zamiast_ceny": "", "podpis_ceny": "" }
         ]
       },
       {
@@ -29,9 +29,9 @@
         "link_url": "/automatyzacje",
         "pozycje": [
           { "nazwa": "Automatyzacja jednego procesu", "opis": "Jedna powtarzalna czynność, sprawdzona na Twoich przykładach.", "cena": "automatyzacje-jeden-proces", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
-          { "nazwa": "Automatyzacja wielu procesów", "opis": "Kilka powiązanych czynności w jednym przepływie.", "cena": "automatyzacje-wiele-procesow", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
+          { "nazwa": "Automatyzacja wielu procesów", "opis": "Kilka powiązanych czynności w jednym przepływie.", "cena": "automatyzacje-wiele-procesow", "tekst_zamiast_ceny": "", "podpis_ceny": "wkrótce" },
           { "nazwa": "Bot czatowy", "opis": "Odpowiada z zatwierdzonych treści, trudne sprawy oddaje Tobie.", "cena": "automatyzacje-bot-czatowy", "tekst_zamiast_ceny": "", "podpis_ceny": "" },
-          { "nazwa": "Automatyczny recepcjonista", "opis": "Przyjmuje zgłoszenia, przekazuje do kalendarza lub do Ciebie.", "cena": "automatyzacje-recepcjonistka", "tekst_zamiast_ceny": "", "podpis_ceny": "" }
+          { "nazwa": "Automatyczny recepcjonista", "opis": "Przyjmuje zgłoszenia, przekazuje do kalendarza lub do Ciebie.", "cena": "automatyzacje-recepcjonistka", "tekst_zamiast_ceny": "", "podpis_ceny": "wkrótce" }
         ]
       },
       {
@@ -51,7 +51,7 @@
         "pozycje": [
           { "nazwa": "Naprawa stron", "opis": "Najpierw diagnoza i lista usterek z priorytetami.", "cena": "", "tekst_zamiast_ceny": "wycena", "podpis_ceny": "po diagnozie" },
           { "nazwa": "Prowadzenie stron", "opis": "Zmiany treści, aktualizacje, kontrola działania.", "cena": "", "tekst_zamiast_ceny": "wycena", "podpis_ceny": "po rozmowie" },
-          { "nazwa": "Analiza SEO/GEO, ruchu i reklam", "opis": "Jak widzą Cię Google i asystenci AI.", "cena": "", "tekst_zamiast_ceny": "wycena indywidualna", "podpis_ceny": "" }
+          { "nazwa": "Analiza SEO/GEO", "opis": "Jak widzą Cię Google i asystenci AI.", "cena": "", "tekst_zamiast_ceny": "wkrótce", "podpis_ceny": "usługa w przygotowaniu" }
         ]
       }
     ],
@@ -64,7 +64,7 @@
       { "nazwa": "Licencje", "kwota": "{{koszt_licencje_zakres}}", "okres": "zależnie od wtyczek" },
       { "nazwa": "Opieka (opcjonalnie)", "kwota": "{{koszt_opieka_zakres}}", "okres": "miesięcznie" }
     ],
-    "uwaga": "Sklep: do tego prowizje operatora płatności. Automatyzacje: koszty narzędzi i modeli AI podajemy przed startem."
+    "uwaga": "Hosting liczy się od publikacji strony; przy stronie na WordPressie od początku prac. Sklep: do tego prowizje operatora płatności. Automatyzacje: koszty narzędzi i modeli AI podajemy przed startem."
   },
   "s3_zamkniecie": {
     "naglowek": "Nie wiesz, który zakres wybrać?",

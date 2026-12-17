@@ -7,6 +7,7 @@
 interface Props { t: any }
 const { t } = Astro.props;
 const fmt = (n: number) => n.toLocaleString('pl-PL', { useGrouping: 'always' } as any);
+// Liczby pokazujemy tylko z podanym źródłem (zrodlo + data). Bez źródła: numer etapu, bez wymyślonych wartości (review 14.12, R-034).
 const ostatni = t.etapy.length - 1;
 ---
 <section class="s6 baza segment" id="lejek" data-segment="S6 Lejek" aria-labelledby="s6-h" data-kroki-przypiete data-ruch-wlasny>
@@ -16,13 +17,13 @@ const ostatni = t.etapy.length - 1;
       {t.etykieta && <p class="podtytul naglowkowy">{t.etykieta}</p>}
     </header>
     <div class="wniosek" data-krok={ostatni}>
-      <p class="wskaznik">{t.wskaznik}</p>
+      {t.wskaznik && <p class="wskaznik">{t.wskaznik}</p>}
       <p class="obserwacja">{t.obserwacja}</p>
     </div>
     <ol role="list" class="slupki">
       {t.etapy.map((e: any, i: number) => (
         <li class={`poz${Math.min(i, 3)}`} data-krok={i}>
-          <span class="liczba naglowkowy">{fmt(e.liczba)}</span>
+          <span class="liczba naglowkowy">{t.zrodlo ? fmt(e.liczba) : String(i + 1).padStart(2, '0')}</span>
           <span class="slupek" aria-hidden="true"></span>
           <span class="nazwa">{e.nazwa}</span>
         </li>

@@ -101,8 +101,10 @@ const realizacje = defineCollection({
   schema: ({ image }) =>
     z.object({
       naglowek: z.string().min(1).max(50),
-      zdjecie_glowne: image(), // proporcję 2:1 sprawdza scripts/sprawdz-tresc.ts (w Astro 7 refine na image() widzi tylko ścieżkę, nie wymiary)
-      zdjecie_alt: z.string().min(1).max(125), // walidacja nr 3
+      zdjecie_glowne: image().optional(), // R-048: bez zdjęcia strona nie pokazuje nic w hero. Proporcję 2:1 sprawdza scripts/sprawdz-tresc.ts (w Astro 7 refine na image() widzi tylko ścieżkę, nie wymiary)
+      zdjecie_alt: z.string().min(1).max(125).optional(), // walidacja nr 3; wymagany, gdy jest zdjęcie (refine niżej)
+      zdjecie_ilustracja: z.boolean().default(false), // true = ilustracja motywu, nie zrzut projektu: strona podpisuje to pod zdjęciem
+      do_podmiany: z.boolean().default(false), // pole robocze: zdjęcie/dane przykładowe do podmiany przed publikacją (nie renderowane)
       opis: z.string().max(200),
       technologie: z.array(z.string().max(30)).default([]),
       miasto: z.string().max(40).optional(),
@@ -119,8 +121,15 @@ const realizacje = defineCollection({
       // Podstrona 31b. Treść „O projekcie” = ciało pliku .md.
       zakres: z.array(z.object({ tytul: z.string().max(40), opis: z.string().max(160) })).max(8).default([]),
       galeria: z.array(z.object({ obraz: image(), alt: z.string().min(1).max(125), podpis: z.string().max(120).optional() })).max(8).default([]),
+      // R-052/R-062: pola nowe, wszystkie opcjonalne, żeby nie zatrzymać budowania.
+      problem: z.string().max(300).optional(), // sytuacja przed projektem; przy kliencie tylko to, na co się zgodził
+      raport: z.preprocess((v) => (v && typeof v === 'object' && (v as any).data ? v : undefined), z.object({ url: z.string().url().optional(), data: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), narzedzia: z.array(z.string().max(40)).default([]) }).optional()), // panel zapisuje pusty obiekt: bez daty = brak raportu
+      zgoda_klienta: z.preprocess((v) => (v === '' ? undefined : v), z.enum(['tak', 'do potwierdzenia', 'nie']).optional()), // tylko dla typ: klient; inna wartość niż „tak” = bez linku, zdjęć i galerii
+      ukryta: z.boolean().default(false), // R-049: wpis nie trafia na listy, taśmy ani do podstron
+      notatka_wewnetrzna: z.string().max(600).optional(), // R-062: dla redakcji, żaden komponent jej nie renderuje
       aktualizacja: data,
-    }).refine((r) => r.typ === 'przykład układu' || r.zakres.length >= 2, { message: 'Zakres prac: co najmniej 2 pozycje (podstrona 31b)', path: ['zakres'] }),
+    }).refine((r) => r.typ === 'przykład układu' || r.zakres.length >= 2, { message: 'Zakres prac: co najmniej 2 pozycje (podstrona 31b)', path: ['zakres'] })
+    .refine((r) => !r.zdjecie_glowne || Boolean(r.zdjecie_alt), { message: 'Zdjęcie główne wymaga opisu (zdjecie_alt)', path: ['zdjecie_alt'] }),
 });
 
 // Opinie (Kacper 01.12): jeden komponent z opiniami Google i Trustpilot; tylko prawdziwe, wpisywane w panelu.
@@ -133,6 +142,7 @@ const opinieUstawienia = defineCollection({
       ocena: z.number().int().min(1).max(5),
       tekst: z.string().min(1),
       zrodlo: z.enum(['google', 'trustpilot']),
+      podglad: z.boolean().default(false), // R-060: wpis wzorcowy, widoczny tylko lokalnie przy fladze podglądu; blokuje `release`
       data: z.string().nullish(),
       link: z.string().nullish(),
     })).default([]),
