@@ -4,15 +4,17 @@
 // Tło po prawej (30 S1 „ŻYWA STRONA”, Kacper 03.12): raport błędów strony, wygaszenie w lewo i w dół, tylko od 1024 px.
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 import OcenaMala from '../opinie/OcenaMala.astro';
-interface Props { t: any }
-const { t } = Astro.props;
+interface Props { t: any; wkrotce?: boolean }
+const { t, wkrotce = true } = Astro.props;
 ---
 <section class="s1 baza segment" id="start" data-segment="S1 Hero" aria-labelledby="s1-h">
   <div class="s1-foto"><ZdjecieTla nazwa="analiza-s1" zaslona={74} rozmycie={6} zanik="lewo" sizes="60vw" priorytet /></div>
   <div class="kontener s1-wnetrze">
     <div class="tekst">
       <h1 id="s1-h" class="t-display naglowkowy">{t.h1}</h1>
-      <div class="cta-linia"><a class="przycisk przycisk--glowny" href="#powiadom">{t.cta}</a><OcenaMala /></div>
+      <div class="cta-linia">{wkrotce
+        ? <a class="przycisk przycisk--glowny" href="#powiadom">{t.cta}</a>
+        : <a class="przycisk przycisk--glowny" href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis="Interesuje mnie: analiza SEO/GEO." aria-haspopup="dialog">Opisz projekt</a>}<OcenaMala /></div>
     </div>
     <ol role="list" class="os" data-odslon aria-label="Stan usługi">
       {t.os.map((k: any, i: number) => (

@@ -6,9 +6,12 @@
 // Hover (plansza 848:1536): karta ×1,03, zdjęcie ×1,08, 300 ms ease-out, cień; na telefonie to samo przy naciśnięciu; przy ograniczeniu ruchu tylko cień.
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 import OcenaMala from '../opinie/OcenaMala.astro';
+import { sterowana, wkrotcePoNazwie } from '../../lib/statusy.mjs';
 interface Props { t: any }
 const zdjecia = ['pilotaze-s2-strony', 'pilotaze-s2-sklepy', 'pilotaze-s2-aplikacje', 'pilotaze-s2-naprawa', 'pilotaze-s2-automatyzacje', 'pilotaze-s2-seo'];
 const { t } = Astro.props;
+// Kategoria „SEO/GEO (analiza)” czyta status z panelu „Statusy usług”: „dostępna” = nabór otwarty (wszystkie miejsca wolne), przycisk „Zapytaj o pilotaż”.
+const kategorie = t.kategorie.map((k: any) => sterowana(k.nazwa) && !wkrotcePoNazwie(k.nazwa) && k.status === 'wkrótce' ? { ...k, status: 'nabór', wolne: k.miejsca, notka_wkrotce: '' } : k);
 const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce}`.trim()
   : k.status === 'komplet' || k.wolne === 0 ? `Komplet: 0 z ${k.miejsca}. Możesz zapisać się na listę oczekujących.`
   : k.wolne >= k.miejsca ? `Nabór otwarty: do ${k.miejsca} miejsc`
@@ -24,7 +27,7 @@ const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce
       {t.plakietka && <p><span class="t-etykieta plak">{t.plakietka}</span></p>}
     </header>
     <ul role="list" class="siatka swipe" data-swipe="s2-wskaznik">
-      {t.kategorie.map((k: any, i: number) => {
+      {kategorie.map((k: any, i: number) => {
         const wkrotce = k.status === 'wkrótce';
         const komplet = !wkrotce && (k.status === 'komplet' || k.wolne === 0);
         return (
@@ -46,7 +49,7 @@ const tekst = (k: any) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce
         );
       })}
     </ul>
-    <div class="wskaznik-swipe" id="s2-wskaznik" aria-hidden="true"><ol>{t.kategorie.map((_: any, i: number) => <li aria-current={String(i === 0)}></li>)}</ol><span data-licznik>1 z {t.kategorie.length}</span></div>
+    <div class="wskaznik-swipe" id="s2-wskaznik" aria-hidden="true"><ol>{kategorie.map((_: any, i: number) => <li aria-current={String(i === 0)}></li>)}</ol><span data-licznik>1 z {kategorie.length}</span></div>
   </div>
 </section>
 

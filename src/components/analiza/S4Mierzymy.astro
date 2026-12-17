@@ -3,8 +3,8 @@
 // cień) z osią etapów: zielona kropka, szara linia, etykieta etapu (mono), narzędzie, „Mierzymy” i „Służy Ci”.
 // Ruch (Figma 513:992): nagłówek jedzie wzdłuż treści 1:1 z przewijaniem i stoi obok czytanego etapu (ruch.ts, naglowekWzdluz).
 // Bez JS / „ogranicz ruch”: nagłówek przyklejony (sticky). Telefon: nagłówek nad panelem.
-interface Props { t: any }
-const { t } = Astro.props;
+interface Props { t: any; wkrotce?: boolean }
+const { t, wkrotce = true } = Astro.props;
 const zMalej = (x: string) => (x ? x[0].toLowerCase() + x.slice(1) : x);
 ---
 <section class="s4 baza segment" id="mierzymy" data-segment="S4 Co da się zmierzyć" aria-labelledby="s4-h" data-naglowek-wzdluz data-ruch-wlasny>
@@ -13,7 +13,7 @@ const zMalej = (x: string) => (x ? x[0].toLowerCase() + x.slice(1) : x);
       <header class="naglowek" data-wzdluz-naglowek>
         <h2 id="s4-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
         {t.lead && <p class="t-tresc-l">{t.lead}</p>}
-        <p><span class="t-etykieta plak">wkrótce</span></p>
+        {wkrotce && <p><span class="t-etykieta plak">wkrótce</span></p>}
       </header>
     </div>
     <ol role="list" class="os" data-wzdluz-tor>

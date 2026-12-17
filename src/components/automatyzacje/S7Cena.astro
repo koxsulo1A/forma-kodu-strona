@@ -4,13 +4,16 @@
 // Kacper 25.11 16:06: segment interaktywny jak cennik na stronie głównej: klik w kartę otwiera „Opisz projekt” z wpisanym zakresem.
 // Bez przypisu „kwoty od z naszego cennika”. Telefon: jedna karta swipe ze wskaźnikiem od 01.
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
+import { sterowana, wkrotcePoNazwie } from '../../lib/statusy.mjs';
 interface Props { t: any }
 const { t } = Astro.props;
 const karty = t.zakresy.map((z: any, i: number) => {
   const c = cena(z.cena);
   // „Wkrótce” w opisie = usługa jeszcze niedostępna: karta prowadzi do „Powiadom mnie”, nie do „Opisz projekt” (R-003, review 14.12).
-  const wkrotce = /^wkrótce/i.test(z.opis ?? '');
-  return { ...z, wkrotce, nr: String(i + 1).padStart(2, '0'), tekst: c ? cenaTekst(c) : 'Zakres i cenę ustalamy po rozmowie', ma: !!c };
+  // Dwie karty (wiele procesów, recepcjonista) czytają status z panelu „Statusy usług”; „dostępna” zdejmuje też „Wkrótce.” z początku opisu.
+  const wkrotce = sterowana(z.nazwa) ? wkrotcePoNazwie(z.nazwa) : /^wkrótce/i.test(z.opis ?? '');
+  const opis = sterowana(z.nazwa) && !wkrotce ? (z.opis ?? '').replace(/^wkrótce\.\s*/i, '') : z.opis;
+  return { ...z, opis, wkrotce, nr: String(i + 1).padStart(2, '0'), tekst: c ? cenaTekst(c) : 'Zakres i cenę ustalamy po rozmowie', ma: !!c };
 });
 ---
 <section class="s7 baza segment" id="cena" data-segment="S7 Cena" aria-labelledby="s7-h">

@@ -39,4 +39,4 @@ export const POST: APIRoute = ({ request }) =>
         await potwierdzKlientowi(klucz, { email: d.email, temat: 'Dostaliśmy Twoje zgłoszenie na pilotaż – Forma Kodu', co: 'Twoje zgłoszenie na pilotaż' });
       },
     };
-  }, 'Dostaliśmy Twoje zgłoszenie na pilotaż. Odezwiemy się w ciągu 14 dni w sposób, który wybrałeś.');
+  }, 'Dostaliśmy Twoje zgłoszenie na pilotaż. Odezwiemy się w ciągu 24 godzin w sposób, który wybrałeś.');

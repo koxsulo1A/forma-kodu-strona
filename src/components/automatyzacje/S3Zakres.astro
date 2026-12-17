@@ -6,10 +6,13 @@
 // Zdjęcia zakresów (Kacper 04.12, Figma 29 S3): ekran adekwatny do zakresu, w motywie bloku (ciemne bloki = ciemny ekran, zasłona 72%;
 // jasny i pudrowy = jasny ekran, zasłona 80%); rozmycie 6/5 px.
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
+import { sterowana, wkrotcePoNazwie } from '../../lib/statusy.mjs';
 const zaslony = [72, 80, 80, 72] as const;
 interface Props { t: any }
 const { t } = Astro.props;
-const rzedy = [t.zakresy.slice(0, 2), t.zakresy.slice(2, 4)];
+// Dwa zakresy („wiele procesów”, „recepcjonista”) mają status z panelu „Statusy usług”; reszta według pola „status” z treści strony.
+const zakresy = t.zakresy.map((z: any) => ({ ...z, wkrotce: sterowana(z.nazwa) ? wkrotcePoNazwie(z.nazwa) : z.status === 'wkrótce' }));
+const rzedy = [zakresy.slice(0, 2), zakresy.slice(2, 4)];
 ---
 <section class="s3 baza segment" id="zakres" data-segment="S3 Zakres" aria-labelledby="s3-h">
   <div class="kontener naglowek">
@@ -22,9 +25,9 @@ const rzedy = [t.zakresy.slice(0, 2), t.zakresy.slice(2, 4)];
         <ZdjecieTla nazwa={`automatyzacje-s3-${i + 1}`} zaslona={zaslony[i % 4]} rozmycie={6} szerokosci={[640, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" />
         <div class="tresc">
           <h3 class="t-h2">{z.nazwa}</h3>
-          <p class="t-tresc-l opis">{z.status === 'wkrótce' && !/^wkrótce/i.test(z.opis) ? `Wkrótce. ${z.opis}` : z.opis}</p>
+          <p class="t-tresc-l opis">{z.wkrotce && !/^wkrótce/i.test(z.opis) ? `Wkrótce. ${z.opis}` : z.opis}</p>
           <div>
-            {z.status === 'wkrótce'
+            {z.wkrotce
               ? <button type="button" class={`przycisk ${i % 4 === 0 || i % 4 === 3 ? 'na-ciemnym' : 'na-jasnym'}`} data-otworz-sheet="sheet-powiadom" data-usluga={z.nazwa} aria-haspopup="dialog">Powiadom mnie<span class="sr-only">: {z.nazwa}</span></button>
               : <a class={`przycisk ${i % 4 === 0 || i % 4 === 3 ? 'na-ciemnym' : 'na-jasnym'}`} href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis={`Interesuje mnie: ${z.nazwa}.`} aria-haspopup="dialog">{z.cta || 'Opisz projekt'}</a>}
           </div>

@@ -120,7 +120,7 @@ export async function grafStrony(strona: Strona, opts: { url: URL; nazwaStrony: 
       offers: ceny.map((c) => usunPuste<Offer>({
         '@type': 'Offer',
         name: c.data.nazwa,
-        priceSpecification: usunPuste<PriceSpecification>({ '@type': 'PriceSpecification', minPrice: c.data.kwota_od ?? undefined, maxPrice: c.data.kwota_do ?? undefined, priceCurrency: 'PLN', valueAddedTaxIncluded: !c.data.netto }),
+        priceSpecification: usunPuste<PriceSpecification>({ '@type': 'PriceSpecification', minPrice: c.data.kwota_od ?? undefined, maxPrice: c.data.kwota_do ?? undefined, priceCurrency: 'PLN' }),
       })),
     }));
   }

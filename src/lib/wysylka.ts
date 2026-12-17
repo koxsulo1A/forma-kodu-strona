@@ -43,7 +43,7 @@ export async function wyslijDoNas(klucz: string, w: { temat: string; tekst: stri
 }
 
 /** Termin odpowiedzi podawany klientowi w potwierdzeniu (Kacper 28.11.2026). */
-export const TERMIN_ODPOWIEDZI = 'w ciągu 14 dni';
+export const TERMIN_ODPOWIEDZI = 'w ciągu 24 godzin';
 
 /**
  * Automatyczne potwierdzenie dla klienta (Kacper 28.11.2026). Celowo bez treści wpisanych w formularz

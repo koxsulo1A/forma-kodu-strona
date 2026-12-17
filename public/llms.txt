@@ -4,8 +4,8 @@
 
 Najważniejsze fakty:
 
-- Usługi: strony internetowe, sklepy internetowe, automatyzacje i boty czatowe, analiza SEO/GEO (status: wkrótce, usługa w przygotowaniu), darmowe pilotaże.
-- Ceny (netto, kwoty „od”): strona podstawowa {{cena:strony-internetowe-podstawowa}}, strona szyta na miarę {{cena:strony-internetowe-dedykowana}}, strona od A do Z {{cena:strony-internetowe-od-a-do-z}}, prosty sklep {{cena:sklepy-internetowe-prosty-sklep}}, automatyzacja jednego procesu {{cena:automatyzacje-jeden-proces}}, bot czatowy {{cena:automatyzacje-bot-czatowy}}, automatyzacja wielu procesów {{cena:automatyzacje-wiele-procesow}} (status: wkrótce), automatyczny recepcjonista {{cena:automatyzacje-recepcjonistka}} (status: wkrótce). Koszty stałe (domena, hosting, certyfikat) płaci klient osobno, dostawcom. Aktualny cennik: https://formakodu.pl/cennik
+- Usługi: strony internetowe, sklepy internetowe, automatyzacje i boty czatowe, analiza SEO/GEO {{status_seo_geo_llms}}, darmowe pilotaże.
+- Ceny (kwoty „od”): strona podstawowa {{cena:strony-internetowe-podstawowa}}, strona szyta na miarę {{cena:strony-internetowe-dedykowana}}, strona od A do Z {{cena:strony-internetowe-od-a-do-z}}, prosty sklep {{cena:sklepy-internetowe-prosty-sklep}}, automatyzacja jednego procesu {{cena:automatyzacje-jeden-proces}}, bot czatowy {{cena:automatyzacje-bot-czatowy}}, automatyzacja wielu procesów {{cena:automatyzacje-wiele-procesow}} {{status_wiele_procesow_llms}}, automatyczny recepcjonista {{cena:automatyzacje-recepcjonistka}} {{status_recepcjonista_llms}}. Koszty stałe (domena, hosting, certyfikat) płaci klient osobno, dostawcom. Aktualny cennik: https://formakodu.pl/cennik
 - Czas realizacji strony: strona podstawowa 1–2 tygodnie, strona szyta na miarę 2–4 tygodnie, strona od A do Z od 4 tygodni.
 - Standard: dostępność według WCAG 2.2 AA (cel; ograniczenia opisuje strona o dostępności), Core Web Vitals w progach „dobrych” Google (LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1), analityka (Google Analytics 4) tylko po zgodzie odwiedzającego. Technologię dobieramy do pakietu; opis jest na stronie https://formakodu.pl/strony-internetowe.
 - Obszar działania: Polska. Język: polski.
@@ -18,7 +18,7 @@ Najważniejsze fakty:
 - [Sklepy internetowe](https://formakodu.pl/sklepy-internetowe.md): prosty sklep z koszykiem i płatnością, zakres, koszty, proces, FAQ.
 - [Automatyzacje i boty czatowe](https://formakodu.pl/automatyzacje.md): jak zautomatyzować pracę firmy, jak wdrożyć bota na czat, co bot potrafi, a czego nie, koszty.
 - [Analiza SEO/GEO](https://formakodu.pl/analiza-seo-geo.md): czy firma pojawia się w wynikach Google i w odpowiedziach ChatGPT, Perplexity, Gemini i Claude; co da się zmierzyć, czego nie obiecujemy. Usługa w przygotowaniu.
-- [Cennik](https://formakodu.pl/cennik.md): wszystkie kwoty netto „od” w jednym miejscu i koszty stałe.
+- [Cennik](https://formakodu.pl/cennik.md): wszystkie kwoty „od” w jednym miejscu i koszty stałe.
 - [Darmowe pilotaże](https://formakodu.pl/pilotaze.md): darmowy pilotaż strony, sklepu lub automatyzacji w zamian za zgodę na pokazanie projektu; jak działa, warunki, formularz.
 - [Kontakt](https://formakodu.pl/kontakt.md): formularz „Opisz projekt”, telefon, e-mail, adres i godziny biura.
 
