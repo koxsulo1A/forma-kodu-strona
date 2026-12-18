@@ -1,7 +1,7 @@
 {
   "s1_hero": {
     "h1": "Ile to kosztuje?",
-    "lead": "Wszystkie kwoty netto, od których zaczynamy. Koszty stałe płacisz osobno, dostawcom.",
+    "lead": "Wszystkie kwoty, od których zaczynamy. Koszty stałe płacisz osobno, dostawcom.",
     "kwoty": [
       { "nazwa": "Strona", "cena": "strony-internetowe-podstawowa" },
       { "nazwa": "Sklep", "cena": "sklepy-internetowe-prosty-sklep" },
@@ -9,7 +9,7 @@
     ]
   },
   "s2_cennik": {
-    "etykieta": "Netto · jednorazowo · ceny od",
+    "etykieta": "Jednorazowo · ceny od",
     "naglowek": "Wszystkie usługi w jednym cenniku",
     "lead": "Każda kwota to start. Dokładną cenę podajemy po rozmowie, zanim zaczniemy.",
     "grupy": [
@@ -68,7 +68,7 @@
   },
   "s3_zamkniecie": {
     "naglowek": "Nie wiesz, który zakres wybrać?",
-    "lead": "Opisz w kilku zdaniach, czego potrzebujesz. Odpowiemy z widełkami ceny. Możesz też zgłosić się do darmowego pilotażu: płacisz tylko koszty stałe.",
+    "lead": "Opisz w kilku zdaniach, czego potrzebujesz. Odpowiemy z widełkami ceny. Możesz też zgłosić się do pilotażu: wykonanie jest bezpłatne, osobno płacisz tylko koszty stałe.",
     "cta_1": "Opisz projekt",
     "cta_2": "Zobacz pilotaże"
   }

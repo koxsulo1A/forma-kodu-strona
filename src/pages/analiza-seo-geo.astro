@@ -3,6 +3,7 @@
 // Usługa w przygotowaniu: bez cen i terminów, formularz „Powiadom mnie”. S9 = FAQ z kolekcji (strony: analiza-seo-geo).
 import Uklad from '../layouts/Uklad.astro';
 import { trescStrony } from '../lib/tresc';
+import { dostepna } from '../lib/statusy.mjs';
 import S1Hero from '../components/analiza/S1Hero.astro';
 import S2Status from '../components/analiza/S2Status.astro';
 import S3Zakres from '../components/analiza/S3Zakres.astro';
@@ -15,16 +16,18 @@ import FaqKolumny from '../components/sekcje/FaqKolumny.astro';
 
 const t = await trescStrony('strona-analiza-seo-geo');
 if (!t) throw new Error('Brak treści strony: src/content/strony/analiza-seo-geo.json');
+// Status z panelu „Statusy usług”: „dostępna” chowa segmenty „w przygotowaniu” (S2, S8) i plakietki „wkrótce”.
+const wkrotce = !dostepna('analiza_seo_geo');
 const okruszki = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'Analiza SEO/GEO', url: '/analiza-seo-geo' }];
 ---
 <Uklad strona="analiza-seo-geo" nazwaStrony="Analiza SEO/GEO" okruszki={okruszki}>
-  <S1Hero t={t.s1_hero} />
-  {t.s2_status.widoczny && <S2Status t={t.s2_status} />}
-  <S3Zakres t={t.s3_zakres} />
-  <S4Mierzymy t={t.s4_mierzymy} />
+  <S1Hero t={t.s1_hero} wkrotce={wkrotce} />
+  {wkrotce && t.s2_status.widoczny && <S2Status t={t.s2_status} />}
+  <S3Zakres t={t.s3_zakres} wkrotce={wkrotce} />
+  <S4Mierzymy t={t.s4_mierzymy} wkrotce={wkrotce} />
   <S5NieObiecamy t={t.s5_nie_obiecamy} />
   <S6Lejek t={t.s6_lejek} />
-  <S7Raport t={t.s7_raport} />
-  <S8Powiadomienie t={t.s8_powiadomienie} />
+  <S7Raport t={t.s7_raport} wkrotce={wkrotce} />
+  {wkrotce && <S8Powiadomienie t={t.s8_powiadomienie} />}
   <FaqKolumny strona="analiza-seo-geo" naglowek={t.s9_faq.naglowek} nr="S9" uklad="lista" />
 </Uklad>

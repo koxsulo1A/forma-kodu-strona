@@ -1,6 +1,6 @@
 // Jedno źródło cen (Kacper 24.11: „Wszystkie ceny w cenniku są zsynchronizowane”): kolekcja src/content/ceny.
 // Segmenty wskazują cenę relacją (pole `cena` / `ceny` w panelu). Teksty (FAQ, opisy SEO, Markdown, llms.txt) używają znaczników:
-//   {{cena:strony-internetowe-dedykowana}}  → „od 7 900 zł netto”   ({{Cena:…}} → „Od 7 900 zł netto” na początku zdania)
+//   {{cena:strony-internetowe-dedykowana}}  → „od 7 900 zł”   ({{Cena:…}} → „Od 7 900 zł” na początku zdania)
 //   {{kwota:strony-internetowe-dedykowana}} → „7 900”
 // Znaczniki w gotowym HTML, JSON-LD, sitemap i llms.txt podmienia scripts/generuj-markdown.mjs zaraz po `astro build`
 // (Astro 7 renderuje Markdown przez Sätteri, wtyczki remark wymagają dodatkowego pakietu; podmiana po budowaniu działa dla każdego pola).
@@ -22,7 +22,7 @@ const zl = (/** @type {number} */ n) => new Intl.NumberFormat('pl-PL', { maximum
 export function cenaTekst(c, wielka = false) {
   if (!c || c.kwota_od == null) return wielka ? 'Wycena indywidualna' : 'wycena indywidualna';
   const okres = c.okres === 'miesięcznie' ? ' miesięcznie' : c.okres === 'rocznie' ? ' rocznie' : '';
-  const t = `${c.kwota_do ? `od ${zl(c.kwota_od)} do ${zl(c.kwota_do)}` : `od ${zl(c.kwota_od)}`} zł ${c.netto ? 'netto' : 'brutto'}${okres}`;
+  const t = `${c.kwota_do ? `od ${zl(c.kwota_od)} do ${zl(c.kwota_do)}` : `od ${zl(c.kwota_od)}`} zł${okres}`;
   return wielka ? t[0].toUpperCase() + t.slice(1) : t;
 }
 

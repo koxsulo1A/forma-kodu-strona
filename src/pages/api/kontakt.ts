@@ -26,4 +26,4 @@ export const POST: APIRoute = ({ request }) =>
         await potwierdzKlientowi(klucz, { email: d.email, temat: 'Dostaliśmy Twoją wiadomość – Forma Kodu', co: 'Twoją wiadomość' });
       },
     };
-  }, 'Dostaliśmy Twoją wiadomość. Odezwiemy się w ciągu 14 dni na podany adres e-mail.');
+  }, 'Dostaliśmy Twoją wiadomość. Odezwiemy się w ciągu 24 godzin na podany adres e-mail.');

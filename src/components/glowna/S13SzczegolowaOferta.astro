@@ -10,7 +10,7 @@ const ceny = (u: any) => {
   const lista = (u.ceny ?? []).filter((c: any) => c.cena).map((c: any) => ({ c: cena(c.cena), za: c.za }));
   if (!lista.length) return { etykieta: 'Cena', tekst: u.status || 'wycena po rozmowie' };
   const nasza = lista.every((x: any) => x.c?.nasza_cena);
-  return { etykieta: nasza ? 'Cena Forma Kodu' : 'Przykład z rynku, nie nasz cennik', tekst: lista.map((x: any) => `${cenaTekst(x.c)} ${x.za}`).join(', ') };
+  return { etykieta: nasza ? 'Cena' : 'Przykład z rynku, nie nasz cennik', tekst: lista.map((x: any) => `${cenaTekst(x.c)} ${x.za}`).join(', ') };
 };
 ---
 <section class="s13 baza segment" id="pelna-oferta" data-segment="S13 Szczegółowa oferta" aria-labelledby="s13-h">

@@ -5,9 +5,9 @@
 // Bez JS, przy „ogranicz ruch” i na telefonie: karty widać od razu, jedna pod drugą.
 // Tła kolumn (30 S3 „ŻYWA STRONA”, Kacper 03.12): lejek i wykresy ruchu, analityka, wyniki wyszukiwania z AI; zasłona 72%, rozmycie 6 (pierwsza) i 3 (pozostałe).
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
-interface Props { t: any }
+interface Props { t: any; wkrotce?: boolean }
 const zdjecia = ['analiza-s3-1', 'analiza-s3-2', 'analiza-s3-3'];
-const { t } = Astro.props;
+const { t, wkrotce = true } = Astro.props;
 const n = t.punkty.length;
 ---
 <section class="s3 baza segment" id="zakres" data-segment="S3 Planowany zakres" aria-labelledby="s3-h" data-kroki-przypiete data-ruch-wlasny>
@@ -22,7 +22,7 @@ const n = t.punkty.length;
           {zdjecia[i] && <ZdjecieTla nazwa={zdjecia[i]} zaslona={72} rozmycie={i === 0 ? 6 : 3} sizes="(min-width: 1024px) 45vw, 90vw" />}
           <h3 class="tytul">{p.tytul}</h3>
           <p class="opis">{p.opis}</p>
-          <p class="dol"><span class="t-etykieta plak">wkrótce</span><a class="link" href="#mierzymy">Zobacz zakres<span class="sr-only">: {p.tytul}</span></a></p>
+          <p class="dol">{wkrotce && <span class="t-etykieta plak">wkrótce</span>}<a class="link" href="#mierzymy">Zobacz zakres<span class="sr-only">: {p.tytul}</span></a></p>
         </li>
       ))}
     </ul>

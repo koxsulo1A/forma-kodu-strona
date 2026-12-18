@@ -3,12 +3,22 @@
 // Ceny z jednego cennika (relacja do kolekcji „Ceny”); pozycje bez ceny pokazują tekst („wycena”, „wkrótce”) z podpisem.
 // Telefon (Figma 664:2152): grupy jedna pod drugą, cena pod opisem; koszty stałe w siatce 2 kolumn.
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
+import { sterowana, wkrotcePoNazwie } from '../../lib/statusy.mjs';
 interface Props { t: any }
 const { t } = Astro.props;
 const kwotaBez = (slug: string) => cenaTekst(cena(slug)).replace(/ netto.*$/, '');
 const grupy = t.grupy.map((g: any) => ({
   ...g,
-  pozycje: g.pozycje.map((p: any) => ({ ...p, kwota: p.cena ? kwotaBez(p.cena) : '' })),
+  pozycje: g.pozycje.map((p: any) => {
+    const kwota = p.cena ? kwotaBez(p.cena) : '';
+    // Trzy usługi ze „Statusów usług” w panelu: „dostępna” zdejmuje „wkrótce” z podpisu; usługa bez ceny w cenniku (SEO/GEO) dostaje to samo, co inne pozycje bez ceny: „wycena” i „po rozmowie”.
+    if (!sterowana(p.nazwa) || wkrotcePoNazwie(p.nazwa)) return { ...p, kwota };
+    return {
+      ...p, kwota,
+      tekst_zamiast_ceny: /^wkrótce$/i.test(p.tekst_zamiast_ceny) ? 'wycena' : p.tekst_zamiast_ceny,
+      podpis_ceny: /^(wkrótce|usługa w przygotowaniu)$/i.test(p.podpis_ceny) ? (kwota ? '' : 'po rozmowie') : p.podpis_ceny,
+    };
+  }),
 }));
 const kolumny = [grupy.slice(0, 2), grupy.slice(2)];
 // Kolumna 1: strony + sklepy, kolumna 2: automatyzacje + naprawa (jak na makiecie). Kolejność w panelu: strony, automatyzacje, sklepy, naprawa.

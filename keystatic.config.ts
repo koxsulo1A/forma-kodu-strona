@@ -61,6 +61,15 @@ const singletonySeo = Object.fromEntries(
   ]),
 );
 
+// Pole statusu usługi (src/lib/statusy.mjs). Wartości jak w treści stron: „dostępna” / „wkrótce”.
+const statusUslugi = (nazwa: string) =>
+  fields.select({
+    label: nazwa,
+    description: '„Wkrótce” = plakietka „wkrótce” i „Powiadom mnie”. „Dostępna” = bez plakietki i z „Opisz projekt” tam, gdzie nie trzeba nowej treści.',
+    options: [{ label: 'wkrótce', value: 'wkrótce' }, { label: 'dostępna', value: 'dostępna' }],
+    defaultValue: 'wkrótce',
+  });
+
 const dokument = (id: string, label: string) =>
   singleton({
     label,
@@ -84,7 +93,7 @@ export default config({
     brand: { name: 'Forma Kodu' },
     navigation: {
       'Treść stron': Object.keys(strony),
-      'Dane firmy i ustawienia': ['firma', 'zmienne', 'seoGlobalne'],
+      'Dane firmy i ustawienia': ['firma', 'zmienne', 'statusyUslug', 'seoGlobalne'],
       'SEO stron': Object.keys(singletonySeo),
       'Dokumenty prawne': ['politykaPrywatnosci', 'regulamin', 'dostepnosc'],
       'Treści wspólne': ['faq', 'realizacje', 'ceny', 'opinieUstawienia'],
@@ -111,6 +120,18 @@ export default config({
           }),
           { label: 'Zmienne', itemLabel: (p) => `${p.fields.klucz.value}: ${p.fields.wartosc.value || '(puste: zaślepka)'}` },
         ),
+      },
+    }),
+    // Statusy usług (Kacper 17.12): jedna opcja na usługę steruje plakietką „wkrótce” w całej witrynie. Logika i lista miejsc: src/lib/statusy.mjs.
+    // Domyślnie „wkrótce” (stan strony sprzed wprowadzenia pola). „Dostępna” zdejmuje plakietki i zamienia „Powiadom mnie” na „Opisz projekt” tam, gdzie nie trzeba nowej treści.
+    statusyUslug: singleton({
+      label: 'Statusy usług („dostępna” / „wkrótce”)',
+      path: 'src/content/ustawienia/statusy-uslug',
+      format: { data: 'json' },
+      schema: {
+        analiza_seo_geo: statusUslugi('Analiza SEO/GEO'),
+        automatyczny_recepcjonista: statusUslugi('Automatyczny recepcjonista'),
+        automatyzacja_wielu_procesow: statusUslugi('Automatyzacja wielu procesów'),
       },
     }),
     firma: singleton({

@@ -5,6 +5,7 @@
 //   {{data_publikacji|slownie}}  → 1 grudnia 2026 (tylko dla dat RRRR-MM-DD)
 //   {{email}}, {{email_dane_osobowe}}, {{telefon}}, {{nazwa_marki}}, {{nazwa_prawna}}, {{forma_prawna}}, {{adres}},
 //   {{czas_odpowiedzi}}, {{metoda_oceny}} → z „Dane firmy” (wbudowane, bez wpisu w Zmiennych)
+//   {{status_seo_geo_llms}}, {{status_wiele_procesow_llms}}, {{status_recepcjonista_llms}} → z „Statusy usług” (src/lib/statusy.mjs), używane w llms.txt
 // Pusta wartość = zaślepka „[opis zmiennej]”: strona się buduje, a sprawdz-zaslepki blokuje publikację, dopóki jej nie uzupełnisz.
 // Nieznany klucz zatrzymuje budowanie (literówka w znaczniku nie może trafić na stronę).
 // Gdzie działa podmiana:
@@ -12,6 +13,7 @@
 //   2) daty (Aktualizacja.astro, sitemap w astro.config.mjs);
 //   3) wszystko inne (FAQ, dokumenty, SEO, JSON-LD, llms.txt) – scripts/generuj-markdown.mjs zaraz po `astro build`, tak jak ceny.
 import { readFileSync, existsSync } from 'node:fs';
+import { statusDlaLlms } from './statusy.mjs';
 
 const PLIK = 'src/content/ustawienia/zmienne.json';
 // Pole „Dane firmy” z zaślepką [..] traktujemy jak puste (pokaże się opis zmiennej).
@@ -32,6 +34,9 @@ export function zmienne() {
     ['adres', adres, 'adres biura'],
     ['email_dane_osobowe', f.email_dane_osobowe, 'e-mail w sprawach danych osobowych'],
     ['czas_odpowiedzi', f.dostepnosc?.czas_odpowiedzi_dni, 'czas odpowiedzi w sprawie dostępności, np. 14 dni'],
+    ['status_seo_geo_llms', statusDlaLlms('analiza_seo_geo'), 'status usługi Analiza SEO/GEO (z „Statusy usług”)'],
+    ['status_wiele_procesow_llms', statusDlaLlms('automatyzacja_wielu_procesow'), 'status usługi Automatyzacja wielu procesów (z „Statusy usług”)'],
+    ['status_recepcjonista_llms', statusDlaLlms('automatyczny_recepcjonista'), 'status usługi Automatyczny recepcjonista (z „Statusy usług”)'],
     ['metoda_oceny', f.dostepnosc?.metoda_oceny, 'sposób oceny dostępności: samoocena (klawiatura, czytnik ekranu, axe, powiększenie 200%, szerokość 320 px) albo audyt zewnętrzny: nazwa, data'],
   ]) mapa.set(klucz, { wartosc: pusteGdyZaslepka(wartosc), opis });
   const lista = existsSync(PLIK) ? JSON.parse(readFileSync(PLIK, 'utf8')).zmienne ?? [] : [];

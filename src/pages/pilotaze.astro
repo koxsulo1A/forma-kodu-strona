@@ -4,6 +4,8 @@
 // S5 = FAQ z kolekcji (strony: pilotaze), te same pytania w JSON-LD FAQPage (Uklad).
 import Uklad from '../layouts/Uklad.astro';
 import { trescStrony } from '../lib/tresc';
+import { dostepna } from '../lib/statusy.mjs';
+import { odmien } from '../lib/odmiana';
 import S1Hero from '../components/pilotaze/S1Hero.astro';
 import S2Kategorie from '../components/pilotaze/S2Kategorie.astro';
 import S3JakDziala from '../components/pilotaze/S3JakDziala.astro';
@@ -14,14 +16,24 @@ import S7NieWiesz from '../components/pilotaze/S7NieWiesz.astro';
 
 const t = await trescStrony('strona-pilotaze');
 if (!t) throw new Error('Brak treści strony: src/content/strony/pilotaze.json');
+// „Statusy usług” (panel): gdy SEO/GEO jest „dostępna”, kategoria ma nabór (S2Kategorie), więc poprawiamy też licznik w S1 i opcję w formularzu S6.
+const seoDostepne = dostepna('analiza_seo_geo');
+const kat = (n: number) => `${n} ${odmien(n, ['kategoria', 'kategorie', 'kategorii'])}`;
+const fakty: string[] = t.s1_hero.fakty.map((f: string) => {
+  const m = seoDostepne && f.match(/^(\d+) kategorie z naborem, po (\d+) miejsca w każdej; (\d+) kategorie wkrótce\.$/);
+  return m ? `${kat(+m[1] + 1)} z naborem, po ${m[2]} miejsca w każdej; ${kat(+m[3] - 1)} wkrótce.` : f;
+});
+const opcje: string[] = t.s6_formularz.opcje_pozostale.map((o: string) => (seoDostepne ? o.replace(/\s*\(wkrótce, lista oczekujących\)$/, '') : o));
+const hero = { ...t.s1_hero, fakty };
+const formularz = { ...t.s6_formularz, opcje_pozostale: opcje };
 const okruszki = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'Pilotaże', url: '/pilotaze' }];
 ---
 <Uklad strona="pilotaze" nazwaStrony="Darmowe pilotaże" okruszki={okruszki}>
-  <S1Hero t={t.s1_hero} />
+  <S1Hero t={hero} />
   <S2Kategorie t={t.s2_kategorie} />
   <S3JakDziala t={t.s3_jak_dziala} />
   <S4Warunki t={t.s4_warunki} />
   <S5Faq t={t.s5_faq} />
-  <S6Formularz t={t.s6_formularz} />
+  <S6Formularz t={formularz} />
   <S7NieWiesz t={t.s7_nie_wiesz} />
 </Uklad>

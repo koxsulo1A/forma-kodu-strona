@@ -38,7 +38,7 @@ Nie wolno przesyłać treści bezprawnych ani podawać cudzych danych bez uprawn
 
 ## 4. Kiedy umowa się zaczyna i kończy
 - Przeglądanie i ustawienia: umowa zaczyna się, gdy wchodzisz na stronę, i kończy, gdy ją opuszczasz.
-- Formularze: umowa zaczyna się z chwilą wysłania formularza i kończy po udzieleniu odpowiedzi lub zakończeniu korespondencji. Odpowiadamy w ciągu 14 dni.
+- Formularze: umowa zaczyna się z chwilą wysłania formularza i kończy po udzieleniu odpowiedzi lub zakończeniu korespondencji. Odpowiadamy w ciągu 24 godzin.
 - „Powiadom mnie”: zgodnie z §10 polityki prywatności.
 
 Z każdej usługi możesz zrezygnować w dowolnej chwili, bez opłat i bez podawania przyczyny: opuść stronę albo napisz na {{email}}.

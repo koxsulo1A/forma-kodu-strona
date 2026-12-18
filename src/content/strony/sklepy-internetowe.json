@@ -2,8 +2,8 @@
   "s1_hero": {
     "h1_przed": "Sklep internetowy",
     "cena": "sklepy-internetowe-prosty-sklep",
-    "h1_po": "netto",
-    "lead": "Katalog, koszyk, płatności online i wysyłka. Płacisz raz, za wykonanie.",
+    "h1_po": "",
+    "lead": "Katalog, koszyk, płatności online i wysyłka. Koszty stałe płacisz osobno, dostawcom.",
     "cta_1": "Opisz swój sklep",
     "cta_2": "Zobacz pakiety",
     "uwaga": "Potrzebujesz tylko strony, bez sprzedaży? To osobna oferta: [Strony internetowe](/strony-internetowe).",
@@ -32,7 +32,7 @@
           "Warianty: kolor, rozmiar, wzór",
           "Zdjęcia i opis każdego produktu",
           "Płatność online i wysyłka kurierem",
-          "Pakiet: Prosty sklep, od {{kwota:sklepy-internetowe-prosty-sklep}} zł netto"
+          "Pakiet: Prosty sklep, od {{kwota:sklepy-internetowe-prosty-sklep}} zł"
         ]
       },
       {
@@ -42,7 +42,7 @@
           "Katalog produktów ze zdjęciami",
           "Odbiór osobisty w punkcie",
           "Płatność online i wysyłka kurierem",
-          "Pakiet: Prosty sklep, od {{kwota:sklepy-internetowe-prosty-sklep}} zł netto"
+          "Pakiet: Prosty sklep, od {{kwota:sklepy-internetowe-prosty-sklep}} zł"
         ]
       },
       {
@@ -52,7 +52,7 @@
           "Płatność online przy zamówieniu",
           "Zamówienie bez zakładania konta",
           "Panel zamówień ze statusami",
-          "Pakiet: Prosty sklep, od {{kwota:sklepy-internetowe-prosty-sklep}} zł netto"
+          "Pakiet: Prosty sklep, od {{kwota:sklepy-internetowe-prosty-sklep}} zł"
         ]
       },
       {
@@ -128,7 +128,7 @@
   "s4_pakiety": {
     "etykieta": "Pakiety i ceny",
     "naglowek": "Wybierz zakres sklepu",
-    "lead": "Kwoty netto, jednorazowo. Koszty stałe po Twojej stronie są niżej.",
+    "lead": "Kwoty jednorazowe. Koszty stałe po Twojej stronie są niżej.",
     "link_tekst": "Pełny cennik wszystkich usług",
     "link_url": "/cennik",
     "pakiety": [
@@ -136,10 +136,10 @@
         "etykieta": "Sklep na start",
         "nazwa": "Prosty sklep internetowy",
         "opis": "Gotowa platforma: katalog, koszyk, płatności i wysyłka.",
-        "podpis_ceny": "Cena Forma Kodu",
+        "podpis_ceny": "Cena",
         "cena": "sklepy-internetowe-prosty-sklep",
         "tekst_ceny": "",
-        "pod_cena": "netto, jednorazowo",
+        "pod_cena": "jednorazowo",
         "zawiera": [
           "Katalog z wariantami",
           "Koszyk bez zakładania konta",
@@ -259,7 +259,7 @@
     "naglowek": "Opisz swój sklep",
     "kroki_naglowek": "Co stanie się po wysłaniu:",
     "kroki": [
-      "Odpowiadamy e-mailem w ciągu 14 dni.",
+      "Odpowiadamy e-mailem w ciągu 24 godzin.",
       "Umawiamy krótką rozmowę i spis produktów.",
       "Dostajesz zakres i cenę na piśmie. Decydujesz bez presji."
     ],
