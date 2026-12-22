@@ -4,21 +4,21 @@
 //  - Animujemy tylko transform i opacity (bez skoków układu, CLS 0).
 //  - Style ustawiamy przez element.style (CSSOM), co CSP strony dopuszcza; atrybutu style w HTML nie używamy.
 // Spis: 1 kaskada odsłaniania segmentów, 2 stopka-kurtyna, 3 zmiana słów w H1 (27 S1), 4 (usunięte 29.11: proces = segment bazowy ProcesPasek),
-//       6 bloki zmieniane przewijaniem (29 S4), 9 kroki w przypiętym segmencie (30 S3, S6), 10 nagłówek wzdłuż treści (30 S4). Przycisk „Wysyłanie… → Wysłano!” jest w strona.ts (punkt 6).
+//       6 bloki zmieniane przewijaniem (29 S4), 9 kroki w przypiętym segmencie (30 S3, S6), 10 nagłówek wzdłuż treści (30 S4). Przycisk „Wysyłanie… → Wysłano!” jest w formularze.ts.
 
-const html = document.documentElement;
-const ograniczRuch = () => html.classList.contains('bez-ruchu') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { html, ograniczRuch } from './wspolne';
+
 const komputer = matchMedia('(min-width: 1024px)');
 const sciezka = location.pathname.replace(/\/$/, '') || '/';
 const segment = (kod: string) => document.querySelector<HTMLElement>(`[data-segment^="${kod} "]`);
 
 // ---------- 1. Kaskada odsłaniania ----------
 // Tabela: wejście w widok (30%), raz; 500 ms cubic-bezier(0.16, 1, 0.3, 1), y 24 → 0; kaskada 60 ms, max 6 elementów.
-// Wyjątki: 27 S6 (450 ms, y 32, kaskada 140 ms), 27 S9 (450 ms, kaskada 90 ms od lewej),
+// Wyjątki: 27 S9 (450 ms, kaskada 90 ms od lewej),
 // 30 S2 treść z góry, 30 S3 karty z lewej (500 ms, odstęp 80 ms).
 type Kierunek = 'dol' | 'gora' | 'lewo' | 'prawo';
 // osobno: każdy element odsłania się sam, gdy wejdzie w ekran („jeden na każdy ruch scrolla”, Figma Motion 28 S2/S3, 27 S7).
-// kody 'reszta': wszystkie segmenty strony poza POMIN i poza tymi, które mają własną regułę wyżej.
+// kody 'reszta': wszystkie segmenty strony bez data-ruch-wlasny i poza tymi, które mają własną regułę wyżej.
 // bloki: własny selektor animowanych elementów (wtedy nagłówek segmentu stoi); naprzemian: kolejne elementy wjeżdżają na zmianę z lewej i z prawej.
 interface Kaskada { kody: string[] | 'reszta'; czas?: number; krok?: number; odleglosc?: number; kierunek?: Kierunek; max?: number; osobno?: boolean; sekwencja?: Sekwencja; bloki?: string; naprzemian?: boolean }
 // Sekwencja (Kacper 25.11 16:06, tylko komputer; telefon = zwykła kaskada): nagłówek najpierw (stoi albo wjeżdża przy scrollu),
@@ -37,7 +37,6 @@ const PLAN: Record<string, Kaskada[]> = {
     { kody: ['S8', 'S10', 'S11', 'S13'] },
     { kody: ['S2'], sekwencja: { bloki: '.mozaika .kafel', naglowek: 'stoi', pierwszyPrzyWejsciu: true, pelny: '.mozaika' } },
     { kody: ['S4'], sekwencja: { bloki: '.bento > li', naglowek: 'stoi', pierwszyPrzyWejsciu: true, pelny: '.s4-wnetrze' } },
-    { kody: ['S6'], czas: 450, krok: 140, odleglosc: 32, sekwencja: { bloki: '.os .blok', naglowek: 'stoi', stale: 1, pelny: '.s6-wnetrze' } },
     { kody: ['S9'], czas: 450, krok: 90, sekwencja: { bloki: '.schody > li', naglowek: 'wjezdza', naglowekSel: '.s9-naglowek h2', naKoniec: '.s9-naglowek > p', pelny: '.s9-wnetrze' } },
     { kody: ['S3'] },
   ],
@@ -61,8 +60,7 @@ const PLAN: Record<string, Kaskada[]> = {
   '/sklepy-internetowe': [{ kody: 'reszta' }],
 };
 const planStrony = () => PLAN[sciezka] ?? (sciezka.startsWith('/realizacje/') ? PLAN['/realizacje/*'] : undefined);
-// Segmenty z własnym ruchem albo bez ruchu: hero ma wjazd w CSS (animacje.css), stopka ma kurtynę.
-const POMIN = ['S1', 'S14'];
+// Segmenty z własnym ruchem albo bez ruchu mają w HTML atrybut data-ruch-wlasny: hero wjeżdża w CSS (animacje.css), stopka ma kurtynę.
 
 // Bloki do kaskady: dzieci nagłówka segmentu, a potem dzieci list i siatek (karty). Jeden poziom, bez zagłębiania.
 function bloki(seg: HTMLElement): HTMLElement[] {
@@ -134,9 +132,11 @@ function kaskady() {
   const wszystkie = [...document.querySelectorAll<HTMLElement>('[data-segment]')];
   const nazwane = plan.flatMap((p) => (p.kody === 'reszta' ? [] : p.kody));
   const pasuje = (s: HTMLElement, kody: string[]) => kody.some((k) => s.dataset.segment!.startsWith(`${k} `));
+  // Tylko lokalnie: zmiana numeru segmentu w HTML nie może po cichu wyłączyć jego ruchu.
+  if (import.meta.env.DEV) nazwane.filter((k) => !segment(k)).forEach((k) => console.warn(`ruch.ts: plan strony ${sciezka} wskazuje segment ${k}, którego nie ma w HTML`));
   plan.forEach((p) => {
     const segmenty = p.kody === 'reszta'
-      ? wszystkie.filter((s) => !pasuje(s, POMIN) && !pasuje(s, nazwane) && !s.hasAttribute('data-ruch-wlasny'))
+      ? wszystkie.filter((s) => !pasuje(s, nazwane) && !s.hasAttribute('data-ruch-wlasny'))
       : p.kody.map(segment).filter(Boolean) as HTMLElement[];
     segmenty.forEach((seg) => {
       if (p.sekwencja && komputer.matches && sekwencja(seg, p.sekwencja, p.czas ?? 500)) return;

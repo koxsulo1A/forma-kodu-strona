@@ -2,8 +2,9 @@
 // 27 S10 Technologie: trzy kolumny, w każdej stos kart warstw (animacja „rozłożenie stosu kart w dół”).
 // Złożony: pod spodem pierwsza warstwa, na wierzchu ostatnia, między nimi przycisk „+N warstwy” z nazwami ról środkowych warstw.
 // Bez JS (i po kliknięciu) stos jest zwykłą listą wszystkich warstw. Pakiet może mieć 2 warianty (Kacper 28.11: od A do Z = WordPress / Kod od zera) z przełącznikiem; bez JS widać oba. Makieta: „WordPress (headless)”, kod: Keystatic (decyzja CMS 24.11).
+import type { Tresc } from '../../lib/tresc';
 import S10Stos from './S10Stos.astro';
-interface Props { t: any; nr?: string }
+interface Props { t: Tresc<'strona-glowna', 's10_technologie'>; nr?: string }
 const { t, nr = 'S10' } = Astro.props;
 const warstwy = (n: number) => (n === 1 ? 'warstwa' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'warstwy' : 'warstw');
 ---
@@ -14,8 +15,8 @@ const warstwy = (n: number) => (n === 1 ? 'warstwa' : n % 10 >= 2 && n % 10 <= 4
       <h2 id="s10-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
     </header>
     <div class="kolumny">
-      {t.pakiety.map((p: any, k: number) => {
-        const war = (p.warianty ?? []).filter((v: any) => v.warstwy?.length);
+      {t.pakiety.map((p, k) => {
+        const war = (p.warianty ?? []).filter((v) => v.warstwy?.length);
         const n = war.length ? war[0].warstwy.length : p.warstwy.length;
         return (
           <article class="kolumna w1" aria-labelledby={`s10-p${k}`} data-pakiet-warianty={war.length > 1 ? '' : undefined}>
@@ -29,13 +30,13 @@ const warstwy = (n: number) => (n === 1 ? 'warstwa' : n % 10 >= 2 && n % 10 <= 4
             {p.opis && <p class="t-maly pomocniczy">{p.opis}</p>}
             {war.length > 1 && (
               <div class="przelacznik" role="group" aria-label={`Wersja pakietu ${p.nazwa}`} data-warianty-przelacznik hidden>
-                {war.map((v: any, i: number) => (
+                {war.map((v, i) => (
                   <button type="button" class="t-maly" aria-pressed={i === 0 ? 'true' : 'false'} data-wariant-przycisk={i} data-liczba={v.warstwy.length} data-slowo={warstwy(v.warstwy.length)}>{v.etykieta}</button>
                 ))}
               </div>
             )}
             {war.length
-              ? war.map((v: any, i: number) => (
+              ? war.map((v, i) => (
                   <div class="wariant" data-wariant={i}>
                     <p class="t-przycisk naglowkowy wariant-tytul">{v.etykieta}</p>
                     {v.opis && <p class="t-maly pomocniczy">{v.opis}</p>}

@@ -5,7 +5,7 @@
 // Zasady treści pilnowane w panelu: kwota tylko ze źródłem i datą (walidacja nr 1), opinie tylko z widżetów Trustpilot/Google (decyzja wariant B, 24.11; dawniej nr 2, kolekcja „opinie”),
 // obraz zawsze z alt (nr 3), zaślepki „[...]” blokują publikację (nr 4, skrypt sprawdz-zaslepki).
 // FAQ, realizacje i ceny są wspólnymi kolekcjami; opinie to widżety z ustawień „Opinie” (keystatic.config.ts), żeby nie wpisywać ich dwa razy.
-import { fields, singleton } from '@keystatic/core';
+import { fields, singleton, type ComponentSchema } from '@keystatic/core';
 
 // ---------- klocki ----------
 const t = (label: string, max: number, wymagane = false) =>
@@ -48,7 +48,8 @@ const wspolne = (cta = false) => ({
   lead: a('Akapit pod nagłówkiem: pierwsze zdanie = odpowiedź', 220),
   ...(cta ? { cta_etykieta: t('Tekst przycisku', 24, true) } : {}),
 });
-const seg = (label: string, pola: Record<string, any>) => fields.object(pola, { label });
+// Typ pól przechodzi dalej (generyk), dzięki temu `astro check` łapie literówkę w nazwie pola w komponencie.
+const seg = <const P extends Record<string, ComponentSchema>>(label: string, pola: P) => fields.object(pola, { label });
 const tytulOpis = (mt: number, mo: number) => fields.object({ tytul: t('Tytuł', mt, true), opis: a('Opis', mo) });
 const proces = () => seg('Proces (6 etapów + efekt; animacja jest pod 6+1)', {
   ...wspolne(),
@@ -88,14 +89,14 @@ const cennik = (label: string) => seg(label, {
     koszty_stale: lista('Koszty stałe', fields.object({ nazwa: t('Nazwa', 40, true), zakres: t('Zakres kwot', 40), okres: wybor('Okres', ['rocznie', 'miesięcznie', 'jednorazowo']) }), 0, 10, 'nazwa'),
     zrodla: rt('Źródła (opis)', 400),
   });
-const strona = (id: string, label: string, schema: Record<string, any>) =>
+const strona = <const P extends Record<string, ComponentSchema>>(id: string, label: string, schema: P) =>
   singleton({ label, path: `src/content/strony/${id}`, format: { data: 'json' }, schema });
 
 // ---------- strony ----------
 export const strony = {
   // Strona 27 (główna): pola odwzorowują makietę 27 (Figma tumyVJt49a89k7CUq7xTTx, ramka 100:30), segment po segmencie.
   // Zmiany względem pola-cms-27-29.md (port makiety 24.11): S2 mozaika 1+4+pasek, S4 osiem usług w układzie bento, S6 oś czasu z makiety
-  // (zamiast benefitów z realizacji: wybrane realizacje nie mają jeszcze benefitów), S7 trzy szczegóły kroku, S8 pakiety z listami, S12 pasek osoby i misji.
+  // (zamiast benefitów z realizacji, usuniętych 22.12), S7 trzy szczegóły kroku, S8 pakiety z listami, S12 pasek osoby i misji.
   'strona-glowna': strona('glowna', 'Strona 27: główna', {
     s1_hero: seg('S1 Hero', {
       h1: t('H1 = obietnica / pytanie klienta', 80, true),
@@ -122,16 +123,6 @@ export const strony = {
       }), 8, 8, 'nazwa'),
     }),
     s5_realizacje: seg('S5 Realizacje', { naglowek: t('Nagłówek H2', 70, true), realizacje: realizacjeWybor(1, 6), link_wszystkie: t('Link do wszystkich realizacji', 60) }),
-    s6_benefity: seg('S6 Benefity (pozioma oś czasu)', {
-      naglowek: t('Nagłówek H2', 70, true), lead: a('Lead', 160),
-      etapy: lista('Etapy osi', fields.object({
-        nazwa: t('Etap', 24, true),
-        bloki: lista('Bloki', fields.object({
-          tytul: t('Tytuł (H4)', 60, true), wyroznienie: t('Drugi nagłówek (opcjonalnie)', 60), opis: a('Opis', 220),
-          kolor: wybor('Kolor kafla', ['bez tła', 'niebieski', 'zieleń', 'fiolet', 'khaki', 'satyna', 'miejsce do uzupełnienia']),
-        }), 1, 3, 'tytul'),
-      }), 3, 6, 'nazwa'),
-    }),
     s7_proces: procesPasek('S7 Proces'),
     s8_cennik: cennik('S8 Cennik: pakiety i koszty stałe'),
     s9_mala_rzecz: seg('S9 Zacznij od jednej małej rzeczy (schody)', {
@@ -191,7 +182,6 @@ export const strony = {
     s5_zapytaj: seg('S5 Zapytaj o stronę (formularz wspólny „Opisz projekt”, pod nim klauzula bez pola zgody, decyzja 1A)', {
       naglowek: t('Nagłówek H2', 70, true), lead: a('Lead', 220), korzysci_naglowek: t('Nagłówek korzyści', 40), korzysci: lista('Korzyści', tytulOpis(40, 120), 2, 6, 'tytul'),
     }),
-    s6_pakiety: seg('S6 Pakiety: „Ile strony potrzebuje Twoja firma?”', { naglowek: t('Nagłówek H2', 70, true), pakiety: lista('Pakiety', fields.object({ nazwa: t('Nazwa (H3)', 40, true), opis: a('Opis', 160), zawiera: lista('Zawiera', t('Pozycja', 60), 2, 6) }), 3, 3, 'nazwa') }),
     s7_koszta: seg('S7 Koszta po stronie klienta', {
       naglowek: t('Nagłówek H2', 60, true), etykieta: t('Etykieta przy nagłówku', 40),
       pozycje: lista('Pozycje', fields.object({ nazwa: t('Nazwa', 40, true), zakres: t('Kwota od–do', 30, true), okres: wybor('Okres', ['rocznie', 'miesięcznie', 'jednorazowo']) }), 2, 6, 'nazwa'),

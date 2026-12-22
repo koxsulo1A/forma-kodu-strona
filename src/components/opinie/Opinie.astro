@@ -85,7 +85,7 @@ const gwiazdki = [1, 2, 3, 4, 5];
             ))}
           </ul>
           <div class="wskaznik-swipe" id={`${id}-wskaznik`} aria-hidden="true">
-            <ol>{lista.map((_, i) => <li aria-current={String(i === 0)}></li>)}</ol>
+            <ol>{lista.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
             <span data-licznik>1 z {n}</span>
           </div>
         </div>

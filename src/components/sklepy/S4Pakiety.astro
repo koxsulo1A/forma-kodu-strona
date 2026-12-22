@@ -1,8 +1,9 @@
 ---
 // 36 S4 Pakiety i ceny (Figma 653:315): trzy bloki pakietów (kwota z cennika albo „wycena”). Koszty stałe: segment „Koszta po stronie klienta” pod spodem (S7Koszta, jak na stronie głównej). Telefon: bloki jeden pod drugim.
+import type { Tresc } from '../../lib/tresc';
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
 import OcenaMala from '../opinie/OcenaMala.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-sklepy-internetowe', 's4_pakiety'> }
 const { t } = Astro.props;
 // Ikony pasków pakietów: te same co w cenniku na stronie głównej.
 const ikony = [
@@ -10,7 +11,7 @@ const ikony = [
   '<path d="M4.5 3.5H15.5C16.6 3.5 17.5 4.4 17.5 5.5V14.5C17.5 15.6 16.6 16.5 15.5 16.5H4.5C3.4 16.5 2.5 15.6 2.5 14.5V5.5C2.5 4.4 3.4 3.5 4.5 3.5Z"/><path d="M2.5 7.5H17.5M8 7.5V16.5"/>',
   '<path d="M6 9H14C15.1 9 16 9.9 16 11V15.5C16 16.6 15.1 17.5 14 17.5H6C4.9 17.5 4 16.6 4 15.5V11C4 9.9 4.9 9 6 9Z"/><path d="M6.75 9V6.5C6.75 4.7 8.2 3.25 10 3.25C11.8 3.25 13.25 4.7 13.25 6.5V9" stroke-linecap="round"/>',
 ];
-const pakiety = t.pakiety.map((p: any) => ({ ...p, kwota: p.cena ? cenaTekst(cena(p.cena)) : p.tekst_ceny }));
+const pakiety = t.pakiety.map((p) => ({ ...p, kwota: p.cena ? cenaTekst(cena(p.cena)) : p.tekst_ceny }));
 ---
 <section class="s4 baza segment" id="pakiety" data-segment="S4 Pakiety i ceny" aria-labelledby="s4-h">
   <div class="kontener s4-wnetrze">
@@ -23,7 +24,7 @@ const pakiety = t.pakiety.map((p: any) => ({ ...p, kwota: p.cena ? cenaTekst(cen
       {t.link_tekst && t.link_url && <a class="t-maly link" href={t.link_url}>{t.link_tekst} →</a>}
     </header>
     <ol role="list" class="pakiety">
-      {pakiety.map((p: any, i: number) => (
+      {pakiety.map((p, i) => (
         <li data-ocena-blok class:list={['pakiet', `kolor-${i % 3}`, { glowny: i === 0 }]}>
           <div class="pasek">
             <span class="nr t-etykieta" aria-hidden="true">{i + 1}</span>

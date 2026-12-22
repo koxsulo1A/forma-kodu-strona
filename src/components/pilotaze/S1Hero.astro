@@ -7,7 +7,7 @@ import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 ---
-<section class="s1 baza segment" id="start" data-segment="S1 Hero" aria-labelledby="s1-h">
+<section class="s1 baza segment" id="start" data-segment="S1 Hero" data-ruch-wlasny aria-labelledby="s1-h">
   <div class="kontener s1-wnetrze">
     <div class="srodek">
       {t.etykieta && <p><span class="t-etykieta plak">{t.etykieta}</span></p>}
@@ -20,7 +20,7 @@ const { t } = Astro.props;
     <ul role="list" class="fakty swipe" data-swipe="s1-wskaznik">
       {t.fakty.map((f: string) => <li><span class="ok" aria-hidden="true"><Ikona nazwa="check" rozmiar={20} /></span>{f}</li>)}
     </ul>
-    <div class="wskaznik-swipe" id="s1-wskaznik" aria-hidden="true"><ol>{t.fakty.map((_: string, i: number) => <li aria-current={String(i === 0)}></li>)}</ol><span data-licznik>1 z {t.fakty.length}</span></div>
+    <div class="wskaznik-swipe" id="s1-wskaznik" aria-hidden="true"><ol>{t.fakty.map((_: string, i: number) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol><span data-licznik>1 z {t.fakty.length}</span></div>
   </div>
 </section>
 

@@ -3,8 +3,9 @@
 // Kacper 25.11 16:06: nagłówek i podnagłówek w bloku z tłem jak karty S3 (powierzchnia, zaokrąglenie 24 px).
 // Telefon: nagłówek nad listą, lista zostaje listą (to treść informacyjna na całą szerokość).
 // Tło bloku nagłówka: zdjęcie kontroli jakości (28 S4 „ŻYWA STRONA”, Kacper 03.12), zasłona 80% w kolorze bloku, rozmycie 6/5 px.
+import type { Tresc } from '../../lib/tresc';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-strony-internetowe', 's4_dlaczego'> }
 const { t } = Astro.props;
 ---
 <section class="s4 baza segment" id="dlaczego" data-segment="S4 Dlaczego my" aria-labelledby="s4-h">
@@ -15,7 +16,7 @@ const { t } = Astro.props;
       {t.lead && <p class="t-tresc-l pomocniczy">{t.lead}</p>}
     </header>
     <ol role="list" class="lista">
-      {t.punkty.map((p: any, i: number) => (
+      {t.punkty.map((p, i) => (
         <li><span class="t-liczba akcentowy" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><div><h3 class="t-h4 naglowkowy">{p.tytul}</h3><p class="t-tresc">{p.opis}</p></div></li>
       ))}
     </ol>

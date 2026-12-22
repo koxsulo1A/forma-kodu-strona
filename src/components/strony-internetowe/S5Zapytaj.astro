@@ -2,9 +2,10 @@
 // 28 S5 Zapytaj o stronę (wariant C): po lewej nagłówek i korzyści z ikoną ✓, po prawej karta z formularzem.
 // Formularz = wspólny „Opisz projekt” (ten sam co w sheecie i na /kontakt), pod nim klauzula informacyjna bez pola zgody (decyzja 1A).
 // Makieta ma formularz w 3 krokach (Kontakt / Godzina / Zgoda): kod ma jeden krok, różnica opisana w dokumencie zmian.
+import type { Tresc } from '../../lib/tresc';
 import FormularzProjektu from '../wspolne/FormularzProjektu.astro';
 import Ikona from '../wspolne/Ikona.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-strony-internetowe', 's5_zapytaj'> }
 const { t } = Astro.props;
 ---
 <section class="s5 baza segment" id="zapytaj" data-segment="S5 Zapytaj o stronę" aria-labelledby="s5-h">
@@ -16,7 +17,7 @@ const { t } = Astro.props;
       </header>
       {t.korzysci_naglowek && <h3 class="t-h4 naglowkowy">{t.korzysci_naglowek}</h3>}
       <ul role="list" class="korzysci">
-        {t.korzysci.map((k: any) => (
+        {t.korzysci.map((k) => (
           <li><span class="znak" aria-hidden="true"><Ikona nazwa="check" rozmiar={20} /></span><div><p class="t-tresc-mocna naglowkowy">{k.tytul}</p><p class="t-tresc">{k.opis}</p></div></li>
         ))}
       </ul>

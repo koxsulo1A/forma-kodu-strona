@@ -2,8 +2,9 @@
 // 30 S7 Od pomiaru do kroku: nagłówek przyklejony po lewej, oś pionowa 5 punktów (RAMY → KROK), przykładowy wpis pod punktem 04 (WNIOSEK).
 // Punkty podświetlają się po przejściu połowy ekranu (data-os-pionowa, strona.ts 9c).
 // Blok nagłówka ze zdjęciem raportu w tle (30 S7 „ŻYWA STRONA”, Kacper 04.12): przyklejony, zjeżdża w dół razem z krokami 01–05; zasłona 80%, rozmycie 6/5 px.
+import type { Tresc } from '../../lib/tresc';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
-interface Props { t: any; wkrotce?: boolean }
+interface Props { t: Tresc<'strona-analiza-seo-geo', 's7_raport'>; wkrotce?: boolean }
 const { t, wkrotce = true } = Astro.props;
 // Plakietki „wkrótce” i „metoda planowana” znikają, gdy usługa jest „dostępna” (panel „Statusy usług”).
 const plakietki: string[] = t.plakietki.filter((p: string) => wkrotce || !/^(wkrótce|metoda planowana)$/i.test(p.trim()));
@@ -17,7 +18,7 @@ const plakietki: string[] = t.plakietki.filter((p: string) => wkrotce || !/^(wkr
       {t.lead && <p class="t-tresc-l pomocniczy">{t.lead}</p>}
     </header>
     <ol role="list" class="os" data-os-pionowa>
-      {t.kroki.map((k: any, i: number) => (
+      {t.kroki.map((k, i) => (
         <li data-krok-osi class:list={[{ przeszly: i === 0 }]}>
           <span class="nr t-etykieta" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div class="tresc">

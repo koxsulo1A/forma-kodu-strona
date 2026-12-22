@@ -74,17 +74,22 @@ for (const f of pliki) {
     const id = m[0].match(/\sid=["']([^"']+)["']/)?.[1];
     if (!id || !new RegExp(`<label[^>]*for=["']${id}["']`).test(h)) if (!/aria-label/.test(m[0])) blad(`pole formularza bez etykiety: ${m[0].slice(0, 80)}`);
   }
+  // CSP strony blokuje atrybut style w HTML: reguła po cichu nie działa (22.12: kolumny kosztów na /sklepy-internetowe).
+  const inline = h.match(/<[a-z][^<>]*\sstyle=["'][^"']*["']/i)?.[0];
+  if (inline) blad(`atrybut style w HTML, blokuje go CSP: ${inline.slice(0, 80)}`);
   if (/<input[^>]*type=["']checkbox["'][^>]*\schecked/i.test(h)) blad('checkbox zaznaczony z góry (zgoda musi być niezaznaczona)');
 
   // Technika nr 2 (WERYFIKACJA): odpowiedź na początku. Pod H1 i pod każdym śródtytułem-pytaniem pierwszy element to akapit,
   // a jego pierwsze zdanie ma ≤ 40 słów (zasady stałe 9 i 10). Tylko ostrzeżenia: to reguła redakcyjna, nie techniczna.
   const main = (h.match(/<main[\s\S]*?<\/main>/i) || [''])[0];
-  const poNaglowku = [...main.matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>(?=\s*(?:<p class="aktualizacja"[\s\S]*?<\/p>\s*)?(<\w+)?([\s\S]{0,1200}))/gi)]; // lookahead: kolejne nagłówki nie są „zjadane”
-  for (const [, poziom, naglowek, nastepny, reszta] of poNaglowku) {
+  const poNaglowku = [...main.matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>(?=\s*(?:<p class="aktualizacja"[\s\S]*?<\/p>\s*)?([\s\S]{0,1600}))/gi)]; // lookahead: kolejne nagłówki nie są „zjadane”
+  for (const [, poziom, naglowek, dalej] of poNaglowku) {
+    // Opakowania (div, span) nie są treścią: szukamy pierwszego elementu w środku albo zaraz za nimi.
+    const reszta = dalej.replace(/^(?:\s*(?:<\/?(?:div|span|header)\b[^>]*>|<!--[\s\S]*?-->))+/i, '').trimStart();
     const tytulN = tekst(naglowek);
     if (poziom !== '1' && !tytulN.endsWith('?')) continue;
     if (poziom === '1' && /polityka|dostepnosc|regulamin/.test(f)) continue; // dokumenty prawne mają własny układ
-    if (!nastepny || nastepny.toLowerCase() !== '<p') { uwaga(`pod „${tytulN.slice(0, 50)}” pierwszy element to nie akapit z odpowiedzią`); continue; }
+    if (!/^<p[\s>]/i.test(reszta)) { uwaga(`pod „${tytulN.slice(0, 50)}” pierwszy element to nie akapit z odpowiedzią`); continue; }
     const akapit = tekst((reszta.match(/^[^>]*>([\s\S]*?)<\/p>/) || ['', ''])[1]);
     const zdanie = akapit.split(/(?<=[.!?])\s/)[0];
     if (zdanie.split(' ').length > 40) uwaga(`pierwsze zdanie pod „${tytulN.slice(0, 50)}” ma ${zdanie.split(' ').length} słów (> 40): zacznij od krótkiej odpowiedzi`);

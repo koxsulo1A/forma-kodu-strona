@@ -4,17 +4,24 @@
 // Nigdy w repozytorium. Instrukcja: /mnt/project-files/forma-kodu-strona/FORMULARZE-WORKER-BREVO.md
 // [Oficjalne] developers.brevo.com: POST /v3/smtp/email, POST /v3/contacts, POST /v3/contacts/doubleOptinConfirmation.
 
+import { env } from 'cloudflare:workers';
+import { DOMENA, EMAIL_FIRMY, TERMIN_ODPOWIEDZI } from './kontakt';
+
 export const USTAWIENIA = {
   // Skrzynka, na którą trafiają zgłoszenia (dane firmy, Kacper 25.11).
-  odbiorca: 'kontakt@formakodu.pl',
+  odbiorca: EMAIL_FIRMY,
   // Nadawca musi być dodany i zweryfikowany w Brevo (Senders), a domena formakodu.pl uwierzytelniona (DNS).
-  nadawca: { name: 'Forma Kodu – formularz strony', email: 'kontakt@formakodu.pl' },
+  nadawca: { name: 'Forma Kodu – formularz strony', email: EMAIL_FIRMY },
   // ID listy „Powiadom mnie” z Brevo (Contacts → Lists). 0 = lista jeszcze nie ustawiona: zapis trafia tylko mailem do nas.
   listaPowiadom: 3,
-  // ID szablonu potwierdzenia (double opt-in). 0 = zapis na listę od razu, bez linku potwierdzającego.
-  szablonDoi: 0,
-  adresPoPotwierdzeniu: 'https://formakodu.pl/',
+  adresPoPotwierdzeniu: `${DOMENA}/`,
 };
+
+/**
+ * Numer szablonu z linkiem potwierdzającym (double opt-in) z Brevo, wpisany w Cloudflare jako BREVO_SZABLON_DOI (Variables and Secrets, typ Secret).
+ * Brak albo 0 = zapis na listę od razu, bez potwierdzenia.
+ */
+const szablonDoi = () => Number((env as unknown as Record<string, string | undefined>).BREVO_SZABLON_DOI) || 0;
 
 const API = 'https://api.brevo.com/v3';
 
@@ -42,9 +49,6 @@ export async function wyslijDoNas(klucz: string, w: { temat: string; tekst: stri
   });
 }
 
-/** Termin odpowiedzi podawany klientowi w potwierdzeniu (Kacper 28.11.2026). */
-export const TERMIN_ODPOWIEDZI = 'w ciągu 24 godzin';
-
 /**
  * Automatyczne potwierdzenie dla klienta (Kacper 28.11.2026). Celowo bez treści wpisanych w formularz
  * (ani imienia, ani opisu): ktoś mógłby wpisać cudzy adres i użyć naszego formularza do wysyłki własnego tekstu.
@@ -60,7 +64,7 @@ export async function potwierdzKlientowi(klucz: string, w: { email: string; tema
       textContent: [
         'Dzień dobry,',
         '',
-        `dostaliśmy ${w.co} ze strony formakodu.pl. Odezwiemy się ${TERMIN_ODPOWIEDZI}.`,
+        `dostaliśmy ${w.co} ze strony ${new URL(DOMENA).host}. Odezwiemy się ${TERMIN_ODPOWIEDZI}.`,
         '',
         'Jeśli chcesz coś dodać, po prostu odpowiedz na tę wiadomość.',
         '',
@@ -71,17 +75,23 @@ export async function potwierdzKlientowi(klucz: string, w: { email: string; tema
         'Ta wiadomość została wysłana automatycznie, bo ktoś podał ten adres w formularzu na stronie formakodu.pl. Jeśli to nie Ty, zignoruj ją.',
       ].join('\n'),
     });
-  } catch { /* zgłoszenie dotarło do nas; brak potwierdzenia nie jest błędem dla klienta */ }
+  } catch (e) {
+    // Zgłoszenie dotarło do nas, więc dla klienta to nie błąd. W logu zostaje ślad (np. wyczerpany limit Brevo), bez adresu klienta.
+    console.error('Formularz: nie wysłano potwierdzenia do klienta', e instanceof BladWysylki ? e.status : e instanceof Error ? e.name : e);
+  }
 }
+
+/** Czy zapis na „Powiadom mnie” wymaga kliknięcia linku w mailu. */
+export const zPotwierdzeniem = () => Boolean(USTAWIENIA.listaPowiadom && szablonDoi());
 
 /** Zapis na listę „Powiadom mnie”. Bez ustawionej listy nic nie robi (zgłoszenie i tak przychodzi mailem). */
 export async function zapiszNaListe(klucz: string, email: string) {
   if (!USTAWIENIA.listaPowiadom) return;
-  if (USTAWIENIA.szablonDoi) {
+  if (zPotwierdzeniem()) {
     await zapytanie(klucz, '/contacts/doubleOptinConfirmation', {
       email,
       includeListIds: [USTAWIENIA.listaPowiadom],
-      templateId: USTAWIENIA.szablonDoi,
+      templateId: szablonDoi(),
       redirectionUrl: USTAWIENIA.adresPoPotwierdzeniu,
     });
   } else {

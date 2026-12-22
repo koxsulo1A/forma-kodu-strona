@@ -1,6 +1,7 @@
 ---
 // 30 S2 Status (wariant E): duże zdanie stanu pośrodku, plakietka „wkrótce”, ramka „Co możesz zrobić dziś”. Gdy usługa ruszy: w panelu odznacz „widoczny”.
-interface Props { t: any }
+import type { Tresc } from '../../lib/tresc';
+interface Props { t: Tresc<'strona-analiza-seo-geo', 's2_status'> }
 const { t } = Astro.props;
 ---
 {t.widoczny && (

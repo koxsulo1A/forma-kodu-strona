@@ -1,8 +1,8 @@
 ---
 // 36 S7 Pytania o sklep, wariant C (Figma 672:1492): po lewej lista pytań, po prawej odpowiedź na wybrane. Pierwsze zdanie odpowiedzi = odpowiedź wprost.
 // Telefon i bez JS: lista natywnych rozwijanych pozycji (details). Dostępne z klawiatury.
-import { rt } from '../../lib/tresc';
-interface Props { t: any }
+import { rt, type Tresc } from '../../lib/tresc';
+interface Props { t: Tresc<'strona-sklepy-internetowe', 's7_pytania'> }
 const { t } = Astro.props;
 ---
 <section class="s7 baza segment" id="pytania" data-segment="S7 Pytania o sklep" aria-labelledby="s7-h">
@@ -13,7 +13,7 @@ const { t } = Astro.props;
     </header>
     <div class="wyciecie panel" data-pytania>
       <ul role="list" class="lista">
-        {t.pytania.map((p: any, i: number) => (
+        {t.pytania.map((p, i) => (
           <li>
             <details class="poz" name="pytanie-sklep" open={i === 0 ? true : undefined}>
               <summary class="t-tresc-mocna naglowkowy">{p.pytanie}</summary>

@@ -3,6 +3,7 @@
 // Kolejność: zdjęcie 2:1 → etykieta (podkategoria) → nagłówek → opis → tagi technologii → „Miasto · data” → plakietka typu i statusu → „Zobacz realizację →”.
 // Cała karta klikalna przez JEDEN link na nagłówku rozciągnięty na kartę (::after), bez zagnieżdżonych linków.
 // data-vt łączy zdjęcie karty ze zdjęciem w hero podstrony 31b (View Transitions między stronami; nazwy w /przejscia-realizacji.css).
+import { jakoObraz } from '../../lib/zdjecie';
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { okresRealizacji } from '../../lib/okres';
@@ -22,12 +23,12 @@ const plakietka = `${d.typ === 'klient' ? 'Projekt klienta' : 'Projekt własny'}
 <article class:list={['karta-realizacji', { klikalna: link }]}>
   {brakZdjecia
     ? <div class="zdjecie zastepcze" aria-hidden="true" data-vt={r.id}></div>
-    : <div class="zdjecie"><Image src={d.zdjecie_glowne} alt={d.zdjecie_alt ?? ''} widths={[400, 800]} sizes="(min-width: 1024px) 25vw, 80vw" data-vt={r.id} /></div>}
+    : <div class="zdjecie"><Image src={jakoObraz(d.zdjecie_glowne!)} alt={d.zdjecie_alt ?? ''} widths={[400, 800]} sizes="(min-width: 1024px) 25vw, 80vw" data-vt={r.id} /></div>}
   <p class="t-etykieta pomocniczy">{d.podkategoria || d.kategoria}</p>
   <H class="tytul naglowkowy">{link ? <a href={link}>{d.naglowek}</a> : d.naglowek}</H>
   <p class="opis">{d.opis}</p>
   {d.technologie.length > 0 && <ul class="tagi" aria-label="Technologie">{d.technologie.map((t) => <li class="t-etykieta">{t}</li>)}</ul>}
-  {miejsceData && <p class="t-etykieta pomocniczy">{miejsceData}</p>}
+  {miejsceData && <p class="t-etykieta pomocniczy" data-plan-do={d.status === 'w toku' ? d.data_do || undefined : undefined}>{miejsceData}</p>}
   {d.zdjecie_ilustracja && !brakZdjecia && <p class="t-etykieta pomocniczy">Ilustracja motywu, nie zrzut ekranu</p>}
   <p><span class="t-etykieta plakietka">{plakietka}</span></p>
   <p class="t-etykieta akcentowy wiecej" aria-hidden="true">Zobacz realizację →</p>

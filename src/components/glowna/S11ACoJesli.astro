@@ -2,9 +2,10 @@
 // 27 S11 „A co jeśli…?”: 8 kolorowych pytań w 2 rzędach po 4, akordeon „jedno pytanie naraz”.
 // Pytania i odpowiedzi z kolekcji FAQ (strony: glowna, kolejność 1–8), ceny w odpowiedziach ze znaczników {{cena:…}} (podmiana po budowaniu).
 // Bez JS wszystkie odpowiedzi są widoczne. Telefon: każdy rząd to osobna karuzela swipe ze wskaźnikiem od 01.
+import type { Tresc } from '../../lib/tresc';
 import { getCollection, render } from 'astro:content';
 import Ikona from '../wspolne/Ikona.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-glowna', 's11_a_co_jesli'> }
 const { t } = Astro.props;
 const faq = (await getCollection('faq', (f) => f.data.strony.includes('glowna'))).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const pytania = await Promise.all(faq.map(async (f) => ({ id: f.id, pytanie: f.data.pytanie, Tresc: (await render(f)).Content })));
@@ -40,7 +41,7 @@ const rzedy = [pytania.slice(0, 4), pytania.slice(4, 8)].filter((r) => r.length)
             })}
           </ul>
           <div class="wskaznik-swipe" id={`s11-wskaznik-${r}`} aria-hidden="true">
-            <ol>{rzad.map((_, i) => <li aria-current={String(i === 0)}></li>)}</ol>
+            <ol>{rzad.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
             <span data-licznik>1 z {rzad.length}</span>
           </div>
         </div>

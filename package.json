@@ -8,19 +8,18 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "PUBLIC_PODGLAD_OPINII=${PUBLIC_PODGLAD_OPINII:-1} PANEL=1 astro build && node scripts/generuj-markdown.mjs dist/client ${SITE_URL:-https://formakodu.pl}",
-    "build:panel:node": "PANEL=1 SERWER=node astro build && node scripts/generuj-markdown.mjs dist/client ${SITE_URL:-https://formakodu.pl}",
-    "start:panel": "HOST=127.0.0.1 PORT=4321 node dist/server/entry.mjs",
+    "build": "PUBLIC_PODGLAD_OPINII=${PUBLIC_PODGLAD_OPINII:-1} PANEL=1 astro build && node scripts/generuj-markdown.mjs dist/client ${SITE_URL:-https://formakodu.pl} && node scripts/bramka-publikacji.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "tsx --test testy/*.test.ts",
     "check:tresc": "tsx scripts/sprawdz-tresc.ts",
     "check:typy": "astro sync && tsc -p tsconfig.typy.json",
     "check:seo": "node scripts/sprawdz-seo.mjs dist/client",
     "check:budzet": "node scripts/sprawdz-budzet.mjs dist/client 50 150",
     "check:zaslepki": "node scripts/sprawdz-zaslepki.mjs src/content dist/client public",
     "check:zaslepki:test": "node scripts/sprawdz-zaslepki.mjs src/content dist/client public --tylko-raport",
-    "verify": "npm run build && npm run check:typy && npm run check:tresc && npm run check:seo && npm run check:budzet && npm run check:zaslepki:test",
-    "release": "npm run build && npm run check:typy && npm run check:tresc && npm run check:seo && npm run check:budzet && npm run check:zaslepki",
+    "verify": "npm test && npm run check && npm run build && npm run check:typy && npm run check:tresc && npm run check:seo && npm run check:budzet && npm run check:zaslepki:test",
+    "release": "npm test && npm run check && npm run build && npm run check:typy && npm run check:tresc && npm run check:seo && npm run check:budzet && npm run check:zaslepki",
     "przeglad": "node scripts/przeglad-tresci.mjs src/content 90 180",
     "indexnow": "node scripts/indexnow.mjs ${SITE_URL:-https://formakodu.pl} $INDEXNOW_KEY dist/client",
     "ustaw-date": "node scripts/ustaw-date.mjs",
@@ -29,23 +28,27 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.4.9",
-    "@astrojs/node": "11.1.14",
-    "@astrojs/react": "7.1.9",
-    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/react": "7.1.10",
+    "@astrojs/sitemap": "3.7.8",
     "@keystatic/astro": "6.0.0",
     "@keystatic/core": "0.6.10",
-    "@sentry/browser": "11.21.0",
-    "astro": "7.4.13",
-    "motion": "14.14.0",
+    "@sentry/browser": "11.28.0",
+    "astro": "7.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@emnapi/runtime": "2.0.0-beta.3",
     "schema-dts": "2.1.0",
-    "tsx": "latest",
-    "turndown": "7.2.0",
+    "tsx": "4.23.15",
+    "turndown": "7.2.5",
     "typescript": "5.9.3",
     "unlighthouse": "0.20.0",
-    "wrangler": "4.168.0"
+    "wrangler": "4.176.2"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "esbuild": "^0.28.2"
   }
 }

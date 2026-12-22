@@ -7,6 +7,7 @@
 // Telefon (zasada 28): S3, S4, S5 = jedna karta swipe ze wskaźnikiem od 01; S6 = pętla bez końca.
 import { render, type CollectionEntry } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
+import { jakoObraz } from '../../lib/zdjecie';
 import Uklad from '../../layouts/Uklad.astro';
 import { okresRealizacji } from '../../lib/okres';
 import Aktualizacja from '../../components/seo/Aktualizacja.astro';
@@ -25,7 +26,7 @@ const d = r.data;
 const { Content } = await render(r);
 const miesiac = okresRealizacji(d); // w toku: „start …, planowany koniec …” (R-051)
 const zgoda = zgodaKlienta(d); // R-047: bez zgody klienta: bez linku, galerii i zdjęcia z projektu (ilustracja motywu zostaje)
-const zdjecie = d.zdjecie_glowne && (zgoda || d.zdjecie_ilustracja) ? d.zdjecie_glowne : null;
+const zdjecie = d.zdjecie_glowne && (zgoda || d.zdjecie_ilustracja) ? jakoObraz(d.zdjecie_glowne) : null;
 const link = zgoda ? d.link : undefined;
 const naglowekZakres = d.status === 'gotowe' ? 'Co zrobiliśmy' : 'Zakres prac'; // R-050
 const status = `${d.typ === 'klient' ? 'Projekt klienta' : 'Projekt własny'} · ${d.status === 'w toku' ? 'w przygotowaniu' : 'zakończony'}`;
@@ -34,7 +35,7 @@ const inne = wszystkie.filter((x) => x.id !== r.id);
 const podobne = [...inne.filter((x) => x.data.kategoria === d.kategoria), ...inne.filter((x) => x.data.kategoria !== d.kategoria)].slice(0, 3);
 // R-048: bez zdjęcia podgląd linku bierze wspólny obraz /og/realizacje.png
 const og = zdjecie ? (await getImage({ src: zdjecie, width: 1200, format: 'jpg' })).src : '/og/realizacje.png';
-const galeria = await Promise.all((zgoda ? d.galeria : []).map(async (g) => ({ ...g, duze: (await getImage({ src: g.obraz, width: 1600 })).src })));
+const galeria = await Promise.all((zgoda ? d.galeria : []).map(async (g) => ({ ...g, obraz: jakoObraz(g.obraz), duze: (await getImage({ src: jakoObraz(g.obraz), width: 1600 })).src })));
 const okruszki = [
   { nazwa: 'Strona główna', url: '/' },
   { nazwa: 'Realizacje', url: '/realizacje' },
@@ -42,7 +43,6 @@ const okruszki = [
 ];
 const efekty = d.benefity.slice(0, 6);
 const s7 = (await trescStrony('strona-realizacje'))?.s3_pilotaze; // S7 = ten sam segment co 31 S3 (wspólny)
-const wsk = (id: string, n: number) => ({ id, n });
 ---
 <Uklad
   strona="realizacje"
@@ -57,7 +57,7 @@ const wsk = (id: string, n: number) => ({ id, n });
     dzielo: { nazwa: d.naglowek, opis: d.opis, obraz: og, data: /^\[.*\]$/.test((d.data ?? '').trim()) ? undefined : d.data, miasto: d.miasto, technologie: d.technologie },
   }}
 >
-  <section class="r1 baza segment" id="start" data-segment="S1 Hero realizacji" aria-labelledby="r1-h">
+  <section class="r1 baza segment" id="start" data-segment="S1 Hero realizacji" data-ruch-wlasny aria-labelledby="r1-h">
     <div class="kontener r1-wnetrze">
       <div class="tekst">
         <h1 id="r1-h" class="t-display naglowkowy">{d.naglowek}</h1>
@@ -79,7 +79,7 @@ const wsk = (id: string, n: number) => ({ id, n });
           <div><dt class="t-etykieta pomocniczy">Kategoria</dt><dd class="t-maly">{d.podkategoria || d.kategoria}</dd></div>
           {d.technologie.length > 0 && <div><dt class="t-etykieta pomocniczy">Technologie</dt><dd><ul role="list" class="tagi">{d.technologie.map((x) => <li class="t-etykieta">{x}</li>)}</ul></dd></div>}
           {d.miasto && <div><dt class="t-etykieta pomocniczy">Miasto</dt><dd class="t-maly">{d.miasto}</dd></div>}
-          {!/^\[.*\]$/.test(miesiac) && <div><dt class="t-etykieta pomocniczy">{d.data_od ? 'Okres' : 'Data'}</dt><dd class="t-maly"><time datetime={/^\d{4}-\d{2}$/.test(d.data) ? d.data : undefined}>{miesiac}</time></dd></div>}
+          {!/^\[.*\]$/.test(miesiac) && <div><dt class="t-etykieta pomocniczy">{d.data_od ? 'Okres' : 'Data'}</dt><dd class="t-maly"><time data-plan-do={d.status === 'w toku' ? d.data_do || undefined : undefined} datetime={/^\d{4}-\d{2}$/.test(d.data) ? d.data : undefined}>{miesiac}</time></dd></div>}
           <div><dt class="t-etykieta pomocniczy">Status</dt><dd class="t-maly">{status}</dd></div>
         </dl>
       </div>
@@ -109,7 +109,7 @@ const wsk = (id: string, n: number) => ({ id, n });
         <ol role="list" class="siatka-2 swipe" data-swipe="r3-wskaznik">
           {d.zakres.map((z, i) => <li class="karta"><span class="t-etykieta akcentowy" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3 class="t-h4 naglowkowy">{z.tytul}</h3><p class="t-tresc">{z.opis}</p></li>)}
         </ol>
-        <div class="wskaznik-swipe" id="r3-wskaznik" aria-hidden="true"><ol>{d.zakres.map((_, i) => <li aria-current={String(i === 0)}></li>)}</ol><span data-licznik>1 z {d.zakres.length}</span></div>
+        <div class="wskaznik-swipe" id="r3-wskaznik" aria-hidden="true"><ol>{d.zakres.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol><span data-licznik>1 z {d.zakres.length}</span></div>
       </div>
     </section>
   )}
@@ -124,7 +124,7 @@ const wsk = (id: string, n: number) => ({ id, n });
         <ul role="list" class="siatka-3 swipe" data-swipe="r4-wskaznik">
           {efekty.map((b) => <li class="karta"><h3 class="t-h4 naglowkowy">{b.tytul}</h3><p class="t-tresc">{b.opis}</p><p class="t-maly jak"><strong>Jak sprawdzić:</strong> {b.jak_sprawdzic}</p></li>)}
         </ul>
-        <div class="wskaznik-swipe" id="r4-wskaznik" aria-hidden="true"><ol>{efekty.map((_, i) => <li aria-current={String(i === 0)}></li>)}</ol><span data-licznik>1 z {efekty.length}</span></div>
+        <div class="wskaznik-swipe" id="r4-wskaznik" aria-hidden="true"><ol>{efekty.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol><span data-licznik>1 z {efekty.length}</span></div>
       </div>
     </section>
   )}
@@ -134,7 +134,7 @@ const wsk = (id: string, n: number) => ({ id, n });
       <div class="kontener r2-wnetrze">
         <h2 id="r4b-h" class="t-h2 naglowkowy">Raport z pomiaru</h2>
         <div class="opis t-tresc-l">
-          <p>Pomiar z dnia <time datetime={d.raport.data}>{new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d.raport.data))}</time>{d.raport.narzedzia.length > 0 && <>, narzędzia: {d.raport.narzedzia.join(', ')}</>}.</p>
+          <p>Pomiar z dnia <time data-plan-do={d.status === 'w toku' ? d.data_do || undefined : undefined} datetime={d.raport.data}>{new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d.raport.data))}</time>{d.raport.narzedzia.length > 0 && <>, narzędzia: {d.raport.narzedzia.join(', ')}</>}.</p>
           {d.raport.url && <p><a href={d.raport.url} target="_blank" rel="noopener">Otwórz raport<span class="sr-only"> (otwiera się w nowej karcie)</span></a></p>}
         </div>
       </div>
@@ -153,7 +153,7 @@ const wsk = (id: string, n: number) => ({ id, n });
             </figure></li>
           ))}
         </ul>
-        <div class="wskaznik-swipe" id="r5-wskaznik" aria-hidden="true"><ol>{galeria.map((_, i) => <li aria-current={String(i === 0)}></li>)}</ol><span data-licznik>1 z {galeria.length}</span></div>
+        <div class="wskaznik-swipe" id="r5-wskaznik" aria-hidden="true"><ol>{galeria.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol><span data-licznik>1 z {galeria.length}</span></div>
       </div>
     </section>
   )}
@@ -165,7 +165,7 @@ const wsk = (id: string, n: number) => ({ id, n });
         <ul role="list" class="siatka-3 swipe" data-swipe="r6-wskaznik" data-petla>
           {podobne.map((p) => <li><KartaRealizacji r={p} /></li>)}
         </ul>
-        <div class="wskaznik-swipe" id="r6-wskaznik" aria-hidden="true"><ol>{podobne.map((_, i) => <li aria-current={String(i === 0)}></li>)}</ol><span data-licznik>1 z {podobne.length}</span></div>
+        <div class="wskaznik-swipe" id="r6-wskaznik" aria-hidden="true"><ol>{podobne.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol><span data-licznik>1 z {podobne.length}</span></div>
         <a class="t-maly akcentowy wszystkie" href="/realizacje">Zobacz wszystkie realizacje →</a>
       </div>
     </section>

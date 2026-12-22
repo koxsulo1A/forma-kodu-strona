@@ -3,10 +3,11 @@
 // Pole „status” jest w panelu, ale na komputerze go nie pokazujemy (decyzja schematu); „wkrótce” widać po obrysie i w treści.
 // Zdjęcia w każdym kafelku (27b S6 „ŻYWA STRONA”, Kacper 03.12): treść ekranu dopasowana do usługi, zasłona 74% w kolorze kafla, rozmycie 6/5 px.
 // Telefon: każdy rząd jako karta swipe ze wskaźnikiem od 01 (makieta 375 / S4).
+import type { Tresc } from '../../lib/tresc';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 import OcenaMala from '../opinie/OcenaMala.astro';
 import { sterowana, wkrotcePoNazwie, bezZdaniaNiedostepna } from '../../lib/statusy.mjs';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-glowna', 's4_oferta'> }
 const { t } = Astro.props;
 const u = t.uslugi;
 const kafel = (x: any, styl: string, duzy = false) => ({ ...x, styl, duzy });
@@ -51,7 +52,7 @@ if (seo && seo.styl !== 'wkrotce') seo.opis = bezZdaniaNiedostepna(seo.opis ?? '
       ))}
     </ul>
     <div class="wskaznik-swipe" id="s4-wskaznik" aria-hidden="true">
-      <ol>{wszystkie.map((_, i) => <li aria-current={String(i === 0)}></li>)}</ol>
+      <ol>{wszystkie.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
       <span data-licznik>1 z {wszystkie.length}</span>
     </div>
   </div>

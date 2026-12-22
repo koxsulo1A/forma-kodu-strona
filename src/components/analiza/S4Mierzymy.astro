@@ -3,7 +3,8 @@
 // cień) z osią etapów: zielona kropka, szara linia, etykieta etapu (mono), narzędzie, „Mierzymy” i „Służy Ci”.
 // Ruch (Figma 513:992): nagłówek jedzie wzdłuż treści 1:1 z przewijaniem i stoi obok czytanego etapu (ruch.ts, naglowekWzdluz).
 // Bez JS / „ogranicz ruch”: nagłówek przyklejony (sticky). Telefon: nagłówek nad panelem.
-interface Props { t: any; wkrotce?: boolean }
+import type { Tresc } from '../../lib/tresc';
+interface Props { t: Tresc<'strona-analiza-seo-geo', 's4_mierzymy'>; wkrotce?: boolean }
 const { t, wkrotce = true } = Astro.props;
 const zMalej = (x: string) => (x ? x[0].toLowerCase() + x.slice(1) : x);
 ---
@@ -17,7 +18,7 @@ const zMalej = (x: string) => (x ? x[0].toLowerCase() + x.slice(1) : x);
       </header>
     </div>
     <ol role="list" class="os" data-wzdluz-tor>
-      {t.etapy.map((e: any) => (
+      {t.etapy.map((e) => (
         <li data-wzdluz-krok>
           <span class="punkt-osi" aria-hidden="true"><span class="kropka"></span><span class="linia"></span></span>
           <div class="tresc">

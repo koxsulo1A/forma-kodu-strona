@@ -1,7 +1,8 @@
 ---
 // 28 S9 Jak wdrażamy WCAG (wariant B): nagłówek po lewej, oś pionowa z numerami po prawej.
 // Animacja „stepper”: pierwszy węzeł zielony, kolejne zielenieją (✓), gdy przewiniesz je za środek ekranu (data-os-pionowa w strona.ts).
-interface Props { t: any }
+import type { Tresc } from '../../lib/tresc';
+interface Props { t: Tresc<'strona-strony-internetowe', 's9_wcag'> }
 const { t } = Astro.props;
 ---
 <section class="s9 baza segment" id="wcag" data-segment="S9 Jak wdrażamy WCAG" aria-labelledby="s9-h">
@@ -11,7 +12,7 @@ const { t } = Astro.props;
       {t.lead && <p class="t-tresc-l pomocniczy">{t.lead}</p>}
     </header>
     <ol role="list" class="os" data-os-pionowa>
-      {t.kroki.map((k: any, i: number) => (
+      {t.kroki.map((k, i) => (
         <li class:list={['krok', { aktywny: i === 0 }]} data-krok-osi>
           <span class="wezel t-etykieta" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div class="tresc"><h3 class="t-h4 naglowkowy">{k.tytul}</h3><p class="t-tresc">{k.opis}</p></div>

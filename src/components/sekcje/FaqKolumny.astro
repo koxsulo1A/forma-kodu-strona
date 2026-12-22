@@ -34,7 +34,7 @@ const p = nr.toLowerCase();
               return (
                 <li class:list={['pytanie', { otwarte }]} data-pytanie>
                   <h3 class="t-h4 naglowkowy">
-                    <button type="button" aria-expanded={String(otwarte)} aria-controls={`${p}-o-${n}`} id={`${p}-p-${n}`}>
+                    <button type="button" aria-expanded={otwarte ? 'true' : 'false'} aria-controls={`${p}-o-${n}`} id={`${p}-p-${n}`}>
                       <span>{q.pytanie}</span>
                       <span class="ikona" aria-hidden="true"><Ikona nazwa="plus" rozmiar={18} /></span>
                     </button>

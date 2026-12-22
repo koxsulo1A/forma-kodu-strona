@@ -107,42 +107,6 @@
       }
     ]
   },
-  "s6_pakiety": {
-    "naglowek": "Ile strony potrzebuje Twoja firma?",
-    "pakiety": [
-      {
-        "nazwa": "Strona podstawowa",
-        "opis": "Układ dobrany do Twojej branży i problemów Twoich klientów. Sprawdzone rozwiązania, które stawiają Cię co najmniej na równi z konkurencją.",
-        "zawiera": [
-          "układ dobrany do branży i potrzeb Twoich klientów",
-          "sprawdzone układy sekcji",
-          "optymalizacja kodu i wtyczek",
-          "podstawowe SEO: tytuły, opisy, mapa strony"
-        ]
-      },
-      {
-        "nazwa": "Strona szyta na miarę",
-        "opis": "Projekt zrobiony specjalnie pod Twoją firmę i Twoich klientów. Wygląd i układ, który daje realną przewagę nad konkurencją.",
-        "zawiera": [
-          "projekt graficzny tylko dla Twojej firmy",
-          "układ treści pod Twoich klientów",
-          "optymalizacja kodu, wtyczek i obrazów",
-          "rozszerzone SEO: dane firmy, nagłówki, linki"
-        ]
-      },
-      {
-        "nazwa": "Strona od A do Z",
-        "opis": "Całkowicie nowy motyw graficzny na WordPressie, napisany od zera, albo strona na Astro lub Next.js z wygodnym panelem treści.",
-        "zawiera": [
-          "nowy motyw WordPress od A do Z",
-          "albo Astro lub Next.js z panelem treści",
-          "projekt UI i UX całej strony",
-          "optymalizacja kodu i szybkości przy każdej zmianie",
-          "pełne SEO i GEO: dane strukturalne, widoczność w AI"
-        ]
-      }
-    ]
-  },
   "s7_koszta": {
     "naglowek": "Koszty po Twojej stronie",
     "etykieta": "Kwoty z rynku, nie nasz cennik",

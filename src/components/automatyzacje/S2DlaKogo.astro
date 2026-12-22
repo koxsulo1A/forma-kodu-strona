@@ -3,8 +3,9 @@
 // Telefon: jedna karta swipe ze wskaźnikiem od 01.
 // Pas za nagłówkiem (29 S2 „ŻYWA STRONA”, Kacper 03.12): skrzynka zapytań, wygaszenie w lewo, tylko od 1024 px.
 // Kacper 04.12: S1 i S2 mają to samo zdjęcie (Figma 29 zmieniona najpierw).
+import type { Tresc } from '../../lib/tresc';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-automatyzacje', 's2_dla_kogo'> }
 const { t } = Astro.props;
 ---
 <section class="s2 baza segment" id="dla-kogo" data-segment="S2 Dla kogo" aria-labelledby="s2-h">
@@ -15,10 +16,10 @@ const { t } = Astro.props;
       {t.lead && <p class="t-tresc-l">{t.lead}</p>}
     </header>
     <ul role="list" class="sytuacje swipe" data-swipe="s2-wskaznik">
-      {t.sytuacje.map((s: any) => <li class="w1 wyciecie"><h3 class="t-h4 naglowkowy">{s.tytul}</h3><p class="t-tresc">{s.opis}</p></li>)}
+      {t.sytuacje.map((s) => <li class="w1 wyciecie"><h3 class="t-h4 naglowkowy">{s.tytul}</h3><p class="t-tresc">{s.opis}</p></li>)}
     </ul>
     <div class="wskaznik-swipe" id="s2-wskaznik" aria-hidden="true">
-      <ol>{t.sytuacje.map((_: any, i: number) => <li aria-current={String(i === 0)}></li>)}</ol>
+      <ol>{t.sytuacje.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
       <span data-licznik>1 z {t.sytuacje.length}</span>
     </div>
   </div>

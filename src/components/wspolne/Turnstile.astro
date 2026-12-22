@@ -1,0 +1,7 @@
+---
+// Miejsce na test Cloudflare Turnstile w formularzu (src/scripts/turnstile.ts). Bez klucza strony nic nie renderuje.
+// Widać je tylko wtedy, gdy Cloudflare prosi o kliknięcie (appearance: interaction-only).
+import { KLUCZ_STRONY } from '../../lib/turnstile';
+---
+{KLUCZ_STRONY && <div data-turnstile={KLUCZ_STRONY}></div>}
+{KLUCZ_STRONY && <noscript><p class="t-maly">Do wysłania formularza potrzebny jest JavaScript. Bez niego napisz do nas e-mail.</p></noscript>}

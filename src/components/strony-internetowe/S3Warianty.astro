@@ -2,8 +2,9 @@
 // 28 S3 Trzy warianty (wariant I): bloki „opis + schemat strony”, schemat na zmianę po prawej i po lewej.
 // Schematy to dekoracja (aria-hidden): landing (jeden cel), firmowa (podstrony i kafle), WordPress (panel treści i edycja).
 // „Opisz ten zakres” otwiera sheet „Opisz projekt” z wpisaną nazwą wariantu. Telefon: bloki jeden pod drugim, schemat pod opisem.
+import type { Tresc } from '../../lib/tresc';
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-strony-internetowe', 's3_warianty'> }
 const { t } = Astro.props;
 // Każdy rodzaj strony wskazuje pakiet i cenę (R-022); kwota z jednego cennika.
 const pakiet: Record<string, string> = {
@@ -18,7 +19,7 @@ const dwa = (i: number) => String(i).padStart(2, '0');
   <div class="kontener s3-wnetrze">
     <h2 id="s3-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
     <ul role="list" class="bloki">
-      {t.warianty.map((w: any, i: number) => (
+      {t.warianty.map((w, i) => (
         <li class:list={['blok', { odwrocony: i % 2 === 1 }]}>
           <div class="opis">
             <p class="numer"><span class="t-liczba akcentowy" aria-hidden="true">{dwa(i + 1)}</span><span class:list={['t-etykieta status', w.status === 'dostępne' ? 'dostepne' : 'inne']}>{w.status === 'dostępne' ? 'Dostępne' : w.status === 'wkrótce' ? 'Wkrótce' : 'Na zapytanie'}</span></p>

@@ -3,11 +3,12 @@
 // Ceny z jednego cennika (kolekcja „Ceny”, relacja w panelu); puste = „Zakres i cenę ustalamy po rozmowie” (blok z przerywaną ramką).
 // Kacper 25.11 16:06: segment interaktywny jak cennik na stronie głównej: klik w kartę otwiera „Opisz projekt” z wpisanym zakresem.
 // Bez przypisu „kwoty od z naszego cennika”. Telefon: jedna karta swipe ze wskaźnikiem od 01.
+import type { Tresc } from '../../lib/tresc';
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
 import { sterowana, wkrotcePoNazwie } from '../../lib/statusy.mjs';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-automatyzacje', 's7_cena'> }
 const { t } = Astro.props;
-const karty = t.zakresy.map((z: any, i: number) => {
+const karty = t.zakresy.map((z, i) => {
   const c = cena(z.cena);
   // „Wkrótce” w opisie = usługa jeszcze niedostępna: karta prowadzi do „Powiadom mnie”, nie do „Opisz projekt” (R-003, review 14.12).
   // Dwie karty (wiele procesów, recepcjonista) czytają status z panelu „Statusy usług”; „dostępna” zdejmuje też „Wkrótce.” z początku opisu.
@@ -23,7 +24,7 @@ const karty = t.zakresy.map((z: any, i: number) => {
       {t.lead && <p class="t-tresc-l">{t.lead}</p>}
     </header>
     <ul role="list" class="karty swipe" data-swipe="s7-wskaznik">
-      {karty.map((k: any) => (
+      {karty.map((k) => (
         <li class="karta w1 wyciecie">
           <div class="pasek-c" aria-hidden="true"><span class="nr t-etykieta">{k.nr}</span><span class="t-etykieta">{k.nazwa}</span></div>
           <h3 class="t-h3 naglowkowy">
@@ -40,7 +41,7 @@ const karty = t.zakresy.map((z: any, i: number) => {
       ))}
     </ul>
     <div class="wskaznik-swipe" id="s7-wskaznik" aria-hidden="true">
-      <ol>{karty.map((_: any, i: number) => <li aria-current={String(i === 0)}></li>)}</ol>
+      <ol>{karty.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
       <span data-licznik>1 z {karty.length}</span>
     </div>
     {t.przypisy.length > 0 && <div class="przypisy">{t.przypisy.map((p: string) => <p class="t-maly pomocniczy">{p}</p>)}</div>}

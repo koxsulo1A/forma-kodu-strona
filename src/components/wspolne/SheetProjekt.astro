@@ -1,5 +1,6 @@
 ---
 // Sheet „Opisz projekt” (R19, 398:330): komputer = panel 560 px z prawej, telefon = od dołu. <dialog> daje blokadę tła, Esc i powrót fokusu.
+import { TERMIN_ODPOWIEDZI } from '../../lib/kontakt';
 import FormularzProjektu from './FormularzProjektu.astro';
 ---
 <dialog id="sheet-projekt" class="sheet" aria-labelledby="sheet-projekt-h">
@@ -9,6 +10,6 @@ import FormularzProjektu from './FormularzProjektu.astro';
       <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
     </button>
   </div>
-  <p class="t-tresc sheet-lead">Kilka zdań o firmie i o tym, co chcesz zmienić. Odpowiemy na podany adres e-mail w ciągu 24 godzin.</p>
+  <p class="t-tresc sheet-lead">Kilka zdań o firmie i o tym, co chcesz zmienić. Odpowiemy na podany adres e-mail {TERMIN_ODPOWIEDZI}.</p>
   <FormularzProjektu id="sheet" />
 </dialog>

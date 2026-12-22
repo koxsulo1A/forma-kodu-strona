@@ -29,6 +29,11 @@
       "klucz": "koszt_opieka_zakres",
       "opis": "kwota: opieka",
       "wartosc": "175–1 090 zł"
+    },
+    {
+      "klucz": "termin_odpowiedzi",
+      "opis": "termin odpowiedzi na zapytanie, np. w ciągu 24 godzin",
+      "wartosc": "w ciągu 24 godzin"
     }
   ]
 }

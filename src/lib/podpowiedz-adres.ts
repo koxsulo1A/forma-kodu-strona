@@ -5,11 +5,11 @@
 export type Adres = { url: string; nazwa: string };
 export type Wynik = { tryb: 'przenies'; cel: Adres } | { tryb: 'podpowiedz'; propozycje: Adres[] } | { tryb: 'brak' };
 
-export const PROG_PRZENIESIENIA = 0.85; // np. /pilotarze → /pilotaze (90%)
-export const PROG_PODPOWIEDZI = 0.5;
+const PROG_PRZENIESIENIA = 0.85; // np. /pilotarze → /pilotaze (90%)
+const PROG_PODPOWIEDZI = 0.5;
 
 // Ujednolica adres: małe litery, bez polskich znaków, bez ukośnika na końcu, bez .html i /index.
-export function normalizuj(sciezka: string): string {
+function normalizuj(sciezka: string): string {
   let s = sciezka;
   try { s = decodeURIComponent(s); } catch { /* zostaw jak jest */ }
   s = s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -30,7 +30,7 @@ export function odleglosc(a: string, b: string): number {
   return poprzedni[b.length];
 }
 
-export const podobienstwo = (a: string, b: string) => 1 - odleglosc(a, b) / Math.max(a.length, b.length, 1);
+const podobienstwo = (a: string, b: string) => 1 - odleglosc(a, b) / Math.max(a.length, b.length, 1);
 
 const rodzic = (s: string) => s.slice(0, s.lastIndexOf('/')) || '/';
 const ostatni = (s: string) => s.slice(s.lastIndexOf('/') + 1);

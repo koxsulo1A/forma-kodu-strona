@@ -1,19 +1,20 @@
 ---
 // 35 S1 Hero Cennika (Figma 671:2182; układ „skala” wybrany w trybie live 02.12): H1 „Ile to kosztuje?”, lead, trzy najniższe kwoty jako duże liczby. Kwoty z jednego cennika (kolekcja „Ceny”).
+import type { Tresc } from '../../lib/tresc';
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
 import OcenaMala from '../opinie/OcenaMala.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-cennik', 's1_hero'> }
 const { t } = Astro.props;
-const kwoty = t.kwoty.map((k: any) => ({ nazwa: k.nazwa, kwota: cenaTekst(cena(k.cena)) }));
+const kwoty = t.kwoty.map((k) => ({ nazwa: k.nazwa, kwota: cenaTekst(cena(k.cena)) }));
 ---
-<section class="s1 baza segment" id="start" data-segment="S1 Hero" aria-labelledby="s1-h">
+<section class="s1 baza segment" id="start" data-segment="S1 Hero" data-ruch-wlasny aria-labelledby="s1-h">
   <div class="kontener s1-wnetrze">
     <h1 id="s1-h" class="naglowkowy tytul">{t.h1}</h1>
     <p class="lead">{t.lead}</p>
     <OcenaMala />
     {kwoty.length > 0 && (
       <ul role="list" class="kwoty">
-        {kwoty.map((k: any) => <li><strong><small>od </small>{k.kwota.replace(/^od\s+/, '')}</strong><span>{k.nazwa}</span></li>)}
+        {kwoty.map((k) => <li><strong><small>od </small>{k.kwota.replace(/^od\s+/, '')}</strong><span>{k.nazwa}</span></li>)}
       </ul>
     )}
   </div>

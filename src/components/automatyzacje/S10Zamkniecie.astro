@@ -2,8 +2,9 @@
 // 29 S10 Zamknięcie (wariant D): pytanie jako dymek przychodzącej wiadomości, przycisk jak odpowiedź (echo rozmowy z hero), pod nim etykiety atutów.
 // Animacja „przychodząca wiadomość ×2”: dymek i przycisk wjeżdżają po kolei przy wejściu w ekran ([data-odslon]).
 // Tło na całą szerokość: grafik rezerwacji (29 S10 „ŻYWA STRONA”, Kacper 03.12), zasłona 72%, rozmycie 6/5 px.
+import type { Tresc } from '../../lib/tresc';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-automatyzacje', 's10_zamkniecie'> }
 const { t } = Astro.props;
 ---
 <section class="s10 baza segment" id="zamkniecie" data-segment="S10 Zamknięcie" aria-labelledby="s10-h">

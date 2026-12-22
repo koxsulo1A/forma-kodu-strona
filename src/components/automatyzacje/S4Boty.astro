@@ -3,8 +3,9 @@
 // Trzy bloki (bot, recepcjonista, automatyzacja procesu). Od 1024 px blok zmienia się przewijaniem jak w makiecie (ruch.ts, punkt 6), zakładki z nazwami pokazują, który jest aktywny (bez znaczników 1/3–3/3, Kacper 25.11 17:31).
 // Bez JS wszystkie trzy bloki widać jeden pod drugim. Telefon: zakładki przewijane w poziomie, lista w jednej kolumnie.
 // Tło panelu: fale ze shadera z makiety (29 S4 „ŻYWA STRONA”), zasłona 72% w kolorze panelu, bez rozmycia.
+import type { Tresc } from '../../lib/tresc';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-automatyzacje', 's4_boty'> }
 const { t } = Astro.props;
 ---
 <section class="s4 baza segment" data-bloki-przewijane id="co-potrafia" data-segment="S4 Co potrafią" aria-labelledby="s4-h">
@@ -14,13 +15,13 @@ const { t } = Astro.props;
       {t.lead && <p class="t-tresc-l pomocniczy">{t.lead}</p>}
     </header>
     <div class="zakladki" role="tablist" aria-label="Rodzaje rozwiązań" hidden>
-      {t.bloki.map((b: any, i: number) => (
-        <button type="button" role="tab" id={`s4-z-${i}`} aria-controls={`s4-b-${i}`} aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1}>
+      {t.bloki.map((b, i) => (
+        <button type="button" role="tab" id={`s4-z-${i}`} aria-controls={`s4-b-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
           <span class="t-przycisk">{b.nazwa}</span>
         </button>
       ))}
     </div>
-    {t.bloki.map((b: any, i: number) => (
+    {t.bloki.map((b, i) => (
       <div class="panel" role="tabpanel" id={`s4-b-${i}`} aria-labelledby={`s4-z-${i}`} tabindex="0">
         <ZdjecieTla nazwa="automatyzacje-s4-shader" zaslona={72} rozmycie={0} szerokosci={[800, 1584]} sizes="(min-width: 1024px) 90vw, 100vw" />
         <div class="panel-naglowek"><h3 class="t-h3">{b.tytul}</h3>{b.podtytul && <p class="t-tresc">{b.podtytul}</p>}</div>

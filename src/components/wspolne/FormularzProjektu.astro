@@ -4,6 +4,9 @@
 // Wysyłka: POST /api/kontakt (Worker Cloudflare → Brevo, moduł src/lib/wysylka.ts, następny krok). Bez JS: zwykły POST formularza.
 import KlauzulaInformacyjna from '../prawo/KlauzulaInformacyjna.astro';
 import { getEntry } from 'astro:content';
+import { TELEFON_PATTERN } from '../../lib/walidacja';
+import { TERMIN_ODPOWIEDZI } from '../../lib/kontakt';
+import Turnstile from './Turnstile.astro';
 interface Props { id: string; poziom?: 'h2' | 'h3' }
 const { id, poziom = 'h3' } = Astro.props;
 const H = poziom;
@@ -24,7 +27,7 @@ const firma = (await getEntry('firma', 'firma'))!.data;
   </div>
   <div class="pole">
     <label class="t-maly naglowkowy" for={`${id}-telefon`}>Numer telefonu</label>
-    <input id={`${id}-telefon`} name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="np. 600 100 200" required minlength="9" maxlength="20" pattern="[+0-9 \(\)\-]{9,20}" />
+    <input id={`${id}-telefon`} name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="np. 600 100 200" required minlength="9" maxlength="20" pattern={TELEFON_PATTERN} />
     <p class="pole-blad t-maly" id={`${id}-telefon-blad`} hidden>Wpisz numer telefonu, np. 600 100 200.</p>
   </div>
   <div class="pole">
@@ -35,6 +38,7 @@ const firma = (await getEntry('firma', 'firma'))!.data;
   <!-- Pułapka na boty: pole niewidoczne dla ludzi -->
   <div class="sr-only" aria-hidden="true"><label for={`${id}-strona-www`}>Nie wypełniaj</label> <input id={`${id}-strona-www`} name="strona_www" type="text" tabindex="-1" autocomplete="off" /></div>
   <div class="t-maly klauzula-wrap"><KlauzulaInformacyjna id={`${id}-klauzula`} /></div>
+  <Turnstile />
   <p class="komunikat-blad t-maly" role="alert" data-blad-wysylki hidden>
     Nie udało się wysłać. Twoje dane zostały w formularzu. Spróbuj ponownie albo napisz na <a href={`mailto:${firma.email}`}>{firma.email}</a>.
   </p>
@@ -45,7 +49,7 @@ const firma = (await getEntry('firma', 'firma'))!.data;
     <svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
   </div>
   <H class="t-h3" tabindex="-1" data-sukces-naglowek>Wiadomość dotarła</H>
-  <p class="t-tresc">Odezwiemy się w ciągu 24 godzin. Potwierdzenie wysłaliśmy na adres <strong data-sukces-email></strong>. Jeśli go nie widzisz, sprawdź folder spam.</p>
+  <p class="t-tresc">Odezwiemy się {TERMIN_ODPOWIEDZI}. Potwierdzenie wysłaliśmy na adres <strong data-sukces-email></strong>. Jeśli go nie widzisz, sprawdź folder spam.</p>
   <ol class="t-tresc co-dalej">
     <li>Czytamy Twój opis i odpisujemy z pytaniami albo propozycją rozmowy.</li>
     <li>Po rozmowie dostajesz zakres i wycenę na piśmie, zanim cokolwiek zaczniemy.</li>
