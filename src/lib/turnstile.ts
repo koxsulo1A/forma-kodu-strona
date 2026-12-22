@@ -2,7 +2,7 @@
 //   PUBLIC_TURNSTILE_SITE_KEY  jawny, zmienna budowania (Workers & Pages → Settings → Build → Build variables and secrets)
 //   TURNSTILE_SECRET_KEY       tajny, sekret Workera (Settings → Variables and Secrets)
 // Bez kluczy albo z jednym z nich formularze działają jak dotąd. [Oficjalne] developers.cloudflare.com/turnstile
-export const KLUCZ_STRONY: string = import.meta.env?.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+export const KLUCZ_STRONY: string = import.meta.env?.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''; // trim: spacja wklejona z kluczem w Cloudflare psuła wszystkie formularze (22.12)
 export const POLE_TOKENU = 'cf-turnstile-response';
 
 /**

@@ -70,10 +70,11 @@ export async function obsluz(request: Request, przetworz: Przetworz, sukces: str
   if (bledy.length) return odpowiedz(400, { ok: false, pola: bledy }, 'Sprawdź formularz', 'Brakuje danych albo mają zły format. Wróć i popraw pola formularza.');
 
   const sekrety = env as unknown as Record<string, string | undefined>;
-  if (kluczStrony && sekrety.TURNSTILE_SECRET_KEY && !(await sprawdzTurnstile(sekrety.TURNSTILE_SECRET_KEY, pole(fd, POLE_TOKENU, 2048), request.headers.get('cf-connecting-ip'))))
+  const sekretTurnstile = sekrety.TURNSTILE_SECRET_KEY?.trim();
+  if (kluczStrony && sekretTurnstile && !(await sprawdzTurnstile(sekretTurnstile, pole(fd, POLE_TOKENU, 2048), request.headers.get('cf-connecting-ip'))))
     return odpowiedz(403, { ok: false, powod: 'turnstile' }, 'Nie wysłano', `Nie udało się potwierdzić, że formularz wysyła człowiek. Włącz JavaScript i spróbuj ponownie albo napisz do nas: ${EMAIL_FIRMY}.`);
 
-  const klucz = sekrety.BREVO_API_KEY;
+  const klucz = sekrety.BREVO_API_KEY?.trim();
   if (!klucz) {
     console.error('Formularz: brak sekretu BREVO_API_KEY');
     return odpowiedz(503, { ok: false }, 'Chwilowa przerwa', `Formularz jeszcze nie działa. Napisz do nas: ${EMAIL_FIRMY}.`);

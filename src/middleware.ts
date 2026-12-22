@@ -19,7 +19,7 @@ export const NAGLOWKI = {
 
 // Opcjonalnie: panel pod osobnym adresem (np. panel.formakodu.pl), żeby skrypty strony publicznej nie miały dostępu do jego ciasteczek.
 // Zmienna budowania PUBLIC_PANEL_HOST; pusta = panel działa pod /keystatic na tej samej domenie.
-const HOST_PANELU: string = import.meta.env?.PUBLIC_PANEL_HOST ?? '';
+const HOST_PANELU: string = import.meta.env?.PUBLIC_PANEL_HOST?.trim() ?? '';
 const sciezkaPanelu = (p: string) => /^\/(api\/)?keystatic(\/|$)/.test(p);
 
 export const onRequest = defineMiddleware(async (context, next) => {
