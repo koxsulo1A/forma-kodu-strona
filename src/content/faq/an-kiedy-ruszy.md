@@ -1,6 +1,7 @@
 ---
 pytanie: "Kiedy usługa ruszy i ile będzie kosztować?"
 strony: ["analiza-seo-geo"]
+tylko_wkrotce: "analiza_seo_geo"
 kolejnosc: 6
 aktualizacja: "{{data_publikacji}}"
 ---

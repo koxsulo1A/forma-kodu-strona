@@ -347,7 +347,7 @@ export const strony = {
     s1_hero: seg('S1 Hero (H1 z ceną, lead, dwa przyciski, tagi, makieta karty produktu)', {
       h1_przed: t('H1 przed ceną', 40, true),
       cena: cenaRel('Cena w H1 (z cennika)'),
-      h1_po: t('H1 po cenie (np. „netto”)', 20),
+      h1_po: t('H1 po cenie (zwykle puste)', 20),
       lead: a('Lead', 220, true),
       cta_1: t('Przycisk główny', 24, true),
       cta_2: t('Przycisk drugi (kotwica do pakietów)', 24),

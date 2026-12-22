@@ -2,7 +2,6 @@
   "nazwa": "Automatyzacja wielu procesów",
   "kwota_od": 1000,
   "waluta": "PLN",
-  "netto": true,
   "okres": "jednorazowo",
   "nasza_cena": true,
   "zrodlo": "Cennik Forma Kodu, decyzja Kacpra 25.11.2026 („od 1k”)",

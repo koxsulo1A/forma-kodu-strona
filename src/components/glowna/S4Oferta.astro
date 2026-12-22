@@ -5,7 +5,7 @@
 // Telefon: każdy rząd jako karta swipe ze wskaźnikiem od 01 (makieta 375 / S4).
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 import OcenaMala from '../opinie/OcenaMala.astro';
-import { wkrotcePoNazwie, bezZdaniaNiedostepna } from '../../lib/statusy.mjs';
+import { sterowana, wkrotcePoNazwie, bezZdaniaNiedostepna } from '../../lib/statusy.mjs';
 interface Props { t: any }
 const { t } = Astro.props;
 const u = t.uslugi;
@@ -14,7 +14,7 @@ const zdjecia = ['glowna-s6-strony', 'glowna-s6-wordpress', 'glowna-s6-naprawa',
 const wszystkie = [
   kafel(u[0], 'zielen', true), kafel(u[1], 'niebieski'),
   kafel(u[2], 'bialy'), kafel(u[3], 'bialy'), kafel(u[4], 'bialy'), kafel(u[5], 'bialy'),
-  kafel(u[6], 'fiolet', true), kafel(u[7], wkrotcePoNazwie(u[7]?.nazwa) ? 'wkrotce' : 'niebieski'),
+  kafel(u[6], 'fiolet', true), kafel(u[7], (sterowana(u[7]?.nazwa) ? wkrotcePoNazwie(u[7].nazwa) : u[7]?.status === 'wkrótce') ? 'wkrotce' : 'niebieski'),
 ].map((x, i) => ({ ...x, zdjecie: zdjecia[i] })).filter((x) => x.nazwa);
 // Ostatni kafel (Analiza SEO/GEO): status z panelu „Statusy usług”. „Dostępna” = zwykły kafel i opis bez zdania „Usługa jeszcze niedostępna.”.
 const seo = wszystkie.find((x) => x.styl !== 'bialy' && x.nazwa === 'Analiza SEO/GEO');

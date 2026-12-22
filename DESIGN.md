@@ -271,7 +271,7 @@ Okno przeglądarki (Safari) z klikalnym terminem i „Zarezerwuj”, czat z goto
 
 ### Do
 - Zaczynaj segment od pytania o problem klienta, mów „my”.
-- Pokazuj ceny w Martian Mono i zawsze „od”, netto, z kolekcji cen.
+- Pokazuj ceny w Martian Mono i zawsze „od”, bez dopisków „netto” i „VAT”, z kolekcji cen.
 - Każdą animację podaj w czterech momentach (start, w trakcie, w trakcie, efekt) i zapewnij wersję bez ruchu.
 - Dawaj fokus widoczny na każdym elemencie interaktywnym i cel dotykowy min. 44 px.
 - Sprawdzaj kontrast tekstu (min. 4,5:1) i układ na 375 oraz 1440 px. Tekst na kolorowym bloku ma kontrast jak biały na granacie lub fiolecie.

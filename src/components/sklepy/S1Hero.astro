@@ -9,7 +9,7 @@ import kubek from '../../assets/zdjecia/sklepy-s1-kubek.webp';
 // Zdjęcie produktu w karcie (36 S1 „ŻYWA STRONA”, Kacper 03.12): zielony kubek ceramiczny, bez rozmycia.
 interface Props { t: any }
 const { t } = Astro.props;
-const kwota = cenaTekst(cena(t.cena)).replace(/ netto.*$/, '');
+const kwota = cenaTekst(cena(t.cena));
 const uwaga = rt(t.uwaga);
 ---
 <section class="s1 baza segment" id="start" data-segment="S1 Hero" aria-labelledby="s1-h">

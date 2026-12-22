@@ -6,7 +6,7 @@ import { cena, cenaTekst } from '../../lib/ceny.mjs';
 import { sterowana, wkrotcePoNazwie } from '../../lib/statusy.mjs';
 interface Props { t: any }
 const { t } = Astro.props;
-const kwotaBez = (slug: string) => cenaTekst(cena(slug)).replace(/ netto.*$/, '');
+const kwotaBez = (slug: string) => cenaTekst(cena(slug));
 const grupy = t.grupy.map((g: any) => ({
   ...g,
   pozycje: g.pozycje.map((p: any) => {

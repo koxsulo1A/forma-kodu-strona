@@ -90,6 +90,7 @@ const faq = defineCollection({
     pytanie: z.string().max(90),
     strony: z.array(z.enum(['glowna', 'strony-internetowe', 'automatyzacje', 'analiza-seo-geo', 'realizacje', 'pilotaze'])).min(1),
     kolejnosc: z.number().int().default(0),
+    tylko_wkrotce: z.enum(['', 'analiza_seo_geo', 'automatyczny_recepcjonista', 'automatyzacja_wielu_procesow']).optional(),
     aktualizacja: data,
   }),
   // Treść odpowiedzi = ciało pliku .md (rt, limit 500 znaków sprawdza skrypt sprawdz-seo).
@@ -156,7 +157,6 @@ const ceny = defineCollection({
     kwota_od: z.number().nullable(),
     kwota_do: z.number().nullable().optional(),
     waluta: z.literal('PLN'),
-    netto: z.boolean(),
     okres: z.enum(['jednorazowo', 'miesięcznie', 'rocznie']),
     nasza_cena: z.boolean(), // false = „przykład z rynku”, nie trafia do JSON-LD Offer
     zrodlo: z.string().min(1), // walidacja nr 1

@@ -5,8 +5,8 @@
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 interface Props { t: any; wkrotce?: boolean }
 const { t, wkrotce = true } = Astro.props;
-// Plakietka „wkrótce” znika, gdy usługa jest „dostępna” (panel „Statusy usług”); „metoda planowana” zostaje (nowa treść byłaby wymyślona).
-const plakietki: string[] = t.plakietki.filter((p: string) => wkrotce || !/^wkrótce$/i.test(p.trim()));
+// Plakietki „wkrótce” i „metoda planowana” znikają, gdy usługa jest „dostępna” (panel „Statusy usług”).
+const plakietki: string[] = t.plakietki.filter((p: string) => wkrotce || !/^(wkrótce|metoda planowana)$/i.test(p.trim()));
 ---
 <section class="s7 baza segment" id="raport" data-segment="S7 Od pomiaru do kroku" aria-labelledby="s7-h">
   <div class="kontener s7-wnetrze">

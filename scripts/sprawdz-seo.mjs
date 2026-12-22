@@ -68,7 +68,8 @@ for (const f of pliki) {
     } catch (e) { blad(`JSON-LD nie jest poprawnym JSON: ${e.message}`); }
   }
 
-  for (const m of h.matchAll(/<img\b[^>]*>/gi)) if (!/\salt(=|[\s>])/i.test(m[0])) // samo „alt” (bez wartości) = alt="" po minifikacji Astro: obraz dekoracyjny blad(`obraz bez alt: ${m[0].slice(0, 80)}`);
+  for (const m of h.matchAll(/<img\b[^>]*>/gi)) if (!/\salt(=|[\s>])/i.test(m[0])) // samo „alt” (bez wartości) = alt="" po minifikacji Astro: obraz dekoracyjny
+    blad(`obraz bez alt: ${m[0].slice(0, 80)}`);
   for (const m of h.matchAll(/<input\b(?![^>]*type=["'](?:hidden|submit|button)["'])[^>]*>/gi)) {
     const id = m[0].match(/\sid=["']([^"']+)["']/)?.[1];
     if (!id || !new RegExp(`<label[^>]*for=["']${id}["']`).test(h)) if (!/aria-label/.test(m[0])) blad(`pole formularza bez etykiety: ${m[0].slice(0, 80)}`);
@@ -116,6 +117,18 @@ for (const [skad, href] of linki) {
   zgloszone.add(klucz);
   if (!istniejace.has(bezUkosnika) && !plikIstnieje(a)) bledy.push(`martwy link wewnętrzny na ${skad}: ${href}`);
   else if (a !== bezUkosnika && istniejace.has(bezUkosnika)) ostrzezenia.push(`link z ukośnikiem na końcu na ${skad}: ${href} (przekierowanie; użyj ${bezUkosnika})`);
+}
+
+// Decyzje Kacpra 17.12: ceny bez „netto/brutto/VAT”; usługa „dostępna” w „Statusy usług” nie może mieć tekstów „w przygotowaniu”.
+const statusy = existsSync('src/content/ustawienia/statusy-uslug.json') ? JSON.parse(readFileSync('src/content/ustawienia/statusy-uslug.json', 'utf8')) : {};
+for (const f of [...pliki, join(root, 'llms.txt')].filter((p) => existsSync(p))) {
+  const h = readFileSync(f, 'utf8');
+  const slowo = h.match(/(?<!\p{L})(netto|brutto|VAT)(?!\p{L})/u)?.[0];
+  if (slowo) bledy.push(`${f}: „${slowo}” przy cenach (decyzja 17.12: same kwoty „od”)`);
+  if (statusy.analiza_seo_geo === 'dostępna' && (/analiza-seo-geo/.test(f) || f.endsWith('llms.txt'))) {
+    const sprzeczne = h.match(/w przygotowaniu|metoda planowana|jeszcze niedostępna/i)?.[0];
+    if (sprzeczne) bledy.push(`${f}: Analiza SEO/GEO jest „dostępna”, a tekst mówi „${sprzeczne}”`);
+  }
 }
 
 for (const plik of ['robots.txt', 'llms.txt', 'sitemap-index.xml']) if (!existsSync(join(root, plik))) bledy.push(`brak ${plik} w ${root}`);

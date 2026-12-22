@@ -1,6 +1,6 @@
 ---
 // 30 S1 Hero (wariant D): pytanie klienta i przycisk do zakresu; po prawej oś stanu „Teraz → Potem → Wynik” (rysuje się przy wejściu: [data-odslon]).
-// Pod hero pasek z informacją, że usługa jest w przygotowaniu.
+// Pod hero pasek z informacją, że usługa jest w przygotowaniu (znika, gdy usługa jest „dostępna”).
 // Tło po prawej (30 S1 „ŻYWA STRONA”, Kacper 03.12): raport błędów strony, wygaszenie w lewo i w dół, tylko od 1024 px.
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 import OcenaMala from '../opinie/OcenaMala.astro';
@@ -25,7 +25,7 @@ const { t, wkrotce = true } = Astro.props;
       ))}
     </ol>
   </div>
-  {t.notka && <div class="kontener"><p class="notka t-maly">{t.notka}</p></div>}
+  {wkrotce && t.notka && <div class="kontener"><p class="notka t-maly">{t.notka}</p></div>}
 </section>
 
 <style>

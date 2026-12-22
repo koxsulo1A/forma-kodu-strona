@@ -3,12 +3,13 @@
 // Pytania i odpowiedzi z kolekcji FAQ (pole „strony” zawiera tę stronę, kolejność z pola „kolejność”). Ceny w odpowiedziach: znaczniki {{cena:…}}.
 // Bez JS wszystkie odpowiedzi są widoczne. Telefon: jedna kolumna (lista pytań to treść informacyjna, bez swipe).
 import { getCollection, render } from 'astro:content';
+import { faqAktualne } from '../../lib/statusy.mjs';
 import Ikona from '../wspolne/Ikona.astro';
 type Strona = 'glowna' | 'strony-internetowe' | 'automatyzacje' | 'analiza-seo-geo' | 'realizacje' | 'pilotaze';
 // uklad="lista" (29 S9 wariant A): wszystkie odpowiedzi widoczne, bez akordeonu.
 interface Props { strona: Strona; naglowek: string; nr: string; lead?: string; uklad?: 'akordeon' | 'lista' }
 const { strona, naglowek, nr, lead, uklad = 'akordeon' } = Astro.props;
-const faq = (await getCollection('faq', (f) => f.data.strony.includes(strona))).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const faq = (await getCollection('faq', (f) => f.data.strony.includes(strona) && faqAktualne(f.data))).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const pytania = await Promise.all(faq.map(async (f) => ({ id: f.id, pytanie: f.data.pytanie, Tresc: (await render(f)).Content })));
 const pol = Math.ceil(pytania.length / 2);
 const kolumny = [pytania.slice(0, pol), pytania.slice(pol)].filter((k) => k.length);

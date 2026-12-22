@@ -4,7 +4,7 @@ import { cena, cenaTekst } from '../../lib/ceny.mjs';
 import OcenaMala from '../opinie/OcenaMala.astro';
 interface Props { t: any }
 const { t } = Astro.props;
-const kwoty = t.kwoty.map((k: any) => ({ nazwa: k.nazwa, kwota: cenaTekst(cena(k.cena)).replace(/ netto.*$/, '') }));
+const kwoty = t.kwoty.map((k: any) => ({ nazwa: k.nazwa, kwota: cenaTekst(cena(k.cena)) }));
 ---
 <section class="s1 baza segment" id="start" data-segment="S1 Hero" aria-labelledby="s1-h">
   <div class="kontener s1-wnetrze">

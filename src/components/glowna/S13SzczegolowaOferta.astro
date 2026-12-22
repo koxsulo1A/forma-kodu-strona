@@ -4,8 +4,20 @@
 // Bez JS pasek zakładek jest ukryty, a wszystkie panele widać jeden pod drugim (każdy z własnym nagłówkiem).
 // Ceny z jednego cennika; makieta: „Przykład z rynku”, kod: „Cena Forma Kodu” (nasza_cena: true).
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
-interface Props { t: any }
-const { t } = Astro.props;
+import { odmien } from '../../lib/odmiana';
+import { dostepna } from '../../lib/statusy.mjs';
+// seoOpis: opis Analizy SEO/GEO z kafla S4 (bez zdania „Usługa jeszcze niedostępna.”), używany po starcie usługi.
+interface Props { t: any; seoOpis?: string }
+const { t, seoOpis } = Astro.props;
+// Status z panelu „Statusy usług”: po starcie Analiza SEO/GEO przechodzi z „Wkrótce” do grupy „Po starcie i przy zmianach”.
+const SEO = 'Analiza SEO/GEO';
+const seo = dostepna('analiza_seo_geo') && t.zakladki.flatMap((z: any) => z.uslugi).find((u: any) => u.nazwa === SEO);
+const zakladki = !seo ? t.zakladki : t.zakladki.map((z: any, i: number) => {
+  const uslugi = z.uslugi.filter((u: any) => u !== seo);
+  if (i !== 1) return { ...z, uslugi };
+  uslugi.push({ ...seo, opis: seoOpis || seo.opis, ograniczenie: seoOpis ? '' : seo.ograniczenie, status: 'wycena po rozmowie' });
+  return { ...z, uslugi, podpis: z.podpis.replace(/^\d+ usług\p{L}*$/u, `${uslugi.length} ${odmien(uslugi.length, ['usługa', 'usługi', 'usług'])}`) };
+}).filter((z: any) => z.uslugi.length);
 const ceny = (u: any) => {
   const lista = (u.ceny ?? []).filter((c: any) => c.cena).map((c: any) => ({ c: cena(c.cena), za: c.za }));
   if (!lista.length) return { etykieta: 'Cena', tekst: u.status || 'wycena po rozmowie' };
@@ -22,7 +34,7 @@ const ceny = (u: any) => {
     </header>
     <div class="przelacznik-cta">
       <div class="zakladki" role="tablist" aria-label="Grupy usług" hidden>
-        {t.zakladki.map((z: any, i: number) => (
+        {zakladki.map((z: any, i: number) => (
           <button type="button" role="tab" id={`s13-z-${i}`} aria-controls={`s13-panel-${i}`} aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1}>
             <span class="t-przycisk">{z.etykieta}</span><span class="t-etykieta podpis">{z.podpis}</span>
           </button>
@@ -30,7 +42,7 @@ const ceny = (u: any) => {
       </div>
       <p class="cta"><span class="t-tresc naglowkowy">{t.cta_tekst}</span><a class="przycisk przycisk--glowny" href="/kontakt" data-otworz-sheet="sheet-projekt" aria-haspopup="dialog">{t.cta}</a></p>
     </div>
-    {t.zakladki.map((z: any, i: number) => {
+    {zakladki.map((z: any, i: number) => {
       const [glowna, ...reszta] = z.uslugi;
       const cg = glowna ? ceny(glowna) : null;
       return (

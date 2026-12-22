@@ -8,7 +8,7 @@
 // Komponenty z relacją do cennika: cenaTekst(cena(slug)).
 import { readFileSync, readdirSync } from 'node:fs';
 
-/** @typedef {{ nazwa: string; kwota_od?: number; kwota_do?: number; netto: boolean; okres: string; nasza_cena: boolean }} Cena */
+/** @typedef {{ nazwa: string; kwota_od?: number; kwota_do?: number; okres: string; nasza_cena: boolean }} Cena */
 
 const KATALOG = 'src/content/ceny';
 /** @returns {Record<string, Cena>} */
