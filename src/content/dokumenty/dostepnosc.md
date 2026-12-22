@@ -1,6 +1,6 @@
 ---
 tytul: "Dostępność"
-wersja: "1.0"
+wersja: "1.1"
 obowiazuje_od: "{{data_publikacji}}"
 data_przegladu: "{{data_publikacji}}"
 zatwierdzone_przez_prawnika: false
@@ -27,7 +27,8 @@ ustawy z 4 kwietnia 2019 r., która dotyczy podmiotów publicznych.
 - Animacje wyłączają się przy systemowym ustawieniu „ogranicz ruch”.
 - Link „Przejdź do treści” na początku każdej strony.
 - Ciemny i jasny motyw do wyboru.
-- Formularze działają także bez JavaScriptu, a błędy są opisane tekstem przy polu.
+- Błędy w formularzach są opisane tekstem przy polu.
+- Test Turnstile, którym chronimy formularze przed botami, nie wymaga przepisywania znaków ani wybierania obrazków. Jeśli nie możesz wysłać formularza, napisz na {{email}}.
 
 ## Znane ograniczenia
 Znamy kilka niedoskonałości. Wymieniamy je tutaj, nawet jeśli nie wszystkie od razu poprawimy.
@@ -36,7 +37,7 @@ Znamy kilka niedoskonałości. Wymieniamy je tutaj, nawet jeśli nie wszystkie o
 - **Na telefonie** przycisk ustawień dostępności może zasłonić fragment treści albo przycisku, a okienko cookies zakrywa ten przycisk, dopóki go nie zamkniesz. Problem wykryliśmy w testach z 26 listopada i 1 grudnia 2026 r.
 - **Część małych celów dotyku** (m.in. linki do źródeł, linki w stopce, terminy w ilustracjach) może mieć mniej niż 44 px wysokości. Część takich miejsc już poprawiliśmy, ale nie sprawdziliśmy jeszcze wszystkich.
 
-Test z czytnikiem ekranu (NVDA, VoiceOver) i na telefonie nie wykazał innych problemów niż wymienione wyżej. Powtórzymy go po publikacji strony i zaktualizujemy tę listę. Jeśli trafisz na inną barierę, daj znać, a poprawimy ją jak najszybciej.
+Przetestowaliśmy stronę z czytnikiem ekranu (NVDA, VoiceOver), na telefonie i z obsługą touchpadem. Testy nie wykazały innych problemów niż wymienione wyżej. Powtórzymy je po publikacji strony i zaktualizujemy tę listę. Jeśli trafisz na inną barierę, daj znać, a poprawimy ją jak najszybciej.
 
 ## Skróty klawiszowe
 Strona nie używa własnych skrótów klawiszowych. Zakładki obsługują standardowo strzałki, Home i End, a klawisz Escape zamyka otwarte menu i okna.

@@ -1,6 +1,6 @@
 ---
 tytul: "Polityka prywatności"
-wersja: "1.4"
+wersja: "1.5"
 obowiazuje_od: "{{data_publikacji}}"
 data_przegladu: "{{data_publikacji}}"
 zatwierdzone_przez_prawnika: false
@@ -24,11 +24,12 @@ Nie wyznaczyliśmy inspektora ochrony danych (IOD).
 | Możliwe roszczenia | dane z korespondencji i umowy | ustalenie, dochodzenie i obrona roszczeń | art. 6 ust. 1 lit. f RODO (nasz interes: ochrona praw) | do przedawnienia roszczeń |
 | Odwiedzasz stronę | adres IP, data, typ przeglądarki w logach serwera | bezpieczeństwo i diagnostyka | art. 6 ust. 1 lit. f RODO (nasz interes: bezpieczna strona) | do 3 dni (logi Cloudflare Workers, plan bezpłatny) |
 | Zgadzasz się na analitykę w okienku cookies | identyfikator cookies, odwiedzone podstrony, przybliżona lokalizacja (kraj, miasto), typ urządzenia i przeglądarki, źródło wejścia | statystyki odwiedzin, żeby poprawiać stronę | art. 6 ust. 1 lit. a RODO (zgoda) i art. 399 Prawa komunikacji elektronicznej | 2 miesiące w Google Analytics (ustawienie domyślne); cookies do 2 lat albo do wycofania zgody |
+| Wypełniasz formularz chroniony testem Turnstile (Cloudflare) | adres IP, dane techniczne przeglądarki i połączenia (m.in. nagłówek User-Agent i odcisk TLS, czyli techniczne cechy szyfrowanego połączenia), adres naszej strony; Turnstile nie odczytuje treści wpisanej w formularz | sprawdzenie, czy formularz wysyła człowiek, a nie bot | art. 6 ust. 1 lit. f RODO (nasz interes: ochrona formularzy przed spamem i nadużyciami) | my nie zapisujemy danych z testu ani jego wyniku; Cloudflare przechowuje je według własnych zasad (§3) |
 | Na stronie wystąpi błąd | adres podstrony bez parametrów, opis błędu, typ i wersja przeglądarki i systemu; adres IP służy tylko do przesłania zgłoszenia i nie jest zapisywany | znalezienie i naprawa błędów strony | art. 6 ust. 1 lit. f RODO (nasz interes: działająca strona) | 30 dni (Sentry, plan bezpłatny) |
 | Zgodzisz się, żebyśmy pokazali Twoją opinię | imię albo podpis z serwisu, treść i ocena opinii, data, serwis (Google lub Trustpilot) | pokazanie opinii klientów na stronie | art. 6 ust. 1 lit. a RODO (zgoda) | do wycofania zgody; opinię usuniemy ze strony po wiadomości na {{email}} |
 
 ## 3. Komu przekazujemy dane
-- Cloudflare, Inc., USA: hosting strony, odbiór formularzy i ochrona przed atakami{{#turnstile}}; w formularzach także test Turnstile, który na podstawie adresu IP i danych technicznych przeglądarki sprawdza, czy formularz wysyła człowiek{{/turnstile}};
+- Cloudflare, Inc., USA: hosting strony, odbiór formularzy, ochrona przed atakami i test Turnstile w formularzach (sprawdza, czy formularz wysyła człowiek);
 - Brevo SAS, Francja: przekazanie zgłoszeń z formularzy na naszą skrzynkę e-mail, automatyczne potwierdzenie przyjęcia zgłoszenia, lista „Powiadom mnie” i wysyłka wiadomości o starcie usługi;
 - Apple Distribution International Ltd., Irlandia (iCloud+): skrzynka e-mail {{email}}, na którą trafiają zgłoszenia z formularzy;
 - Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlandia: Google Analytics 4, tylko jeśli zgodzisz się na analitykę;
@@ -36,13 +37,15 @@ Nie wyznaczyliśmy inspektora ochrony danych (IOD).
 
 Opinie klientów wpisujemy na stronę sami, za zgodą autorów. Strona nie ładuje widżetów Google ani Trustpilot i nie przekazuje im Twoich danych.
 
-Podmioty te działają na podstawie umów powierzenia. Danych nie sprzedajemy.
+Dane z testu Turnstile Cloudflare przetwarza w naszym imieniu, żeby wykryć boty. Do ulepszania samego Turnstile używa ich jako odrębny administrator, na podstawie własnego prawnie uzasadnionego interesu. Szczegóły: [zasady prywatności Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/).
+
+Poza tym wyjątkiem podmioty te działają na podstawie umów powierzenia. Danych nie sprzedajemy.
 
 ## 4. Przekazywanie poza Europejski Obszar Gospodarczy
 Jeśli zgodzisz się na analitykę, dane z Google Analytics mogą trafić do Google LLC w USA.
 Podstawa: decyzja Komisji Europejskiej o adekwatności ochrony dla firm z listy
 EU-US Data Privacy Framework (Google LLC jest na tej liście) oraz standardowe klauzule umowne Google.
-Cloudflare, Inc. (USA) obsługuje ruch na stronie i formularze na tej samej podstawie: lista EU-US Data Privacy Framework i standardowe klauzule umowne.
+Cloudflare, Inc. (USA) obsługuje ruch na stronie, formularze i test Turnstile na tej samej podstawie: lista EU-US Data Privacy Framework i standardowe klauzule umowne.
 Functional Software, Inc. (Sentry, USA) przechowuje zgłoszenia błędów w regionie UE, ale jako firma z USA może mieć do nich dostęp; podstawa: lista EU-US Data Privacy Framework (Functional Software, Inc. jest na tej liście) i standardowe klauzule umowne.
 Kopię zabezpieczeń dostaniesz, pisząc na {{email}}.
 
@@ -61,7 +64,9 @@ Nie, ale bez imienia, adresu e-mail i telefonu formularz kontaktowy ani zgłosze
 Do zapisu na „Powiadom mnie” wystarczy adres e-mail.
 
 ## 7. Decyzje automatyczne
-Nie podejmujemy decyzji w sposób zautomatyzowany. Google Analytics tworzy zbiorcze
+Nie podejmujemy wobec Ciebie decyzji, które wywołują skutki prawne albo podobnie istotne, w sposób zautomatyzowany.
+Test Turnstile może automatycznie zatrzymać wysłanie formularza, jeśli uzna je za ruch bota. Wtedy napisz na {{email}}, a odpowiemy tak samo jak na formularz.
+Google Analytics tworzy zbiorcze
 statystyki; nie łączymy ich z danymi z formularzy i nie używamy do reklam.
 
 ## 8. Cookies i pamięć przeglądarki
@@ -69,6 +74,7 @@ Przy pierwszej wizycie pytamy w okienku, czy zgadzasz się na analitykę.
 Do czasu zgody strona nie ładuje żadnego kodu Google. Opinie klientów są częścią strony i nie ładują kodu ani cookies z zewnętrznych serwisów.
 Zgłaszanie błędów (Sentry) nie zapisuje cookies ani niczego w pamięci przeglądarki. Przyciski „Akceptuję” i „Odrzucam”
 są tak samo dostępne, a wybór zmienisz w każdej chwili przyciskiem „Ustawienia cookies” na dole strony.
+Skrypt Turnstile ładuje się z serwera Cloudflare dopiero wtedy, gdy zaczniesz wypełniać chroniony formularz. Służy tylko do ochrony formularza, dlatego nie pytamy o niego w okienku. Nie używamy funkcji Turnstile, która zapisuje cookie potwierdzające przejście testu.
 Fonty wczytujemy z naszego serwera.
 
 | Nazwa | Kto zapisuje | Po co | Jak długo | Czy pytamy o zgodę |
@@ -90,6 +96,7 @@ Wersja 1.1: dodano Google Analytics, okienko zgód i zasady usługi „Powiadom 
 Wersja 1.2: dodano widżety opinii Trustpilot i Google (kategoria „treści zewnętrzne”).
 Wersja 1.3: widżety opinii zastąpione opiniami wpisywanymi przez nas za zgodą autorów; dodano zgłaszanie błędów (Sentry); uzupełniono dane administratora (działalność nierejestrowana).
 Wersja 1.4: §2 uzupełniony o pola zgłoszenia do pilotażu, §6 zgodny z polami wymaganymi.
+Wersja 1.5: dodano test Turnstile, który chroni formularze przed botami (§2, §3, §4, §7 i §8).
 
 ## 10. Zasady usługi „Powiadom mnie” (regulamin)
 1. Usługodawca: administrator z §1.

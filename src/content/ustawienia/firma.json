@@ -39,7 +39,7 @@
   },
   "dostepnosc": {
     "osoba_kontaktowa": "Kacper Przychodzień",
-    "metoda_oceny": "samoocena: obsługa wyłącznie klawiaturą, automatyczny test axe, powiększenie tekstu do 200%, szerokość ekranu 320 px oraz test z czytnikiem ekranu (NVDA, VoiceOver) i na telefonie",
+    "metoda_oceny": "samoocena: obsługa wyłącznie klawiaturą, automatyczny test axe, powiększenie tekstu do 200%, szerokość ekranu 320 px oraz test z czytnikiem ekranu (NVDA, VoiceOver), na telefonie i z obsługą touchpadem",
     "czas_odpowiedzi_dni": "24 godzin"
   },
   "przetwarzanie": {
