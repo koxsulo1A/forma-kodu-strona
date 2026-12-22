@@ -259,7 +259,7 @@
     "naglowek": "Opisz swój sklep",
     "kroki_naglowek": "Co stanie się po wysłaniu:",
     "kroki": [
-      "Odpowiadamy e-mailem w ciągu 24 godzin.",
+      "Odpowiadamy e-mailem {{termin_odpowiedzi}}.",
       "Umawiamy krótką rozmowę i spis produktów.",
       "Dostajesz zakres i cenę na piśmie. Decydujesz bez presji."
     ],

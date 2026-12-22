@@ -1,11 +1,11 @@
-// Wspólna obsługa formularzy po stronie serwera (Worker Cloudflare): te same zasady co w przeglądarce (strona.ts, sekcja 6).
+// Wspólna obsługa formularzy po stronie serwera (Worker Cloudflare): te same zasady co w przeglądarce (src/lib/walidacja.ts).
 // Przeglądarka z JS wysyła nagłówek Accept: application/json i dostaje JSON. Bez JS formularz wysyła się zwykle
 // i dostaje prostą stronę z podziękowaniem albo błędem.
 import { env } from 'cloudflare:workers';
 import { BladWysylki } from './wysylka';
+import { EMAIL_FIRMY } from './kontakt';
+import { KLUCZ_STRONY, POLE_TOKENU, sprawdzTurnstile } from './turnstile';
 
-export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-export const telefonOk = (v: string) => /^[+0-9 ()-]{9,20}$/.test(v) && v.replace(/\D/g, '').length >= 9;
 const MAKS_BAJTOW = 20_000;
 
 export const pole = (fd: FormData, nazwa: string, maks: number) => {
@@ -22,9 +22,29 @@ const strona = (tytul: string, tresc: string, status: number) =>
     { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } },
   );
 
-type Przetworz = (fd: FormData) => { bledy: string[]; wyslij: (klucz: string) => Promise<void> };
+// wyslij może zwrócić własny komunikat sukcesu (np. „kliknij link w mailu”); wtedy zastępuje on domyślny.
+type Przetworz = (fd: FormData) => { bledy: string[]; wyslij: (klucz: string) => Promise<string | void> };
 
-export async function obsluz(request: Request, przetworz: Przetworz, sukces: string): Promise<Response> {
+/** Treść żądania z limitem liczonym z faktycznie odebranych bajtów (nagłówek content-length można pominąć). null = za duża. */
+async function trescZLimitem(request: Request, maks: number): Promise<Uint8Array<ArrayBuffer> | null> {
+  if (Number(request.headers.get('content-length') ?? 0) > maks) return null;
+  const czytnik = request.body?.getReader();
+  const czesci: Uint8Array[] = [];
+  let razem = 0;
+  while (czytnik) {
+    const { done, value } = await czytnik.read();
+    if (done) break;
+    razem += value.byteLength;
+    if (razem > maks) { await czytnik.cancel(); return null; }
+    czesci.push(value);
+  }
+  const calosc = new Uint8Array(razem);
+  let poz = 0;
+  for (const c of czesci) { calosc.set(c, poz); poz += c.byteLength; }
+  return calosc;
+}
+
+export async function obsluz(request: Request, przetworz: Przetworz, sukces: string, kluczStrony = KLUCZ_STRONY): Promise<Response> {
   const json = (request.headers.get('accept') ?? '').includes('application/json');
   const odpowiedz = (status: number, dane: Record<string, unknown>, tytul: string, tresc: string) =>
     json
@@ -34,10 +54,14 @@ export async function obsluz(request: Request, przetworz: Przetworz, sukces: str
   // Formularz wysyła się tylko z naszej strony (ochrona przed wysyłką z obcych witryn).
   const zrodlo = request.headers.get('origin');
   if (zrodlo && zrodlo !== new URL(request.url).origin) return odpowiedz(403, { ok: false }, 'Nie wysłano', 'Formularz można wysłać tylko z naszej strony.');
-  if (Number(request.headers.get('content-length') ?? 0) > MAKS_BAJTOW) return odpowiedz(413, { ok: false }, 'Za długa wiadomość', 'Skróć opis i spróbuj ponownie.');
+  const zaDuza = () => odpowiedz(413, { ok: false }, 'Za długa wiadomość', 'Skróć opis i spróbuj ponownie.');
 
   let fd: FormData;
-  try { fd = await request.formData(); } catch { return odpowiedz(400, { ok: false }, 'Nie wysłano', 'Formularz dotarł niekompletny. Spróbuj ponownie.'); }
+  try {
+    const tresc = await trescZLimitem(request, MAKS_BAJTOW);
+    if (!tresc) return zaDuza();
+    fd = await new Response(tresc, { headers: { 'content-type': request.headers.get('content-type') ?? '' } }).formData();
+  } catch { return odpowiedz(400, { ok: false }, 'Nie wysłano', 'Formularz dotarł niekompletny. Spróbuj ponownie.'); }
 
   // Ukryte pole wypełniają tylko boty: udajemy sukces i nic nie wysyłamy.
   if (pole(fd, 'strona_www', 200)) return odpowiedz(200, { ok: true }, 'Dziękujemy', sukces);
@@ -45,18 +69,23 @@ export async function obsluz(request: Request, przetworz: Przetworz, sukces: str
   const { bledy, wyslij } = przetworz(fd);
   if (bledy.length) return odpowiedz(400, { ok: false, pola: bledy }, 'Sprawdź formularz', 'Brakuje danych albo mają zły format. Wróć i popraw pola formularza.');
 
-  const klucz = (env as Record<string, string | undefined>).BREVO_API_KEY;
+  const sekrety = env as unknown as Record<string, string | undefined>;
+  if (kluczStrony && sekrety.TURNSTILE_SECRET_KEY && !(await sprawdzTurnstile(sekrety.TURNSTILE_SECRET_KEY, pole(fd, POLE_TOKENU, 2048), request.headers.get('cf-connecting-ip'))))
+    return odpowiedz(403, { ok: false, powod: 'turnstile' }, 'Nie wysłano', `Nie udało się potwierdzić, że formularz wysyła człowiek. Włącz JavaScript i spróbuj ponownie albo napisz do nas: ${EMAIL_FIRMY}.`);
+
+  const klucz = sekrety.BREVO_API_KEY;
   if (!klucz) {
     console.error('Formularz: brak sekretu BREVO_API_KEY');
-    return odpowiedz(503, { ok: false }, 'Chwilowa przerwa', 'Formularz jeszcze nie działa. Napisz do nas: kontakt@formakodu.pl.');
+    return odpowiedz(503, { ok: false }, 'Chwilowa przerwa', `Formularz jeszcze nie działa. Napisz do nas: ${EMAIL_FIRMY}.`);
   }
+  let komunikat: string | void;
   try {
-    await wyslij(klucz);
+    komunikat = await wyslij(klucz);
   } catch (e) {
     console.error('Formularz: błąd wysyłki', e instanceof BladWysylki ? `${e.status} ${e.tresc}` : e);
-    return odpowiedz(502, { ok: false }, 'Nie wysłano', 'Nie udało się wysłać. Spróbuj ponownie za chwilę albo napisz do nas: kontakt@formakodu.pl.');
+    return odpowiedz(502, { ok: false }, 'Nie wysłano', `Nie udało się wysłać. Spróbuj ponownie za chwilę albo napisz do nas: ${EMAIL_FIRMY}.`);
   }
-  return odpowiedz(200, { ok: true }, 'Dziękujemy', sukces);
+  return odpowiedz(200, { ok: true, ...(komunikat ? { komunikat } : {}) }, 'Dziękujemy', komunikat || sukces);
 }
 
 /** Tekst maila: pary „Etykieta: wartość”, puste pomijamy. */

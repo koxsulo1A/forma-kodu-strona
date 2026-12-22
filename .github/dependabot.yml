@@ -12,3 +12,8 @@ updates:
       # Drobne aktualizacje razem w jednym pull requeście, większe (major) osobno.
       drobne:
         update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      timezone: Europe/Warsaw

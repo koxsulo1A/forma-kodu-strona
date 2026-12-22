@@ -2,7 +2,7 @@
    Warstwa A (wszystkie urządzenia): animacje w samym CSS, 0 kB JavaScriptu.
    - Treść jest widoczna bez animacji (przeglądarka bez obsługi = zwykła strona, boty AI widzą wszystko).
    - Osoby z włączonym „ogranicz ruch” w systemie nie dostają ruchu.
-   Warstwa B (komputer): ciężkie efekty tylko w wyspach React z client:media (patrz KartaRuch.tsx). */
+   Warstwa B (komputer): ciężkie efekty tylko w wyspach React z client:media. */
 
 @media (prefers-reduced-motion: no-preference) {
   /* Pojawianie się przy przewijaniu: animacja sterowana przewijaniem, bez skryptu.

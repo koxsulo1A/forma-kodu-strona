@@ -2,7 +2,8 @@
 // 28 S7 Koszta po stronie klienta: cztery karty z rysunkami (wariant 1 z impeccable live, 01.12). Kwoty z panelu „Zmienne” (koszt_*_zakres),
 // bez źródła i daty (Kacper 28.11). Telefon: siatka 2×2 (sekcja informacyjna, bez swipe).
 // Używany też na stronie głównej pod cennikiem (Kacper 01.12), z rysunkami.
-interface Props { t: any; nr?: string; id?: string }
+import type { Tresc } from '../../lib/tresc';
+interface Props { t: Tresc<'strona-strony-internetowe', 's7_koszta'>; nr?: string; id?: string }
 const { t, nr = 'S7', id = 'koszta' } = Astro.props;
 const p = nr.toLowerCase();
 ---
@@ -12,8 +13,8 @@ const p = nr.toLowerCase();
       <h2 id={`${p}-h`} class="t-h2 naglowkowy">{t.naglowek}</h2>
       {t.etykieta && <p class="t-etykieta znacznik">{t.etykieta}</p>}
     </header>
-    <dl class="kwoty" style={t.pozycje.length > 4 ? `--kol: ${t.pozycje.length === 6 ? 3 : t.pozycje.length}` : undefined}>
-      {t.pozycje.map((p: any, i: number) => (
+    <dl class="kwoty" data-kol={t.pozycje.length > 4 ? (t.pozycje.length === 6 ? 3 : t.pozycje.length) : undefined}>
+      {t.pozycje.map((p, i) => (
         <div>
           <dt class="t-h4 naglowkowy">{i < 4 && <span class={`znak znak-${i}`} aria-hidden="true"><i></i><i></i><i></i></span>}{p.nazwa}</dt>
           <dd class="t-h3 akcentowy">{p.zakres}</dd>
@@ -30,6 +31,8 @@ const p = nr.toLowerCase();
   .naglowek { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
   .znacznik { padding: 4px 12px; border-radius: var(--radius-pill); border: 1px solid var(--fk-obrys-kontrolka); }
   .kwoty { display: grid; grid-template-columns: repeat(var(--kol, 4), minmax(0, 1fr)); gap: 24px; padding-block: 8px; }
+  /* Liczba kolumn przez atrybut, bo CSP blokuje style="…" w HTML. */
+  .kwoty[data-kol='3'] { --kol: 3; } .kwoty[data-kol='5'] { --kol: 5; }
   .kwoty > div { display: grid; gap: 6px; align-content: start; padding: 24px; border: 1px solid var(--fk-obrys); border-radius: 16px; background: var(--fk-tlo); transition: translate 250ms var(--fk-krzywa-wejscie), box-shadow 250ms; }
   .kwoty > div:hover { translate: 0 -6px; box-shadow: var(--fk-cien-przycisk); }
   /* Rysunki: kula ziemska (domena), serwer (hosting), kłódka (SSL), serce (opieka). */

@@ -1,8 +1,9 @@
 ---
 // 36 S8 Opisz swój sklep, wariant C (Figma 672:1382): po lewej trzy kroki po wysłaniu, po prawej wspólny formularz „Opisz projekt” (ten sam co w sheecie i na /kontakt).
 // Imię, e-mail i telefon w formularzu wspólnym; telefon i e-mail wymagane (zasada projektu).
+import type { Tresc } from '../../lib/tresc';
 import FormularzProjektu from '../wspolne/FormularzProjektu.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-sklepy-internetowe', 's8_formularz'> }
 const { t } = Astro.props;
 const dwa = (i: number) => String(i + 1).padStart(2, '0');
 ---

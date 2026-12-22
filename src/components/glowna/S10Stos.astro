@@ -1,7 +1,7 @@
 ---
 // 27 S10: stos kart warstw jednego pakietu (albo jednego wariantu pakietu). Zachowanie: strona.ts 10b.
 import Ikona from '../wspolne/Ikona.astro';
-interface Props { w: any[] }
+interface Props { w: readonly { readonly narzedzie: string; readonly rola: string }[] }
 const { w } = Astro.props;
 const warstwy = (n: number) => (n === 1 ? 'warstwa' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'warstwy' : 'warstw');
 const srodek = w.slice(1, -1);

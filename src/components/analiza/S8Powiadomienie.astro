@@ -2,8 +2,9 @@
 // 30 S8 Powiadom mnie (Figma 203:1528): biała baza W2, karta „Pilotaż SEO/GEO” jest wycięciem z przerywaną ramką (przez nie widać kratkę W1).
 // Nagłówek po lewej, po prawej karta z formularzem e-mail + zgoda.
 // Formularz naprawdę zapisuje (POST /api/powiadom → Brevo); makieta miała dopisek „Formularz niczego jeszcze nie wysyła” — pominięty.
+import type { Tresc } from '../../lib/tresc';
 import FormularzPowiadom from '../wspolne/FormularzPowiadom.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-analiza-seo-geo', 's8_powiadomienie'> }
 const { t } = Astro.props;
 ---
 <section class="s8 baza segment" id="powiadom" data-segment="S8 Powiadom mnie" aria-labelledby="s8-h">

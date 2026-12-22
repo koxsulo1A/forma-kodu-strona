@@ -1,8 +1,9 @@
 ---
 // 28 S2 Dla kogo: trzy bloki z infografiką branży i pytaniami klienta, wybór jak w paskach sklepów (impeccable live, 02.12). Telefon: jedna karta swipe ze wskaźnikiem od 01 (zasada mobile 28).
 // Zdjęcie branży w tle każdego bloku (28 S2 „ŻYWA STRONA”; Kacper 04.12: widoczne także bez hover), zasłona 82% w kolorze bloku.
+import type { Tresc } from '../../lib/tresc';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-strony-internetowe', 's2_dla_kogo'> }
 const zdjecia = ['strony-s2-salon', 'strony-s2-gabinet', 'strony-s2-studio'];
 const { t } = Astro.props;
 ---
@@ -13,7 +14,7 @@ const { t } = Astro.props;
       {t.lead && <p class="t-tresc-l pomocniczy">{t.lead}</p>}
     </header>
     <ul role="list" class="bloki swipe" data-swipe="s2-wskaznik">
-      {t.branze.map((b: any, i: number) => {
+      {t.branze.map((b, i) => {
         const [pierwsze, ...reszta] = b.opis.split(/(?<=[.?!])\s+/);
         const pytania = pierwsze.replace(/[.?!]+$/, '').split(/,\s+|\s+i\s+(?=[a-ząćęłńóśźż])/).map((p: string) => p.charAt(0).toUpperCase() + p.slice(1));
         return (
@@ -73,7 +74,7 @@ const { t } = Astro.props;
       })}
     </ul>
     <div class="wskaznik-swipe" id="s2-wskaznik" aria-hidden="true">
-      <ol>{t.branze.map((_: any, i: number) => <li aria-current={String(i === 0)}></li>)}</ol>
+      <ol>{t.branze.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
       <span data-licznik>1 z {t.branze.length}</span>
     </div>
   </div>

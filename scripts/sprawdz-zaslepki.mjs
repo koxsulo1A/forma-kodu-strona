@@ -79,6 +79,13 @@ cele.forEach(przejdz);
   }
 }
 
+// Noindex w dwóch miejscach: przy publikacji oba muszą zniknąć, inaczej strona jest „opublikowana”, ale niewidoczna w Google.
+if (/TYMCZASOWY_NOINDEX\s*=\s*true/.test(readFileSync('src/lib/publikacja.ts', 'utf8'))) wyniki.push('src/lib/publikacja.ts  TYMCZASOWY_NOINDEX = true (cała strona ukryta przed wyszukiwarkami)');
+{
+  const wszystkie = readFileSync('public/_headers', 'utf8').match(/^\/\*\n(?:[ \t]+.*\n)*/m)?.[0] ?? '';
+  if (/^\s+X-Robots-Tag:.*noindex/m.test(wszystkie)) wyniki.push('public/_headers  X-Robots-Tag: noindex dla /* (cała strona ukryta przed wyszukiwarkami)');
+}
+
 if (wyniki.length) {
   console.error(`Zaślepki do uzupełnienia: ${wyniki.length}`);
   for (const w of wyniki) console.error('  ' + w);

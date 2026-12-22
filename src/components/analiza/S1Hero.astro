@@ -1,13 +1,14 @@
 ---
 // 30 S1 Hero (wariant D): pytanie klienta i przycisk do zakresu; po prawej oś stanu „Teraz → Potem → Wynik” (rysuje się przy wejściu: [data-odslon]).
-// Pod hero pasek z informacją, że usługa jest w przygotowaniu.
+// Pod hero pasek z informacją, że usługa jest w przygotowaniu (znika, gdy usługa jest „dostępna”).
 // Tło po prawej (30 S1 „ŻYWA STRONA”, Kacper 03.12): raport błędów strony, wygaszenie w lewo i w dół, tylko od 1024 px.
+import type { Tresc } from '../../lib/tresc';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 import OcenaMala from '../opinie/OcenaMala.astro';
-interface Props { t: any; wkrotce?: boolean }
+interface Props { t: Tresc<'strona-analiza-seo-geo', 's1_hero'>; wkrotce?: boolean }
 const { t, wkrotce = true } = Astro.props;
 ---
-<section class="s1 baza segment" id="start" data-segment="S1 Hero" aria-labelledby="s1-h">
+<section class="s1 baza segment" id="start" data-segment="S1 Hero" data-ruch-wlasny aria-labelledby="s1-h">
   <div class="s1-foto"><ZdjecieTla nazwa="analiza-s1" zaslona={74} rozmycie={6} zanik="lewo" sizes="60vw" priorytet /></div>
   <div class="kontener s1-wnetrze">
     <div class="tekst">
@@ -17,7 +18,7 @@ const { t, wkrotce = true } = Astro.props;
         : <a class="przycisk przycisk--glowny" href="/kontakt" data-otworz-sheet="sheet-projekt" data-opis="Interesuje mnie: analiza SEO/GEO." aria-haspopup="dialog">Opisz projekt</a>}<OcenaMala /></div>
     </div>
     <ol role="list" class="os" data-odslon aria-label="Stan usługi">
-      {t.os.map((k: any, i: number) => (
+      {t.os.map((k, i) => (
         <li data-n={i + 1} aria-current={i === 0 ? 'step' : undefined}>
           <span class="punkt-osi" aria-hidden="true"><span class="kropka"></span><span class="linia"></span></span>
           <div class="opis"><p class="t-etykieta etykieta">{k.etykieta}</p><p class="tekst-kroku">{k.opis}</p></div>
@@ -25,7 +26,7 @@ const { t, wkrotce = true } = Astro.props;
       ))}
     </ol>
   </div>
-  {t.notka && <div class="kontener"><p class="notka t-maly">{t.notka}</p></div>}
+  {wkrotce && t.notka && <div class="kontener"><p class="notka t-maly">{t.notka}</p></div>}
 </section>
 
 <style>

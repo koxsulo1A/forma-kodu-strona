@@ -55,7 +55,7 @@ Nawigacja: rozwijane Oferta, Pilotaże, Case study, Kontakt. „Realizacje” to
 
 ## Oferta i ceny
 
-Ceny netto, „od”, jednorazowo, jedno źródło: `src/content/ceny/`.
+Ceny „od”, jednorazowo, bez dopisków „netto”, „brutto” i „VAT” (Kacper 17.12), jedno źródło: `src/content/ceny/`.
 
 | Usługa | Cena od | Decyzja |
 |---|---|---|
@@ -71,7 +71,7 @@ Ceny netto, „od”, jednorazowo, jedno źródło: `src/content/ceny/`.
 - Pakiety stron kosztują ok. 10–20% mniej niż cennik designsolutions.pl (3 000 / 5 000 / 8 000 zł). Zastąpiły wcześniejsze „landing od 1 500 zł” i „dedykowana od 7 900 zł” z 24.11; pakietu landing już nie ma.
 - Opisy pakietów (Kacper 28.11): w pakietach 1 i 2 nie wspominamy o szablonach WordPress. Pakiet 1 to układ dobrany do branży i problemów klienta, sprawdzone rozwiązania, „co najmniej na równi z konkurencją”. Pakiet 2 to projekt pod klienta, realna przewaga. Pakiet 3 ma dwa warianty z przełącznikiem: „WordPress” (motyw blokowy od zera z makiety Figma, Gutenberg, hosting PHP + Cloudflare) albo „Kod od zera” (Astro/Next.js z panelem Sanity, Storyblok lub Keystatic, Cloudflare). Każdy pakiet ma optymalizację kodu i wtyczek. SEO rośnie z pakietem: podstawowe, rozszerzone, pełne SEO i GEO.
 - Czas budowy: 1–2 tygodnie, 2–4 tygodnie, 4+ tygodni (Kacper 25.11 dla starych pakietów; przypisanie do nowych pakietów do potwierdzenia).
-- Sklep, S1 makiety 36 (Kacper 28.11): „Sklep internetowy od 4 000 zł netto. Katalog, koszyk, płatności online i wysyłka. Płacisz raz, za wykonanie.” Pakiety „Sklep z integracjami” i „Migracja”: wycena po rozmowie (do potwierdzenia). Segment o gotowości na wyszukiwarki AI, sklepie na Allegro, panelu B2B i przeniesieniu sklepu (makieta 36 S4a, Kacper 01.12): treści i obietnice do potwierdzenia.
+- Sklep, S1 makiety 36 (Kacper 28.11): „Sklep internetowy od 4 000 zł. Katalog, koszyk, płatności online i wysyłka. Płacisz raz, za wykonanie.” Pakiety „Sklep z integracjami” i „Migracja”: wycena po rozmowie (do potwierdzenia). Segment o gotowości na wyszukiwarki AI, sklepie na Allegro, panelu B2B i przeniesieniu sklepu (makieta 36 S4a, Kacper 01.12): treści i obietnice do potwierdzenia.
 - Koszty stałe (domena, hosting, SSL, licencje, opieka) płaci klient dostawcom. Źródła i daty kwot usunięte ze strony (Kacper 28.11).
 - Analiza SEO/GEO: „wkrótce”, zapisy przez „Powiadom mnie”.
 
@@ -88,7 +88,7 @@ Sześć etapów (Kacper 29.11), ten sam segment na stronie głównej (S7) i na S
 
 - Zakres, cenę i termin spisujemy przed startem. Każdą wersję wystawiamy pod adresem testowym.
 - Strona należy do kupującego: po odbiorze przekazujemy dostępy do domeny, hostingu i narzędzi z hasłami, a w umowie przenosimy całą własność intelektualną (Kacper 25.11).
-- Po wysłaniu formularza klient dostaje automatyczny e-mail „Odezwiemy się w ciągu 14 dni” (Kacper 28.11). E-mail nie powtarza treści formularza.
+- Po wysłaniu formularza klient dostaje automatyczny e-mail „Odezwiemy się w ciągu 24 godzin” (Kacper 17.12). E-mail nie powtarza treści formularza.
 - Pilotaż: jedynym warunkiem udziału jest zgoda na pokazanie projektu w realizacjach i case study. Hosting klient opłaca dopiero po publikacji strony; wyjątek to WordPress, który potrzebuje serwera już w czasie budowy (Kacper 25.11). Zasady hostingu przy pilotażu automatyzacji i analizy: do potwierdzenia. Formularz pilotażu jest krokowy, na telefonie jeden etap na ekranie (Kacper 24.11).
 
 ## Capabilities and Constraints

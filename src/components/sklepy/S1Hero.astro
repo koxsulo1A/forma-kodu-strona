@@ -2,17 +2,17 @@
 // 36 S1 Hero Sklepów (Figma 653:212): H1 z ceną z cennika, lead, dwa przyciski, uwaga o stronach, tagi i makieta okna przeglądarki z kartą produktu.
 // Makieta to ilustracja (aria-hidden): treść karty z panelu, nie prawdziwy produkt. Telefon: makieta pod tekstem, pełna szerokość.
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
-import { rt } from '../../lib/tresc';
+import { rt, type Tresc } from '../../lib/tresc';
 import OcenaMala from '../opinie/OcenaMala.astro';
 import { Image } from 'astro:assets';
 import kubek from '../../assets/zdjecia/sklepy-s1-kubek.webp';
 // Zdjęcie produktu w karcie (36 S1 „ŻYWA STRONA”, Kacper 03.12): zielony kubek ceramiczny, bez rozmycia.
-interface Props { t: any }
+interface Props { t: Tresc<'strona-sklepy-internetowe', 's1_hero'> }
 const { t } = Astro.props;
-const kwota = cenaTekst(cena(t.cena)).replace(/ netto.*$/, '');
+const kwota = cenaTekst(cena(t.cena));
 const uwaga = rt(t.uwaga);
 ---
-<section class="s1 baza segment" id="start" data-segment="S1 Hero" aria-labelledby="s1-h">
+<section class="s1 baza segment" id="start" data-segment="S1 Hero" data-ruch-wlasny aria-labelledby="s1-h">
   <div class="kontener s1-wnetrze">
     <div class="tekst">
       <h1 id="s1-h" class="naglowkowy tytul">{t.h1_przed} {kwota}{t.h1_po && ` ${t.h1_po}`}</h1>

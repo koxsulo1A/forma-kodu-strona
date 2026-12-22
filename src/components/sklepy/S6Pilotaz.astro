@@ -2,8 +2,9 @@
 // 36 S6 Darmowy pilotaż, wariant B (Figma 672:1336): ciemne okno W3 (satyna) z nagłówkiem, plakietką wolnych miejsc i trzema kartami „mówimy wprost”.
 // Wolne miejsca czytane z „Strona: Pilotaże” (kategoria Sklepy): jedno źródło, nie wpisujemy ich drugi raz.
 // Tło okna: kod i budowany sklep (36 S6 „ŻYWA STRONA”, Kacper 03.12), zasłona 72%, rozmycie 6/5 px.
+import type { Tresc } from '../../lib/tresc';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
-interface Props { t: any; wolne: number; miejsca: number }
+interface Props { t: Tresc<'strona-sklepy-internetowe', 's6_pilotaz'>; wolne: number; miejsca: number }
 const { t, wolne, miejsca } = Astro.props;
 ---
 <section class="s6 baza segment" id="pilotaz" data-segment="S6 Darmowy pilotaż" aria-labelledby="s6-h">

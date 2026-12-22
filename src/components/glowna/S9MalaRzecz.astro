@@ -1,7 +1,8 @@
 ---
 // 27 S9 „Zacznij od jednej małej rzeczy” (schody: każdy stopień wyższy od poprzedniego). Przycisk tylko na pierwszym, najmniejszym kroku.
 // Telefon: stopnie jeden pod drugim, pełna szerokość, bez różnicy wysokości.
-interface Props { t: any }
+import type { Tresc } from '../../lib/tresc';
+interface Props { t: Tresc<'strona-glowna', 's9_mala_rzecz'> }
 const { t } = Astro.props;
 ---
 <section class="s9 baza segment" id="maly-krok" data-segment="S9 Zacznij od jednej rzeczy" aria-labelledby="s9-h">
@@ -11,7 +12,7 @@ const { t } = Astro.props;
       <p class="t-h3 naglowkowy">{t.lead}</p>
     </header>
     <ol class="schody" role="list">
-      {t.stopnie.map((s: any, i: number) => (
+      {t.stopnie.map((s, i) => (
         <li class="stopien" data-st={i + 1}>
           <div class="gora">
             {s.etykieta && <p class="t-etykieta">{s.etykieta}</p>}

@@ -7,7 +7,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
   X-Frame-Options: DENY
-  # TYMCZASOWE (Kacper 02.12): noindex na całej stronie do czasu publikacji; usuń tę linię razem z TYMCZASOWY_NOINDEX w Seo.astro.
+  # TYMCZASOWE (Kacper 02.12): noindex na całej stronie do czasu publikacji; usuń tę linię razem z TYMCZASOWY_NOINDEX w src/lib/publikacja.ts.
   X-Robots-Tag: noindex, nofollow
 
 # Panel Keystatic (decyzja Kacpra 24.11): poza wyszukiwarkami. Strony panelu generuje serwer (adapter), więc
@@ -41,6 +41,14 @@
   Link: <https://formakodu.pl/realizacje>; rel="canonical"
 /pilotaze.md
   Link: <https://formakodu.pl/pilotaze>; rel="canonical"
+/sklepy-internetowe.md
+  Link: <https://formakodu.pl/sklepy-internetowe>; rel="canonical"
+/cennik.md
+  Link: <https://formakodu.pl/cennik>; rel="canonical"
+/kontakt.md
+  Link: <https://formakodu.pl/kontakt>; rel="canonical"
+/regulamin.md
+  Link: <https://formakodu.pl/regulamin>; rel="canonical"
 /polityka-prywatnosci.md
   Link: <https://formakodu.pl/polityka-prywatnosci>; rel="canonical"
 /dostepnosc.md

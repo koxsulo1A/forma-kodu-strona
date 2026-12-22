@@ -3,6 +3,7 @@
 // Zachowanie (zasada każdej makiety): pasek chowa się przy przewijaniu w dół i wraca przy przewijaniu w górę (próg 80 px, token prog/nawigacja-przewiniecie).
 // Pod paskiem fioletowy pasek postępu 0–100%. Gdy pasek schowany, po prawej pojawia się boczny wskaźnik segmentów (WskaznikSegmentow.astro).
 // Przyciski: W1 (linki), W2 (Opisz projekt), W3 (menu < 1024 px), W12 (motyw). Bez JS: linki widoczne, menu i motyw ukryte.
+import { TERMIN_ODPOWIEDZI } from '../../lib/kontakt';
 import Logo from './Logo.astro';
 import LogoAnimowane from './LogoAnimowane.astro';
 import { getEntry } from 'astro:content';
@@ -32,7 +33,7 @@ const grupy: { id: string; nazwa: string; sciezki: string[]; pozycje: Pozycja[];
     { url: '/pilotaze', nazwa: 'Zgłoś firmę do pilotażu', opis: 'Bezpłatny pilotaż w zamian za zgodę na pokazanie realizacji.' },
   ] },
   { id: 'kontakt', nazwa: 'Kontakt', sciezki: ['/kontakt'], pozycje: [
-    { url: '/kontakt', nazwa: 'Opisz projekt', opis: 'Formularz: odpowiadamy na e-mail w ciągu 24 godzin.', sheet: true },
+    { url: '/kontakt', nazwa: 'Opisz projekt', opis: `Formularz: odpowiadamy na e-mail ${TERMIN_ODPOWIEDZI}.`, sheet: true },
     { url: `mailto:${firma.email}`, nazwa: firma.email, opis: 'Napisz bezpośrednio.' },
   ], notka: 'Biuro: poniedziałek–piątek, 9:00–17:00.' },
 ];

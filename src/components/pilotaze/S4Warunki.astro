@@ -1,8 +1,9 @@
 ---
 // 32 S4 Warunki pilotażu (wariant E): nagłówek z boku, rozwijane bloki (jeden otwarty naraz, pierwszy otwarty). Akordeon: data-akordeon (strona.ts 8).
 // Bez JS: wszystkie opisy widoczne.
+import type { Tresc } from '../../lib/tresc';
 import Ikona from '../wspolne/Ikona.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-pilotaze', 's4_warunki'> }
 const { t } = Astro.props;
 ---
 <section class="s4 baza segment" id="warunki" data-segment="S4 Warunki pilotażu" aria-labelledby="s4-h">
@@ -12,10 +13,10 @@ const { t } = Astro.props;
       {t.lead && <p class="t-tresc pomocniczy">{t.lead}</p>}
     </header>
     <ul role="list" class="bloki" data-akordeon>
-      {t.warunki.map((w: any, i: number) => (
+      {t.warunki.map((w, i) => (
         <li class="blok">
           <h3 class="t-h4">
-            <button type="button" aria-expanded={String(i === 0)} aria-controls={`s4-o-${i}`} id={`s4-p-${i}`}>
+            <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`s4-o-${i}`} id={`s4-p-${i}`}>
               <span>{w.tytul}</span><span class="ikona" aria-hidden="true"><Ikona nazwa="plus" /></span>
             </button>
           </h3>

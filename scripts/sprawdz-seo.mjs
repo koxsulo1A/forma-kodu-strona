@@ -68,22 +68,28 @@ for (const f of pliki) {
     } catch (e) { blad(`JSON-LD nie jest poprawnym JSON: ${e.message}`); }
   }
 
-  for (const m of h.matchAll(/<img\b[^>]*>/gi)) if (!/\salt(=|[\s>])/i.test(m[0])) // samo „alt” (bez wartości) = alt="" po minifikacji Astro: obraz dekoracyjny blad(`obraz bez alt: ${m[0].slice(0, 80)}`);
+  for (const m of h.matchAll(/<img\b[^>]*>/gi)) if (!/\salt(=|[\s>])/i.test(m[0])) // samo „alt” (bez wartości) = alt="" po minifikacji Astro: obraz dekoracyjny
+    blad(`obraz bez alt: ${m[0].slice(0, 80)}`);
   for (const m of h.matchAll(/<input\b(?![^>]*type=["'](?:hidden|submit|button)["'])[^>]*>/gi)) {
     const id = m[0].match(/\sid=["']([^"']+)["']/)?.[1];
     if (!id || !new RegExp(`<label[^>]*for=["']${id}["']`).test(h)) if (!/aria-label/.test(m[0])) blad(`pole formularza bez etykiety: ${m[0].slice(0, 80)}`);
   }
+  // CSP strony blokuje atrybut style w HTML: reguła po cichu nie działa (22.12: kolumny kosztów na /sklepy-internetowe).
+  const inline = h.match(/<[a-z][^<>]*\sstyle=["'][^"']*["']/i)?.[0];
+  if (inline) blad(`atrybut style w HTML, blokuje go CSP: ${inline.slice(0, 80)}`);
   if (/<input[^>]*type=["']checkbox["'][^>]*\schecked/i.test(h)) blad('checkbox zaznaczony z góry (zgoda musi być niezaznaczona)');
 
   // Technika nr 2 (WERYFIKACJA): odpowiedź na początku. Pod H1 i pod każdym śródtytułem-pytaniem pierwszy element to akapit,
   // a jego pierwsze zdanie ma ≤ 40 słów (zasady stałe 9 i 10). Tylko ostrzeżenia: to reguła redakcyjna, nie techniczna.
   const main = (h.match(/<main[\s\S]*?<\/main>/i) || [''])[0];
-  const poNaglowku = [...main.matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>(?=\s*(?:<p class="aktualizacja"[\s\S]*?<\/p>\s*)?(<\w+)?([\s\S]{0,1200}))/gi)]; // lookahead: kolejne nagłówki nie są „zjadane”
-  for (const [, poziom, naglowek, nastepny, reszta] of poNaglowku) {
+  const poNaglowku = [...main.matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>(?=\s*(?:<p class="aktualizacja"[\s\S]*?<\/p>\s*)?([\s\S]{0,1600}))/gi)]; // lookahead: kolejne nagłówki nie są „zjadane”
+  for (const [, poziom, naglowek, dalej] of poNaglowku) {
+    // Opakowania (div, span) nie są treścią: szukamy pierwszego elementu w środku albo zaraz za nimi.
+    const reszta = dalej.replace(/^(?:\s*(?:<\/?(?:div|span|header)\b[^>]*>|<!--[\s\S]*?-->))+/i, '').trimStart();
     const tytulN = tekst(naglowek);
     if (poziom !== '1' && !tytulN.endsWith('?')) continue;
     if (poziom === '1' && /polityka|dostepnosc|regulamin/.test(f)) continue; // dokumenty prawne mają własny układ
-    if (!nastepny || nastepny.toLowerCase() !== '<p') { uwaga(`pod „${tytulN.slice(0, 50)}” pierwszy element to nie akapit z odpowiedzią`); continue; }
+    if (!/^<p[\s>]/i.test(reszta)) { uwaga(`pod „${tytulN.slice(0, 50)}” pierwszy element to nie akapit z odpowiedzią`); continue; }
     const akapit = tekst((reszta.match(/^[^>]*>([\s\S]*?)<\/p>/) || ['', ''])[1]);
     const zdanie = akapit.split(/(?<=[.!?])\s/)[0];
     if (zdanie.split(' ').length > 40) uwaga(`pierwsze zdanie pod „${tytulN.slice(0, 50)}” ma ${zdanie.split(' ').length} słów (> 40): zacznij od krótkiej odpowiedzi`);
@@ -116,6 +122,18 @@ for (const [skad, href] of linki) {
   zgloszone.add(klucz);
   if (!istniejace.has(bezUkosnika) && !plikIstnieje(a)) bledy.push(`martwy link wewnętrzny na ${skad}: ${href}`);
   else if (a !== bezUkosnika && istniejace.has(bezUkosnika)) ostrzezenia.push(`link z ukośnikiem na końcu na ${skad}: ${href} (przekierowanie; użyj ${bezUkosnika})`);
+}
+
+// Decyzje Kacpra 17.12: ceny bez „netto/brutto/VAT”; usługa „dostępna” w „Statusy usług” nie może mieć tekstów „w przygotowaniu”.
+const statusy = existsSync('src/content/ustawienia/statusy-uslug.json') ? JSON.parse(readFileSync('src/content/ustawienia/statusy-uslug.json', 'utf8')) : {};
+for (const f of [...pliki, join(root, 'llms.txt')].filter((p) => existsSync(p))) {
+  const h = readFileSync(f, 'utf8');
+  const slowo = h.match(/(?<!\p{L})(netto|brutto|VAT)(?!\p{L})/u)?.[0];
+  if (slowo) bledy.push(`${f}: „${slowo}” przy cenach (decyzja 17.12: same kwoty „od”)`);
+  if (statusy.analiza_seo_geo === 'dostępna' && (/analiza-seo-geo/.test(f) || f.endsWith('llms.txt'))) {
+    const sprzeczne = h.match(/w przygotowaniu|metoda planowana|jeszcze niedostępna/i)?.[0];
+    if (sprzeczne) bledy.push(`${f}: Analiza SEO/GEO jest „dostępna”, a tekst mówi „${sprzeczne}”`);
+  }
 }
 
 for (const plik of ['robots.txt', 'llms.txt', 'sitemap-index.xml']) if (!existsSync(join(root, plik))) bledy.push(`brak ${plik} w ${root}`);

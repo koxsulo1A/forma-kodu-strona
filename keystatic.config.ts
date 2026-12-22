@@ -65,7 +65,7 @@ const singletonySeo = Object.fromEntries(
 const statusUslugi = (nazwa: string) =>
   fields.select({
     label: nazwa,
-    description: '„Wkrótce” = plakietka „wkrótce” i „Powiadom mnie”. „Dostępna” = bez plakietki i z „Opisz projekt” tam, gdzie nie trzeba nowej treści.',
+    description: '„Wkrótce” = plakietka „wkrótce” i „Powiadom mnie”. „Dostępna” = bez plakietki, z „Opisz projekt” i bez tekstów „w przygotowaniu”. Ma pierwszeństwo przed polem „status” w treści stron. Przy Analizie SEO/GEO otwiera też nabór do darmowego pilotażu (wszystkie miejsca wolne).',
     options: [{ label: 'wkrótce', value: 'wkrótce' }, { label: 'dostępna', value: 'dostępna' }],
     defaultValue: 'wkrótce',
   });
@@ -244,6 +244,17 @@ export default config({
           options: ['glowna', 'strony-internetowe', 'automatyzacje', 'analiza-seo-geo', 'realizacje', 'pilotaze'].map((v) => ({ label: v, value: v })),
         }),
         kolejnosc: fields.integer({ label: 'Kolejność', defaultValue: 0 }),
+        tylko_wkrotce: fields.select({
+          label: 'Pokazuj tylko, dopóki usługa jest „wkrótce”',
+          description: 'Pytanie zniknie ze strony i z JSON-LD, gdy w „Statusy usług” zmienisz tę usługę na „dostępna”.',
+          options: [
+            { label: 'zawsze pokazuj', value: '' },
+            { label: 'Analiza SEO/GEO', value: 'analiza_seo_geo' },
+            { label: 'Automatyczny recepcjonista', value: 'automatyczny_recepcjonista' },
+            { label: 'Automatyzacja wielu procesów', value: 'automatyzacja_wielu_procesow' },
+          ],
+          defaultValue: '',
+        }),
         aktualizacja: data('Data aktualizacji'),
         odpowiedz: fields.markdoc({ label: 'Odpowiedź: pierwsze zdanie = odpowiedź wprost (≤ 500 znaków)', extension: 'md' }),
       },
@@ -313,7 +324,6 @@ export default config({
         kwota_od: fields.integer({ label: 'Kwota od (zł)' }),
         kwota_do: fields.integer({ label: 'Kwota do (zł)' }),
         waluta: fields.select({ label: 'Waluta', options: [{ label: 'PLN', value: 'PLN' }], defaultValue: 'PLN' }),
-        netto: fields.checkbox({ label: 'Netto', defaultValue: true }),
         okres: fields.select({ label: 'Okres', options: ['jednorazowo', 'miesięcznie', 'rocznie'].map((v) => ({ label: v, value: v })), defaultValue: 'jednorazowo' }),
         nasza_cena: fields.checkbox({ label: 'Nasza cena (odznacz dla „przykładu z rynku”; tylko nasze trafiają do JSON-LD)', defaultValue: true }),
         zrodlo: fields.text({ label: 'Źródło (wymagane)', validation: { length: { min: 1 } } }),

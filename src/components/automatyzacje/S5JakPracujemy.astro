@@ -5,7 +5,8 @@
 // od dołu i kładą się na poprzednią (1000 ms każda, co 700 ms). Klasa .widoczny z obserwatora [data-odslon] (strona.ts 9e).
 // data-ruch-wlasny: segment poza ogólną kaskadą (ruch.ts), bo jej szybkie odsłanianie nadpisywało tę animację.
 // Telefon: karty jedna pod drugą, bez przesunięcia.
-interface Props { t: any }
+import type { Tresc } from '../../lib/tresc';
+interface Props { t: Tresc<'strona-automatyzacje', 's5_jak_pracujemy'> }
 const { t } = Astro.props;
 ---
 <section class="s5 baza segment" id="jak-pracujemy" data-segment="S5 Jak pracujemy" aria-labelledby="s5-h" data-ruch-wlasny>
@@ -15,7 +16,7 @@ const { t } = Astro.props;
       {t.lead && <p class="t-tresc-l pomocniczy">{t.lead}</p>}
     </header>
     <ol role="list" class="stos">
-      {t.kroki.map((k: any, i: number) => (
+      {t.kroki.map((k, i) => (
         <li class="karta" data-n={i + 1}>
           <h3 class="tytul naglowkowy"><span class="t-etykieta akcentowy nr">{String(i + 1).padStart(2, '0')}</span>{k.tytul}</h3>
           <p class="t-tresc">{k.opis}</p>

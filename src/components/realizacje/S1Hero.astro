@@ -2,12 +2,13 @@
 // 31 S1 Hero: tekst i 2 przyciski po lewej; po prawej karta wyróżnionego projektu (wybór w panelu) i blok „Realizacji klientów jeszcze nie ma”.
 // Blok znika sam, gdy w kolekcji jest realizacja klienta ze statusem „gotowe”.
 // Makieta: karta obraca się o 180° przy wejściu (500 ms, krzywa wejścia). Kod: to samo; przy „ogranicz ruch” karta stoi od razu w stanie końcowym.
+import type { Tresc } from '../../lib/tresc';
 import OcenaMala from '../opinie/OcenaMala.astro';
-interface Props { t: any; wyrozniony: any; slug: string | null; sakKlienta: boolean }
+interface Props { t: Tresc<'strona-realizacje', 's1_hero'>; wyrozniony: any; slug: string | null; sakKlienta: boolean }
 const { t, wyrozniony, slug, sakKlienta } = Astro.props;
-const status = (e: any) => `${e.typ === 'klient' ? 'Projekt klienta' : e.typ === 'projekt własny' ? 'Projekt własny' : 'Przykład układu'} · ${e.status === 'w toku' ? 'w przygotowaniu' : 'zakończony'}`;
+const status = (e) => `${e.typ === 'klient' ? 'Projekt klienta' : e.typ === 'projekt własny' ? 'Projekt własny' : 'Przykład układu'} · ${e.status === 'w toku' ? 'w przygotowaniu' : 'zakończony'}`;
 ---
-<section class="s1 baza segment" id="start" data-segment="S1 Hero" aria-labelledby="s1-h">
+<section class="s1 baza segment" id="start" data-segment="S1 Hero" data-ruch-wlasny aria-labelledby="s1-h">
   <div class="kontener s1-wnetrze">
     <div class="tekst">
       <h1 id="s1-h" class="t-display naglowkowy">{t.h1}</h1>

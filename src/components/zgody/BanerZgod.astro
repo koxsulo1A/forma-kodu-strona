@@ -3,38 +3,31 @@
 // Zasady:
 // - Przed zgodą NIE ładuje się żaden kod Google (zero żądań do googletagmanager.com / google-analytics.com).
 // - „Akceptuję” i „Odrzucam” na pierwszym ekranie, ten sam wygląd i wielkość (odmowa tak łatwa jak zgoda: art. 7 ust. 3 RODO, wytyczne EROD 03/2022).
-// - Pokazujemy tylko kategorie, których naprawdę używamy: niezbędne, analityczne (gdy jest GA4) i treści zewnętrzne
-//   (gdy jest widżet opinii Trustpilot/Google, decyzja 24.11 wariant B). Reklamowe sygnały (ad_*) zawsze „denied”.
-// - Po każdej zmianie wyboru wysyłamy zdarzenie `fk-zgody` (detail = zapis); (Od 01.12 opinie są częścią strony i nie ładują widżetów.)
+// - Pokazujemy tylko kategorie, których naprawdę używamy: niezbędne i analityczne. Reklamowe sygnały (ad_*) zawsze „denied”.
 // - Wybór pamiętany w localStorage `fk-zgody` (zapis konieczny do działania okienka, bez zgody: art. 399 ust. 3 PKE).
 //   Ponowne pytanie po 180 dniach albo po zmianie wersji tekstu (WERSJA). [Ocena: CNIL zaleca 6 miesięcy; polskie prawo nie podaje liczby]
 // - Wycofanie zgody: przycisk „Ustawienia cookies” w stopce (atrybut data-otworz-zgody) → usunięcie cookies _ga* i przeładowanie.
-// - Bez GA4 i bez widżetów komponent nic nie renderuje: nie pytamy o zgodę na coś, czego nie ma.
+// - Bez GA4 komponent nic nie renderuje: nie pytamy o zgodę na coś, czego nie ma.
 // - Treść okienka nie zawiera nagłówków (nie psuje struktury H1–H6 strony) i jest poza <main> (nie trafia do wersji .md).
 import { ustawieniaZgod } from '../../lib/zgody';
-const { ga4, widzety } = await ustawieniaZgod();
-const WERSJA = '2'; // 2 = dodana kategoria „treści zewnętrzne” (24.11): wszyscy dostają pytanie ponownie
+const { ga4 } = await ustawieniaZgod();
+const WERSJA = '2'; // podnieś, gdy zmieni się zakres zgody: wszyscy dostaną pytanie ponownie
 ---
-{(ga4 || widzety) && (
+{ga4 && (
   <div id="zgody" class="zgody" role="region" aria-label="Zgoda na cookies" data-ga4={ga4} data-wersja={WERSJA} hidden>
-    <p class="zgody-tytul"><strong>{ga4 ? 'Czy możemy mierzyć odwiedziny?' : 'Czy pokazać opinie z zewnętrznych serwisów?'}</strong></p>
+    <p class="zgody-tytul"><strong>Czy możemy mierzyć odwiedziny?</strong></p>
     <p>
-      {ga4 && <>Za Twoją zgodą włączymy Google Analytics, żeby sprawdzić, które strony są przydatne. Google zapisze wtedy cookies
-      <code>_ga</code> na 2 lata, a dane mogą trafić do USA. </>}
-      {widzety && <>Opinie klientów pokazujemy w okienkach Trustpilot lub Google, które mogą zapisać własne cookies. </>}
+      Za Twoją zgodą włączymy Google Analytics, żeby sprawdzić, które strony są przydatne. Google zapisze wtedy cookies
+      <code>_ga</code> na 2 lata, a dane mogą trafić do USA.
       Bez zgody strona działa tak samo.{" "}
       <a href="/polityka-prywatnosci#8-cookies-i-pamięć-przeglądarki">Szczegóły w polityce prywatności</a>.
     </p>
     <div class="zgody-ustawienia" id="zgody-ustawienia" hidden>
       <p>Niezbędne: zawsze włączone. Pamiętają Twój wybór w tym okienku oraz motyw i rozmiar tekstu, jeśli je zmienisz.</p>
-      {ga4 && <p>
+      <p>
         <input type="checkbox" id="zgoda-analityka" name="zgoda_analityka" />
         <label for="zgoda-analityka">Analityczne: Google Analytics 4 (statystyki odwiedzin)</label>
-      </p>}
-      {widzety && <p>
-        <input type="checkbox" id="zgoda-zewnetrzne" name="zgoda_zewnetrzne" />
-        <label for="zgoda-zewnetrzne">Treści zewnętrzne: widżety opinii Trustpilot i Google</label>
-      </p>}
+      </p>
     </div>
     <div class="zgody-przyciski">
       <button type="button" class="przycisk" data-zgoda="tak">Akceptuję</button>
@@ -50,7 +43,7 @@ const WERSJA = '2'; // 2 = dodana kategoria „treści zewnętrzne” (24.11): w
   const WAZNOSC_DNI = 180;
   const el = document.getElementById('zgody');
 
-  type Wybor = { analityka: boolean; zewnetrzne: boolean };
+  type Wybor = { analityka: boolean };
   type Zapis = Wybor & { data: string; wersja: string };
   const czytaj = (): Zapis | null => {
     try { return JSON.parse(localStorage.getItem(KLUCZ) || 'null'); } catch { return null; }
@@ -60,7 +53,6 @@ const WERSJA = '2'; // 2 = dodana kategoria „treści zewnętrzne” (24.11): w
     try { localStorage.setItem(KLUCZ, JSON.stringify(z)); } catch { /* tryb prywatny: pytamy przy każdej wizycie */ }
     return z;
   };
-  const oglos = (z: Wybor) => document.dispatchEvent(new CustomEvent('fk-zgody', { detail: z }));
   const pole = (id: string) => document.getElementById(id) as HTMLInputElement | null;
 
   let gaWlaczone = false;
@@ -95,7 +87,6 @@ const WERSJA = '2'; // 2 = dodana kategoria „treści zewnętrzne” (24.11): w
     const z = czytaj();
     // zaznaczone tylko, jeśli ktoś wcześniej sam się zgodził
     if (pole('zgoda-analityka')) pole('zgoda-analityka')!.checked = !!z?.analityka;
-    if (pole('zgoda-zewnetrzne')) pole('zgoda-zewnetrzne')!.checked = !!z?.zewnetrzne;
     el.hidden = false;
     odsun();
   };
@@ -116,35 +107,32 @@ const WERSJA = '2'; // 2 = dodana kategoria „treści zewnętrzne” (24.11): w
     if (el) { el.hidden = true; odsun(); }
     if (w.analityka && el?.dataset.ga4) wlaczGA(el.dataset.ga4);
     // wycofanie zgody: kod zewnętrzny nie może dalej działać na tej stronie
-    if ((!w.analityka && poprzednio?.analityka) || (!w.zewnetrzne && poprzednio?.zewnetrzne)) { usunCookiesGA(); location.reload(); return; }
-    oglos(w);
+    if (!w.analityka && poprzednio?.analityka) { usunCookiesGA(); location.reload(); }
   };
 
   if (el) {
     const z = czytaj();
     const wazny = z && z.wersja === el.dataset.wersja && Date.now() - Date.parse(z.data) < WAZNOSC_DNI * 864e5;
-    if (wazny) { if (z!.analityka && el.dataset.ga4) wlaczGA(el.dataset.ga4); oglos(z!); }
+    if (wazny) { if (z!.analityka && el.dataset.ga4) wlaczGA(el.dataset.ga4); }
     else pokaz();
 
     el.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest('button');
       if (!b) return;
       const typ = b.dataset.zgoda;
-      if (typ === 'tak') zastosuj({ analityka: true, zewnetrzne: true });
-      if (typ === 'nie') zastosuj({ analityka: false, zewnetrzne: false });
+      if (typ === 'tak') zastosuj({ analityka: true });
+      if (typ === 'nie') zastosuj({ analityka: false });
       if (typ === 'ustawienia') {
         const panel = document.getElementById('zgody-ustawienia')!;
         panel.hidden = !panel.hidden;
         b.setAttribute('aria-expanded', String(!panel.hidden));
         (el.querySelector('[data-zgoda="zapisz"]') as HTMLElement).hidden = panel.hidden;
       }
-      if (typ === 'zapisz') zastosuj({ analityka: !!pole('zgoda-analityka')?.checked, zewnetrzne: !!pole('zgoda-zewnetrzne')?.checked });
+      if (typ === 'zapisz') zastosuj({ analityka: !!pole('zgoda-analityka')?.checked });
     });
   }
 
   document.querySelectorAll('[data-otworz-zgody]').forEach((b) => b.addEventListener('click', pokaz));
-  // Przycisk „Pokaż opinie” (dawny segment z widżetami) otwiera to okienko.
-  document.addEventListener('fk-zgody-otworz', pokaz);
 </script>
 
 <style>

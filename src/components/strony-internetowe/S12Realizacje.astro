@@ -2,13 +2,13 @@
 // 28 S12 Realizacje (wariant D): duża karta po lewej (pierwsza wybrana realizacja), dwie mniejsze po prawej.
 // Dane z kolekcji „Realizacje” (jedno źródło, wybór ręczny w panelu). Makieta ma 3 wymyślone karty „przykład”: kod pokazuje prawdziwe projekty z kolekcji.
 // Telefon: jedna karta swipe w pętli bez końca (zasada mobile 28: listy realizacji = infinite loop).
-import { realizacjeWybrane } from '../../lib/tresc';
-interface Props { t: any }
+import { realizacjeWybrane, type Tresc } from '../../lib/tresc';
+interface Props { t: Tresc<'strona-strony-internetowe', 's12_realizacje'> }
 const { t } = Astro.props;
 const lista = await realizacjeWybrane(t.realizacje);
-const typ = (e: any) => (e.typ === 'klient' ? 'strona klienta' : e.typ === 'projekt własny' ? 'projekt własny' : 'przykład');
-const status = (e: any) => (e.status === 'w toku' ? 'w przygotowaniu' : 'zakończony');
-const link = (r: any) => (r.entry.typ === 'przykład układu' ? null : `/realizacje/${r.slug}`);
+const typ = (e) => (e.typ === 'klient' ? 'strona klienta' : e.typ === 'projekt własny' ? 'projekt własny' : 'przykład');
+const status = (e) => (e.status === 'w toku' ? 'w przygotowaniu' : 'zakończony');
+const link = (r) => (r.entry.typ === 'przykład układu' ? null : `/realizacje/${r.slug}`);
 ---
 {lista.length > 0 && (
   <section class="s12 baza segment" id="realizacje" data-segment="S12 Realizacje" aria-labelledby="s12-h">
@@ -28,7 +28,7 @@ const link = (r: any) => (r.entry.typ === 'przykład układu' ? null : `/realiza
         ))}
       </ul>
       <div class="wskaznik-swipe" id="s12-wskaznik" aria-hidden="true">
-        <ol>{lista.map((_, i) => <li aria-current={String(i === 0)}></li>)}</ol>
+        <ol>{lista.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
         <span data-licznik>1 z {lista.length}</span>
       </div>
     </div>

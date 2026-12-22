@@ -2,7 +2,8 @@
 // 27 S2 Dlaczego my (wariant A: mozaika). Kafel wyróżniony (przełamanie) + 4 kafle: biały, zieleń, khaki, fiolet + pasek „za rok”.
 // Kratka pod treścią każdego kafla i złoty kafel z białym tekstem: makieta 27b „ŻYWA STRONA” (Kacper 03.12).
 // Telefon: kafle jako jedna karta swipe ze wskaźnikiem od 01 (zasada mobile 28).
-interface Props { t: any }
+import type { Tresc } from '../../lib/tresc';
+interface Props { t: Tresc<'strona-glowna', 's2_dlaczego'> }
 const { t } = Astro.props;
 const kolory = ['bialy', 'zielen', 'khaki', 'fiolet'];
 ---
@@ -23,7 +24,7 @@ const kolory = ['bialy', 'zielen', 'khaki', 'fiolet'];
         </p>
       </article>
       <ul role="list" class="pozostale swipe" data-swipe="s2-wskaznik">
-        {t.kafle.map((k: any, i: number) => (
+        {t.kafle.map((k, i) => (
           <li class:list={['kafel', kolory[i % 4], i === 0 || i === 3 ? 'szeroki' : 'waski', { w1: i === 0 }]}>
             <h3 class="t-h4">{k.tytul}</h3>
             <p class:list={[i === 0 || i === 3 ? 't-tresc' : 't-maly']}>{k.opis}</p>
@@ -31,7 +32,7 @@ const kolory = ['bialy', 'zielen', 'khaki', 'fiolet'];
         ))}
       </ul>
       <div class="wskaznik-swipe" id="s2-wskaznik" aria-hidden="true">
-        <ol>{t.kafle.map((_: any, i: number) => <li aria-current={String(i === 0)}></li>)}</ol>
+        <ol>{t.kafle.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
         <span data-licznik>1 z {t.kafle.length}</span>
       </div>
     </div>

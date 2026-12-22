@@ -20,7 +20,7 @@ if (!t) throw new Error('Brak treści strony: src/content/strony/pilotaze.json')
 const seoDostepne = dostepna('analiza_seo_geo');
 const kat = (n: number) => `${n} ${odmien(n, ['kategoria', 'kategorie', 'kategorii'])}`;
 const fakty: string[] = t.s1_hero.fakty.map((f: string) => {
-  const m = seoDostepne && f.match(/^(\d+) kategorie z naborem, po (\d+) miejsca w każdej; (\d+) kategorie wkrótce\.$/);
+  const m = seoDostepne && f.match(/^(\d+) kategori\p{L}* z naborem, po (\d+) miejsca w każdej; (\d+) kategori\p{L}* wkrótce\.$/u);
   return m ? `${kat(+m[1] + 1)} z naborem, po ${m[2]} miejsca w każdej; ${kat(+m[3] - 1)} wkrótce.` : f;
 });
 const opcje: string[] = t.s6_formularz.opcje_pozostale.map((o: string) => (seoDostepne ? o.replace(/\s*\(wkrótce, lista oczekujących\)$/, '') : o));

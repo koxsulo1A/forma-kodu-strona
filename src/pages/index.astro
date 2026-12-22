@@ -16,6 +16,7 @@ import S9MalaRzecz from '../components/glowna/S9MalaRzecz.astro';
 import S10Technologie from '../components/glowna/S10Technologie.astro';
 import S11ACoJesli from '../components/glowna/S11ACoJesli.astro';
 import S12KimJestesmy from '../components/glowna/S12KimJestesmy.astro';
+import { bezZdaniaNiedostepna } from '../lib/statusy.mjs';
 import S13SzczegolowaOferta from '../components/glowna/S13SzczegolowaOferta.astro';
 
 const t = await trescStrony('strona-glowna');
@@ -38,5 +39,5 @@ if (!internetowe) throw new Error('Brak treści strony: src/content/strony/stron
   <S10Technologie t={t.s10_technologie} />
   <S11ACoJesli t={t.s11_a_co_jesli} />
   <S12KimJestesmy t={t.s12_kim_jestesmy} />
-  <S13SzczegolowaOferta t={t.s13_szczegolowa_oferta} />
+  <S13SzczegolowaOferta t={t.s13_szczegolowa_oferta} seoOpis={bezZdaniaNiedostepna(t.s4_oferta.uslugi.find((u: any) => u.nazwa === 'Analiza SEO/GEO')?.opis ?? '')} />
 </Uklad>

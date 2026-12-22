@@ -2,15 +2,17 @@
 // 32 S6 Formularz zgłoszeniowy (wariant C): spis etapów po lewej (przyklejony), 4 etapy jako karty po prawej. Jedno wysłanie na końcu (POST /api/pilotaz).
 // Wybór „chipsami” = zwykłe pola radio/checkbox (działa klawiaturą i bez JS). Godziny telefonu widać tylko po wybraniu kontaktu telefonicznego.
 // Prawo (decyzja 1A): BEZ pola zgody, pod formularzem klauzula informacyjna. Makieta ma checkbox zgody: kod idzie za decyzją.
-// „Zapisz formularz w przeglądarce”: szkic w localStorage tej przeglądarki (strona.ts 6b), do nas trafia dopiero po wysłaniu.
-// Stany (błąd pola, wysyłanie, błąd wysyłki, sukces): te same co „Opisz projekt” (data-formularz, strona.ts 6).
+// „Zapisz formularz w przeglądarce”: szkic w localStorage tej przeglądarki (formularze.ts 6b), do nas trafia dopiero po wysłaniu.
+// Stany (błąd pola, wysyłanie, błąd wysyłki, sukces): te same co „Opisz projekt” (data-formularz, formularze.ts).
 import KlauzulaInformacyjna from '../prawo/KlauzulaInformacyjna.astro';
 import Ikona from '../wspolne/Ikona.astro';
 import { getEntry } from 'astro:content';
+import { TELEFON_PATTERN } from '../../lib/walidacja';
+import { TERMIN_ODPOWIEDZI } from '../../lib/kontakt';
+import Turnstile from '../wspolne/Turnstile.astro';
 interface Props { t: any }
 const { t } = Astro.props;
 const firma = (await getEntry('firma', 'firma'))!.data;
-const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 <section class="s6 baza segment" id="zgloszenie" data-segment="S6 Formularz zgłoszeniowy" aria-labelledby="s6-h">
   <div class="kontener s6-wnetrze">
@@ -67,7 +69,7 @@ const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
               </div>
               <div class="pole">
                 <label class="t-maly naglowkowy" for="p-telefon">Numer telefonu <span class="t-etykieta akcentowy">wymagane</span></label>
-                <input id="p-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="np. 600 100 200" required minlength="9" maxlength="20" pattern="[+0-9 \(\)\-]{9,20}" />
+                <input id="p-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="np. 600 100 200" required minlength="9" maxlength="20" pattern={TELEFON_PATTERN} />
                 <p class="pole-blad t-maly" id="p-telefon-blad" hidden>Wpisz numer telefonu, np. 600 100 200.</p>
               </div>
             </div>
@@ -89,8 +91,9 @@ const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
             <legend><span class="t-etykieta pomocniczy">Etap 4 z 4</span> <span class="t-h4 naglowkowy">{t.etapy[3]}</span></legend>
             <div class="t-maly klauzula-wrap"><KlauzulaInformacyjna id="s6-klauzula" /></div>
             <div class="sr-only" aria-hidden="true"><label for="p-strona-www">Nie wypełniaj</label> <input id="p-strona-www" name="strona_www" type="text" tabindex="-1" autocomplete="off" /></div>
+            <Turnstile />
             <p class="komunikat-blad t-maly" role="alert" data-blad-wysylki hidden>Nie udało się wysłać. Twoje dane zostały w formularzu. Spróbuj ponownie albo napisz na <a href={`mailto:${firma.email}`}>{firma.email}</a>.</p>
-            <p class="t-maly pomocniczy">Odezwiemy się w ciągu 24 godzin.</p>
+            <p class="t-maly pomocniczy">Odezwiemy się {TERMIN_ODPOWIEDZI}.</p>
             <div class="przyciski">
               <button type="submit" class="przycisk przycisk--akcent" data-wyslij>{t.przycisk}</button>
               <button type="button" class="przycisk przycisk--drugi" data-zapisz-szkic hidden>Zapisz formularz w przeglądarce</button>

@@ -2,6 +2,7 @@
 // Zasada: JSON-LD opisuje TYLKO to, co widać na stronie (Google: dane niewidoczne = naruszenie wytycznych [Pamięć]).
 // Jeden graf (@graph) na stronę, stabilne @id, żeby wyszukiwarki i AI łączyły wszystko w jeden podmiot (zasada stała 11).
 import { getEntry, getCollection } from 'astro:content';
+import { cenaWkrotce, faqAktualne } from './statusy.mjs';
 // Typy schema.org (paczka schema-dts, tylko typy, nie trafia do przeglądarki). Literówka w nazwie pola albo zła wartość
 // (np. priceCurency, tekst zamiast liczby) przerywa `npm run check:typy`, zanim JSON-LD zobaczy Google (plan F1, 28.11.2026).
 import type {
@@ -106,7 +107,7 @@ export async function grafStrony(strona: Strona, opts: { url: URL; nazwaStrony: 
   }
 
   if (seo.schema.includes('Service') && !opts.podstrona) {
-    const ceny = (await getCollection('ceny', (c) => c.data.nasza_cena && c.id.startsWith(strona)));
+    const ceny = (await getCollection('ceny', (c) => c.data.nasza_cena && c.id.startsWith(strona) && !cenaWkrotce(c.id)));
     graf.push(usunPuste<Service>({
       '@type': 'Service',
       '@id': `${opts.url.href}#usluga`,
@@ -116,7 +117,7 @@ export async function grafStrony(strona: Strona, opts: { url: URL; nazwaStrony: 
       areaServed: firma.obszar_dzialania,
       // availableLanguage usunięte 28.11.2026: schema.org nie ma tego pola w Service (wyłapał je check:typy). Język obsługi
       // podaje contactPoint organizacji.
-      // Tylko NASZE ceny (nasza_cena=true). „Przykład z rynku” nigdy nie trafia do Offer.
+      // Tylko NASZE ceny (nasza_cena=true). „Przykład z rynku” nigdy nie trafia do Offer, tak samo cena usługi „wkrótce”.
       offers: ceny.map((c) => usunPuste<Offer>({
         '@type': 'Offer',
         name: c.data.nazwa,
@@ -126,7 +127,7 @@ export async function grafStrony(strona: Strona, opts: { url: URL; nazwaStrony: 
   }
 
   if (seo.schema.includes('FAQPage') && !opts.podstrona) {
-    const faq = (await getCollection('faq', (f) => f.data.strony.includes(strona as never))).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+    const faq = (await getCollection('faq', (f) => f.data.strony.includes(strona as never) && faqAktualne(f.data))).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
     // mainEntity na stronie FAQPage; Google nie pokazuje już wyników rozszerzonych FAQ (od 7.05.2026, źródło wtórne),
     // zostawiamy, bo to poprawny opis widocznej treści i tani koszt.
     strona_.mainEntity = faq.map((f): Question => ({

@@ -28,7 +28,7 @@ Nie wyznaczyliśmy inspektora ochrony danych (IOD).
 | Zgodzisz się, żebyśmy pokazali Twoją opinię | imię albo podpis z serwisu, treść i ocena opinii, data, serwis (Google lub Trustpilot) | pokazanie opinii klientów na stronie | art. 6 ust. 1 lit. a RODO (zgoda) | do wycofania zgody; opinię usuniemy ze strony po wiadomości na {{email}} |
 
 ## 3. Komu przekazujemy dane
-- Cloudflare, Inc., USA: hosting strony, odbiór formularzy i ochrona przed atakami;
+- Cloudflare, Inc., USA: hosting strony, odbiór formularzy i ochrona przed atakami{{#turnstile}}; w formularzach także test Turnstile, który na podstawie adresu IP i danych technicznych przeglądarki sprawdza, czy formularz wysyła człowiek{{/turnstile}};
 - Brevo SAS, Francja: przekazanie zgłoszeń z formularzy na naszą skrzynkę e-mail, automatyczne potwierdzenie przyjęcia zgłoszenia, lista „Powiadom mnie” i wysyłka wiadomości o starcie usługi;
 - Apple Distribution International Ltd., Irlandia (iCloud+): skrzynka e-mail {{email}}, na którą trafiają zgłoszenia z formularzy;
 - Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlandia: Google Analytics 4, tylko jeśli zgodzisz się na analitykę;

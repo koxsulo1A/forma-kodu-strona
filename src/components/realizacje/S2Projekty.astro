@@ -3,9 +3,10 @@
 // Filtr kategorii: przyciski z licznikami (aria-pressed) i zdanie „Pokazano X z Y: …” (strona.ts 7b). Bez JS widać wszystkie karty, przyciski są ukryte.
 // Wygląd 1:1 z Figmą 226:243 (Kacper 25.11 16:06): filtry 14 px, aktywny z gradientem fiolet→satyna, karty z KartaRealizacji.
 // Komputer: siatka 4 kolumny. Telefon: jedna karuzela swipe ze wskaźnikiem od 01 (makieta: 2 rzędy po 4; przy filtrze rzędy tracą sens).
+import type { Tresc } from '../../lib/tresc';
 import KartaRealizacji from './KartaRealizacji.astro';
 import { opisListy } from '../../lib/odmiana';
-interface Props { t: any; lista: any[] }
+interface Props { t: Tresc<'strona-realizacje', 's2_projekty'>; lista: any[] }
 const { t, lista } = Astro.props;
 const kategorie = ['Strony', 'Automatyzacje', 'Aplikacje'].map((k) => ({ k, n: lista.filter((r) => r.data.kategoria === k).length })).filter((x) => x.n);
 ---
@@ -26,7 +27,7 @@ const kategorie = ['Strony', 'Automatyzacje', 'Aplikacje'].map((k) => ({ k, n: l
       {lista.map((r) => <li data-karta data-kategoria={r.data.kategoria} data-typ={r.data.typ}><KartaRealizacji r={r} /></li>)}
     </ul>
     <div class="wskaznik-swipe" id="s2-wskaznik" aria-hidden="true">
-      <ol>{lista.map((_, i) => <li aria-current={String(i === 0)}></li>)}</ol>
+      <ol>{lista.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
       <span data-licznik>1 z {lista.length}</span>
     </div>
   </div>

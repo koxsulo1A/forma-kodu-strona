@@ -5,7 +5,6 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 import cloudflare from '@astrojs/cloudflare';
-import node from '@astrojs/node';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { wstawZmienne } from './src/lib/zmienne.mjs';
 import { loadEnv } from 'vite';
@@ -13,6 +12,8 @@ import { loadEnv } from 'vite';
 // Sentry (Kacper 01.12): adres odbiorcy błędów trafia do CSP tylko wtedy, gdy ustawiono PUBLIC_SENTRY_DSN.
 const SENTRY_DSN = process.env.PUBLIC_SENTRY_DSN || loadEnv('production', process.cwd(), 'PUBLIC_').PUBLIC_SENTRY_DSN;
 const SENTRY_HOST = SENTRY_DSN ? ` ${new URL(SENTRY_DSN).origin}` : '';
+// Turnstile (src/lib/turnstile.ts): domena Cloudflare w CSP tylko wtedy, gdy ustawiono klucz strony.
+const TURNSTILE_HOST = process.env.PUBLIC_TURNSTILE_SITE_KEY || loadEnv('production', process.cwd(), 'PUBLIC_').PUBLIC_TURNSTILE_SITE_KEY ? ' https://challenges.cloudflare.com' : '';
 
 // lastmod w sitemap = pole „aktualizacja” z CMS (zasada stała 13), nie data budowania.
 const lastmod = Object.fromEntries(
@@ -26,7 +27,6 @@ const lastmod = Object.fromEntries(
 // Decyzja Kacpra 24.11: wszystko na Cloudflare.
 // 1) PANEL=1 (`npm run build`): strona statyczna + panel Keystatic jako Worker (/keystatic, /api/keystatic, /api/* formularzy).
 // 2) bez PANEL: sama strona, bez panelu. Nie działa od dodania tras /api/* (wymagają adaptera), więc skrypt build:statyczna usunięty 26.11.
-// SERWER=node: ten sam panel na Node (wariant VPS, nieużywany).
 // Lokalnie (`astro dev`) panel działa zawsze i zapisuje do plików.
 const PANEL = process.env.PANEL === '1';
 const DEV = process.argv.includes('dev');
@@ -46,12 +46,12 @@ export default defineConfig({
   // przez co `wrangler preview` (buildy gałęzi PR w Workers Builds) kończył się błędem 10021 (log z 26.11).
   session: false,
   output: 'static', // cała strona prerenderowana: treść w HTML, bez zależności od JS (boty AI nie uruchamiają JS)
-  // Panel Keystatic potrzebuje kodu serwera [Oficjalne: keystatic.com/docs/installation-astro]. Dlatego adapter Node tylko w budowaniu na VPS.
-  // Test 24.11: na Cloudflare (wrangler) i na Node logowanie przekierowuje do GitHub, gdy są ustawione zmienne
-  // KEYSTATIC_GITHUB_CLIENT_ID, KEYSTATIC_GITHUB_CLIENT_SECRET, KEYSTATIC_SECRET. Bez nich obie wersje dają błąd 500.
+  // Panel Keystatic potrzebuje kodu serwera [Oficjalne: keystatic.com/docs/installation-astro].
+  // Test 24.11: na Cloudflare (wrangler) logowanie przekierowuje do GitHub, gdy są ustawione zmienne
+  // KEYSTATIC_GITHUB_CLIENT_ID, KEYSTATIC_GITHUB_CLIENT_SECRET, KEYSTATIC_SECRET. Bez nich panel daje błąd 500.
   // prerenderEnvironment 'node': strony statyczne renderują się w Node, nie w workerd. Bez tego czytnik Keystatic (src/lib/tresc.ts)
   // nie widzi plików na dysku i segmenty z realizacji wychodzą puste, bez błędu (test 24.11).
-  adapter: PANEL ? (process.env.SERWER === 'node' ? node({ mode: 'standalone' }) : cloudflare({ prerenderEnvironment: 'node' })) : undefined,
+  adapter: PANEL ? cloudflare({ prerenderEnvironment: 'node' }) : undefined,
   integrations: [
     react(),
     ...(PANEL || DEV ? [keystatic()] : []),
@@ -70,17 +70,15 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.trustpilot.com",
+        "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
         `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com${SENTRY_HOST}`,
         "font-src 'self'",
-        // Widżet opinii Trustpilot (decyzja 24.11, wariant B), ładowany dopiero po zgodzie na treści zewnętrzne.
-        "frame-src 'self' https://widget.trustpilot.com",
+        `frame-src 'self'${TURNSTILE_HOST}`,
         "form-action 'self'",
         "base-uri 'self'",
         "object-src 'none'",
       ],
-      // Dopisz tu domenę skryptu widżetu opinii Google, gdy Kacper wybierze dostawcę (pole widzet_google.skrypt_url).
-      scriptDirective: { resources: ["'self'", 'https://www.googletagmanager.com', 'https://widget.trustpilot.com'] },
+      scriptDirective: { resources: ["'self'", 'https://www.googletagmanager.com', ...(TURNSTILE_HOST ? [TURNSTILE_HOST.trim()] : [])] },
     },
   },
   image: { responsiveStyles: true },

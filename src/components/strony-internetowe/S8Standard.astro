@@ -2,8 +2,9 @@
 // 28 S8 Standard strony. Kacper 25.11 16:06: układ i ruch jak S4 — po lewej blok z tłem jak karty S3 (nagłówek
 // i opcjonalny podnagłówek z panelu), przyklejony przy przewijaniu; po prawej cechy z ✓ rozdzielone liniami,
 // odsłaniane po kolei. Telefon: blok nad listą.
+import type { Tresc } from '../../lib/tresc';
 import Ikona from '../wspolne/Ikona.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-strony-internetowe', 's8_standard'> }
 const { t } = Astro.props;
 const naglowek = String(t.naglowek ?? '').replace(/:\s*$/, '');
 ---

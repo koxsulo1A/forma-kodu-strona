@@ -1,8 +1,9 @@
 ---
 // 30 S5 Czego nie obiecamy (Figma 239:287, wariant C, statyczny): wszystko wyśrodkowane, nadtytuł, pytanie 64 px, pigułki 2×2 z czerwonym ✗, podpis.
 // Telefon: pigułki jedna pod drugą.
+import type { Tresc } from '../../lib/tresc';
 import Ikona from '../wspolne/Ikona.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-analiza-seo-geo', 's5_nie_obiecamy'> }
 const { t } = Astro.props;
 ---
 <section class="s5 baza segment" id="nie-obiecamy" data-segment="S5 Czego nie obiecamy" aria-labelledby="s5-h">

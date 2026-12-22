@@ -1,7 +1,8 @@
 ---
 // 28 S10 Dostępność w małej firmie: przepływ od lewej do prawej (wariant 2 z impeccable live, 01.12). Pytanie startowe → dwa przypadki (mikroprzedsiębiorca / 10+ osób) → zielony blok „Co robimy my”.
 // Fakty prawne z makiety: ustawa z 26.04.2024 r. (Dz.U. 2024 poz. 731), stosowanie od 28.06.2025 r., GUS 2021 (5,4 mln, 14,3%). [Sprawdź przed wdrożeniem]
-interface Props { t: any }
+import type { Tresc } from '../../lib/tresc';
+interface Props { t: Tresc<'strona-strony-internetowe', 's10_obowiazek'> }
 const { t } = Astro.props;
 ---
 <section class="s10 baza segment" id="obowiazek" data-segment="S10 Dostępność w małej firmie" aria-labelledby="s10-h">
@@ -13,7 +14,7 @@ const { t } = Astro.props;
     <div class="drzewo">
       <div class="start karta-p"><h3 class="t-h4 naglowkowy">{t.start.tytul}</h3><p class="t-tresc">{t.start.opis}</p></div>
       <ul role="list" class="galezie">
-        {t.galezie.map((g: any) => (
+        {t.galezie.map((g) => (
           <li><p class="t-etykieta znacznik">{g.etykieta}</p><div class="karta-p ramka"><h3 class="t-h4 naglowkowy">{g.tytul}</h3><p class="t-tresc">{g.opis}</p></div></li>
         ))}
       </ul>

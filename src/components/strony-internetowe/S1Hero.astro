@@ -1,11 +1,12 @@
 ---
 // 28 S1 Hero (podział 60/40; okruszki nad hero rysuje Uklad.astro): pytanie klienta w H1, dwa przyciski, notka o sklepie, etykiety atutów; po prawej okno przykładowej strony.
+import type { Tresc } from '../../lib/tresc';
 import OknoGabinetu from '../wspolne/OknoGabinetu.astro';
 import OcenaMala from '../opinie/OcenaMala.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-strony-internetowe', 's1_hero'> }
 const { t } = Astro.props;
 ---
-<section class="s1 baza segment" id="start" data-segment="S1 Hero" aria-labelledby="s1-h">
+<section class="s1 baza segment" id="start" data-segment="S1 Hero" data-ruch-wlasny aria-labelledby="s1-h">
   <div class="kontener s1-wnetrze">
     <div class="podzial">
       <div class="tekst">

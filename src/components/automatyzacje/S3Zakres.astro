@@ -5,13 +5,14 @@
 // na jasnym tle przycisk czarny z cieniem. „Wkrótce.” na początku opisu (bez plakietki). Telefon: zakresy jeden pod drugim.
 // Zdjęcia zakresów (Kacper 04.12, Figma 29 S3): ekran adekwatny do zakresu, w motywie bloku (ciemne bloki = ciemny ekran, zasłona 72%;
 // jasny i pudrowy = jasny ekran, zasłona 80%); rozmycie 6/5 px.
+import type { Tresc } from '../../lib/tresc';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 import { sterowana, wkrotcePoNazwie } from '../../lib/statusy.mjs';
 const zaslony = [72, 80, 80, 72] as const;
-interface Props { t: any }
+interface Props { t: Tresc<'strona-automatyzacje', 's3_zakres'> }
 const { t } = Astro.props;
 // Dwa zakresy („wiele procesów”, „recepcjonista”) mają status z panelu „Statusy usług”; reszta według pola „status” z treści strony.
-const zakresy = t.zakresy.map((z: any) => ({ ...z, wkrotce: sterowana(z.nazwa) ? wkrotcePoNazwie(z.nazwa) : z.status === 'wkrótce' }));
+const zakresy = t.zakresy.map((z) => ({ ...z, wkrotce: sterowana(z.nazwa) ? wkrotcePoNazwie(z.nazwa) : z.status === 'wkrótce' }));
 const rzedy = [zakresy.slice(0, 2), zakresy.slice(2, 4)];
 ---
 <section class="s3 baza segment" id="zakres" data-segment="S3 Zakres" aria-labelledby="s3-h">
@@ -20,7 +21,7 @@ const rzedy = [zakresy.slice(0, 2), zakresy.slice(2, 4)];
     {t.lead && <p class="t-tresc-l pomocniczy">{t.lead}</p>}
   </div>
   <ul role="list" class="polowy">
-    {rzedy.flat().map((z: any, i: number) => (
+    {rzedy.flat().map((z, i) => (
       <li class:list={['polowa', ['ciemna', 'jasna', 'pudrowa', 'ciemna'][i % 4], i % 2 ? 'prawa' : 'lewa']}>
         <ZdjecieTla nazwa={`automatyzacje-s3-${i + 1}`} zaslona={zaslony[i % 4]} rozmycie={6} szerokosci={[640, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" />
         <div class="tresc">

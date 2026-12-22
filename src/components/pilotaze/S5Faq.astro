@@ -2,11 +2,13 @@
 // 32 S5 FAQ (Figma 224:1141, wariant D): biała baza W2, panel odpowiedzi jest wycięciem (widać kratkę W1) z ciemnym obrysem;
 // spis pytań po lewej (zakładki pionowe), panel odpowiedzi po prawej. Kacper 25.11 16:06: 1:1 z Figmą. Strona.ts 9: klik, strzałki ←/→, Home/End.
 // Pytania z kolekcji FAQ (strony: pilotaze). Bez JS: spis ukryty, wszystkie odpowiedzi widoczne pod pytaniami. Telefon: spis nad panelem.
+import type { Tresc } from '../../lib/tresc';
 import { getCollection, render } from 'astro:content';
+import { faqAktualne } from '../../lib/statusy.mjs';
 import Ikona from '../wspolne/Ikona.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-pilotaze', 's5_faq'> }
 const { t } = Astro.props;
-const faq = (await getCollection('faq', (f) => f.data.strony.includes('pilotaze'))).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const faq = (await getCollection('faq', (f) => f.data.strony.includes('pilotaze') && faqAktualne(f.data))).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const pytania = await Promise.all(faq.map(async (f) => ({ pytanie: f.data.pytanie, Tresc: (await render(f)).Content })));
 const start = Math.min(2, pytania.length - 1); // makieta: otwarte „Kto wykonuje pracę?”
 ---
@@ -16,7 +18,7 @@ const start = Math.min(2, pytania.length - 1); // makieta: otwarte „Kto wykonu
     <div class="uklad">
       <div role="tablist" aria-label="Pytania" aria-orientation="vertical" class="spis" hidden>
         {pytania.map((p, i) => (
-          <button type="button" role="tab" id={`s5-z-${i}`} aria-controls={`s5-o-${i}`} aria-selected={String(i === start)} tabindex={i === start ? 0 : -1}>
+          <button type="button" role="tab" id={`s5-z-${i}`} aria-controls={`s5-o-${i}`} aria-selected={i === start ? 'true' : 'false'} tabindex={i === start ? 0 : -1}>
             <span>{p.pytanie}</span><Ikona nazwa="caret" rozmiar={20} class="strzalka" />
           </button>
         ))}

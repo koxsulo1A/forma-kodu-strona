@@ -1,8 +1,9 @@
 ---
 // 32 S3 Jak działa pilotaż (wariant B): nagłówek po lewej, pionowa oś 5 kroków. Kroki minięte przy przewijaniu dostają ✓ (data-os-pionowa, strona.ts 9c),
 // pierwszy niezaliczony jest podświetlony (tak jak stepper na makiecie). Bez JS: zwykła numerowana lista.
+import type { Tresc } from '../../lib/tresc';
 import Ikona from '../wspolne/Ikona.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-pilotaze', 's3_jak_dziala'> }
 const { t } = Astro.props;
 ---
 <section class="s3 baza segment" id="jak-dziala" data-segment="S3 Jak działa pilotaż" aria-labelledby="s3-h">
@@ -12,7 +13,7 @@ const { t } = Astro.props;
       {t.lead && <p class="t-tresc pomocniczy">{t.lead}</p>}
     </header>
     <ol role="list" class="os" data-os-pionowa>
-      {t.kroki.map((k: any, i: number) => (
+      {t.kroki.map((k, i) => (
         <li data-krok-osi class:list={[{ przeszly: i === 0 }]}>
           <span class="nr t-etykieta" aria-hidden="true"><span class="cyfra">{i + 1}</span><span class="haczyk"><Ikona nazwa="check" rozmiar={14} /></span></span>
           <div class="tresc"><h3 class="t-h4 naglowkowy">{k.tytul}</h3><p class="t-tresc">{k.opis}</p></div>

@@ -2,8 +2,9 @@
 // 36 S3 Co dostajesz, wariant B (Figma 733:1252), układ „mozaika” wybrany w trybie live 02.12: sześć elementów standardu w kolorowych kaflach 4 kolumny. Telefon: jedna karta swipe ze wskaźnikiem (wzorzec makiety 28), start od 01.
 // Zdjęcie w tle każdego kafla (36 S3 „ŻYWA STRONA”, Kacper 03.12): zasłona 68% na kaflach niebieskim i fioletowym, 85% na pozostałych; rozmycie 6/5 px.
 // Kacper 04.12: pod rozmytym zdjęciem kratka 24 px (jak 27b S4); kafle zielony i piaskowy z mocniejszą zasłoną i ciemniejszym tekstem (kontrast).
+import type { Tresc } from '../../lib/tresc';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-sklepy-internetowe', 's3_zakres'> }
 const zdjecia = ['sklepy-s3-1', 'sklepy-s3-2', 'sklepy-s3-3', 'sklepy-s3-4', 'sklepy-s3-5', 'sklepy-s3-6'];
 const zaslony = [85, 68, 68, 85, 85, 85] as const;
 const { t } = Astro.props;
@@ -17,7 +18,7 @@ const dwa = (i: number) => String(i + 1).padStart(2, '0');
       {t.lead && <p class="t-tresc-l pomocniczy lead">{t.lead}</p>}
     </header>
     <ul role="list" class="siatka" tabindex="0" aria-label={t.naglowek}>
-      {t.punkty.map((p: any, i: number) => (
+      {t.punkty.map((p, i) => (
         <li class="karta">
           {zdjecia[i] && <ZdjecieTla nazwa={zdjecia[i]} zaslona={zaslony[i]} rozmycie={6} sizes="(min-width: 1024px) 50vw, 85vw" />}
           <span class="znak" aria-hidden="true">✓</span>

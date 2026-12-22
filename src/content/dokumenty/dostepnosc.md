@@ -36,7 +36,7 @@ Znamy kilka niedoskonałości. Wymieniamy je tutaj, nawet jeśli nie wszystkie o
 - **Na telefonie** przycisk ustawień dostępności może zasłonić fragment treści albo przycisku, a okienko cookies zakrywa ten przycisk, dopóki go nie zamkniesz. Problem wykryliśmy w testach z 26 listopada i 1 grudnia 2026 r.
 - **Część małych celów dotyku** (m.in. linki do źródeł, linki w stopce, terminy w ilustracjach) może mieć mniej niż 44 px wysokości. Część takich miejsc już poprawiliśmy, ale nie sprawdziliśmy jeszcze wszystkich.
 
-Test z czytnikiem ekranu (NVDA, VoiceOver) i na telefonie został wykonany bez zastrzeżeń. Powtórzymy go po publikacji strony i zaktualizujemy tę listę. Jeśli trafisz na inną barierę, daj znać, a poprawimy ją jak najszybciej.
+Test z czytnikiem ekranu (NVDA, VoiceOver) i na telefonie nie wykazał innych problemów niż wymienione wyżej. Powtórzymy go po publikacji strony i zaktualizujemy tę listę. Jeśli trafisz na inną barierę, daj znać, a poprawimy ją jak najszybciej.
 
 ## Skróty klawiszowe
 Strona nie używa własnych skrótów klawiszowych. Zakładki obsługują standardowo strzałki, Home i End, a klawisz Escape zamyka otwarte menu i okna.

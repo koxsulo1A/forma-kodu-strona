@@ -1,14 +1,11 @@
 // Zachowania wspólne dla wszystkich stron (jeden mały moduł, bez bibliotek). Strona działa bez niego: treść jest w HTML,
 // a każdy element ma wersję „bez JS” (przyciski-27-29.md, kolumna „Bez JS”).
-// Spis: 1 pasek i postęp przewijania, 2 boczny wskaźnik segmentów, 3 motyw, 4 dostępność, 5 sheety i menu, 6 formularz,
+// Spis: 1 pasek i postęp przewijania, 2 boczny wskaźnik segmentów, 3 motyw, 4 dostępność, 5 sheety i menu, 6 formularze → formularze.ts,
 // 7 wskaźniki swipe, 8 akordeon, 9 zakładki, 10 rozwijanie grupowe (S8) i stosy kart (S10).
+// Klikalne przykłady (okna w hero, czaty) → przyklady.ts.
 
-import { zglosBlad } from './bledy';
 import { opisListy } from '../lib/odmiana';
-const html = document.documentElement;
-const ograniczRuch = () => html.classList.contains('bez-ruchu') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-const zapisz = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* tryb prywatny */ } };
-const czytaj = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+import { html, ograniczRuch, zapisz } from './wspolne';
 
 // ---------- 1. Pasek: chowa się przy przewijaniu w dół, wraca w górę (próg 80 px). Pasek postępu 0–100%. ----------
 const PROG = 80;
@@ -204,99 +201,6 @@ matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matc
   addEventListener('scroll', () => { if (html.classList.contains('pasek-schowany')) zamknijWszystkie(); }, { passive: true });
 }
 
-// ---------- 6. Formularz „Opisz projekt” (stany R19: błąd pola, wysyłanie, błąd wysyłki, sukces) ----------
-document.querySelectorAll<HTMLFormElement>('[data-formularz]').forEach((f) => {
-  const wyslij = f.querySelector<HTMLButtonElement>('[data-wyslij]')!;
-  const bladWysylki = f.querySelector<HTMLElement>('[data-blad-wysylki]')!;
-  const sukces = f.nextElementSibling as HTMLElement;
-  const pola = [...f.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]')];
-  const sprawdz = (p: HTMLInputElement | HTMLTextAreaElement) => {
-    const v = p.value.trim();
-    // Telefon (audyt 25.11): ten sam warunek co atrybut pattern (cyfry, spacje, +, nawiasy, myślnik; 9–20 znaków) i co najmniej 9 cyfr.
-    const ok = p.type === 'radio' ? !!f.querySelector(`input[name="${p.name}"]:checked`) : p.type === 'checkbox' ? (p as HTMLInputElement).checked
-      : v !== '' && (p.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))
-        && (p.type !== 'tel' || (/^[+0-9 ()-]{9,20}$/.test(v) && v.replace(/\D/g, '').length >= 9));
-    const blad = document.getElementById(`${p.id}-blad`);
-    p.setAttribute('aria-invalid', String(!ok));
-    const opisy = (p.getAttribute('aria-describedby') ?? '').split(' ').filter((x) => x && x !== blad?.id);
-    if (!ok && blad) opisy.push(blad.id);
-    if (opisy.length) p.setAttribute('aria-describedby', opisy.join(' ')); else p.removeAttribute('aria-describedby');
-    if (blad) blad.hidden = ok;
-    return ok;
-  };
-  pola.forEach((p) => p.addEventListener('blur', () => { if (p.getAttribute('aria-invalid')) sprawdz(p); }));
-  // Grupa radio (32 S6): wybór dowolnej opcji zdejmuje błąd z pierwszej (to ona ma required).
-  pola.filter((p) => p.type === 'radio').forEach((p) => f.querySelectorAll(`input[name="${p.name}"]`).forEach((r) => r.addEventListener('change', () => { if (p.getAttribute('aria-invalid')) sprawdz(p); })));
-  f.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (f.getAttribute('aria-busy') === 'true') return; // blokada podwójnego wysłania
-    const zle = pola.filter((p) => !sprawdz(p));
-    if (zle.length) { zle[0].focus(); return; }
-    bladWysylki.hidden = true;
-    f.setAttribute('aria-busy', 'true');
-    pola.forEach((p) => (p.readOnly = true));
-    wyslij.setAttribute('aria-busy', 'true');
-    // Tabela ruchu: „Wysyłanie” + 4 kropki, potem „Wysłano!” (ok. 1,2 s). Bez ruchu: sama zmiana tekstu.
-    const etykieta = wyslij.textContent;
-    const ruch = !ograniczRuch();
-    wyslij.innerHTML = ruch ? 'Wysyłanie<span class="kropki" aria-hidden="true"><span>.</span><span>.</span><span>.</span><span>.</span></span>' : 'Wysyłanie…';
-    try {
-      // Limit 20 s: wolne łącze albo zawieszony serwer kończy się komunikatem, a nie wiecznym „Wysyłanie…”.
-      const limit = new AbortController();
-      const stoper = setTimeout(() => limit.abort(), 20000);
-      const odp = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' }, signal: limit.signal }).finally(() => clearTimeout(stoper));
-      if (!odp.ok) throw new Error(`Formularz ${new URL(f.action).pathname}: odpowiedź ${odp.status}`);
-      const email = (f.querySelector('input[type=email]') as HTMLInputElement).value;
-      if (f.dataset.szkic) { try { localStorage.removeItem(f.dataset.szkic); } catch { /* tryb prywatny */ } }
-      wyslij.removeAttribute('aria-busy');
-      wyslij.textContent = 'Wysłano!';
-      if (ruch) await new Promise((r) => setTimeout(r, 600));
-      wyslij.textContent = etykieta;
-      f.hidden = true;
-      sukces.hidden = false;
-      sukces.querySelector('[data-sukces-email]')!.textContent = email;
-      sukces.querySelector<HTMLElement>('[data-sukces-naglowek]')?.focus();
-    } catch (blad) {
-      zglosBlad(blad);
-      bladWysylki.hidden = false;
-      wyslij.textContent = 'Spróbuj ponownie';
-    } finally {
-      f.removeAttribute('aria-busy');
-      wyslij.removeAttribute('aria-busy');
-      pola.forEach((p) => (p.readOnly = false));
-    }
-  });
-});
-
-// ---------- 6b. Szkic formularza w tej przeglądarce (32 S6, data-szkic="klucz"): przycisk zapisuje, przy wejściu wraca. Do nas nic nie idzie. ----------
-document.querySelectorAll<HTMLFormElement>('form[data-szkic]').forEach((f) => {
-  const klucz = f.dataset.szkic!;
-  const przycisk = f.querySelector<HTMLButtonElement>('[data-zapisz-szkic]');
-  const stan = f.querySelector<HTMLElement>('[data-szkic-stan]');
-  f.querySelector<HTMLElement>('[data-szkic-info]')?.removeAttribute('hidden');
-  if (!przycisk) return;
-  przycisk.hidden = false;
-  const pomin = new Set(['strona_www']);
-  przycisk.addEventListener('click', () => {
-    const dane: Record<string, string[]> = {};
-    new FormData(f).forEach((v, k) => { if (!pomin.has(k) && typeof v === 'string') (dane[k] ??= []).push(v); });
-    zapisz(klucz, JSON.stringify(dane));
-    if (stan) stan.textContent = 'Zapisano w tej przeglądarce. Możesz wrócić i dokończyć później.';
-  });
-  const zapisane = czytaj(klucz);
-  if (!zapisane) return;
-  try {
-    const dane = JSON.parse(zapisane) as Record<string, string[]>;
-    f.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[name], textarea[name]').forEach((p) => {
-      const w = dane[p.name];
-      if (!w || pomin.has(p.name)) return;
-      if (p instanceof HTMLInputElement && (p.type === 'checkbox' || p.type === 'radio')) p.checked = w.includes(p.value);
-      else p.value = w[0] ?? '';
-    });
-    if (stan) stan.textContent = 'Wczytaliśmy formularz zapisany wcześniej w tej przeglądarce.';
-  } catch { /* uszkodzony szkic: pomijamy */ }
-});
-
 // ---------- 7. Wskaźnik swipe (telefon): aktywna kropka = karta przy lewej krawędzi ----------
 // data-petla: nieskończona pętla (zasada mobile 28, listy realizacji i opinii). Przed i za kartami dokładamy kopie
 // (aria-hidden + inert, bez fokusu), a po zatrzymaniu przewijania przeskakujemy niewidocznie do oryginału.
@@ -473,97 +377,6 @@ document.querySelectorAll<HTMLElement>('[data-os-pionowa]').forEach((os) => {
   kroki.slice(1).forEach((el) => obs.observe(el));
 });
 
-// ---------- 9d. Klikalna rozmowa z botem (29 S1, przykład): dni → propozycja godziny → Tak / Nie ----------
-document.querySelectorAll<HTMLElement>('[data-czat-demo]').forEach((czat) => {
-  const lista = czat.querySelector<HTMLElement>('[data-czat-wiadomosci]')!;
-  const odp = czat.querySelector<HTMLElement>('[data-czat-odpowiedzi]')!;
-  const start = { html: lista.innerHTML, przyciski: odp.innerHTML };
-  const dodaj = (kto: 'klient' | 'asystent', tekst: string) => {
-    const li = document.createElement('li');
-    li.className = `dymek ${kto} nowy`;
-    const s = document.createElement('small');
-    s.textContent = kto === 'klient' ? 'Klient' : 'Asystent';
-    li.append(s, tekst);
-    // klasy z zakresu stylów komponentu (Astro dopisuje atrybut data-astro-cid-*)
-    const wzor = lista.querySelector('li');
-    if (wzor) [...wzor.attributes].filter((a) => a.name.startsWith('data-astro-cid')).forEach((a) => { li.setAttribute(a.name, a.value); s.setAttribute(a.name, a.value); });
-    lista.append(li);
-    // Okno czatu ma stałą wysokość: nowe wiadomości przewijają listę do dołu (Kacper 25.11 16:06).
-    lista.scrollTo({ top: lista.scrollHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  };
-  const przyciski = (opcje: [string, string][]) => {
-    const wzor = odp.querySelector('button');
-    const cid = wzor ? [...wzor.attributes].filter((a) => a.name.startsWith('data-astro-cid')) : [];
-    odp.replaceChildren(...opcje.map(([tekst, akcja]) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.textContent = tekst; b.dataset.czat = akcja;
-      if (akcja === 'od-nowa') b.className = 'od-nowa';
-      cid.forEach((a) => b.setAttribute(a.name, a.value));
-      return b;
-    }));
-    (odp.querySelector('button') as HTMLButtonElement | null)?.focus({ preventScroll: true });
-  };
-  odp.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-czat]');
-    if (!b) return;
-    const akcja = b.dataset.czat;
-    if (akcja === 'od-nowa') { lista.innerHTML = start.html; lista.scrollTop = 0; odp.innerHTML = start.przyciski; (odp.querySelector('button') as HTMLButtonElement | null)?.focus({ preventScroll: true }); return; }
-    dodaj('klient', b.textContent ?? '');
-    if (akcja === 'dni') { dodaj('asystent', 'Jasne, mam w te dni miejsce o godzinie 11–12. Pasuje?'); przyciski([['Tak', 'tak'], ['Nie', 'nie']]); }
-    else { dodaj('asystent', akcja === 'tak' ? 'Jasne, to widzimy się na treningu!' : 'Szkoda, może spróbujemy inne dni?'); przyciski([['Zacznij od nowa', 'od-nowa']]); }
-  });
-});
-
-// ---------- 9g. Okna w hero 29 S1 (Figma 617:1775): czat → diagram → recepcjonista → czat, zmiana przewinięciem w dół ----------
-// Każde okno stoi 6 s, potem kolumna przesuwa się o jedno okno w górę (700 ms). Najechanie, fokus albo klik w okno zatrzymuje
-// zmianę (klik w czat: do końca wizyty, żeby dokończyć rozmowę). Niewidoczne okna są inert. Bez ruchu: okna jedno pod drugim.
-document.querySelectorAll<HTMLElement>('[data-okna]').forEach((okna) => {
-  const tor = okna.querySelector<HTMLElement>('[data-okna-tor]');
-  const lista = [...okna.querySelectorAll<HTMLElement>('[data-okno]')];
-  if (!tor || lista.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  okna.classList.add('karuzela');
-  const kopia = lista[0].cloneNode(true) as HTMLElement; // płynne przejście z ostatniego na pierwszy
-  kopia.setAttribute('aria-hidden', 'true'); kopia.inert = true; kopia.removeAttribute('data-okno');
-  kopia.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
-  tor.append(kopia);
-  let i = 0, stop = false, najechane = false;
-  const krok = () => lista[0].offsetHeight + parseFloat(getComputedStyle(tor).rowGap || '0');
-  const ustaw = (n: number, anim: boolean) => {
-    tor.style.transition = anim ? 'transform 700ms cubic-bezier(0.65, 0, 0.35, 1)' : 'none';
-    tor.style.transform = `translate3d(0, ${-n * krok()}px, 0)`;
-    lista.forEach((o, j) => { o.inert = j !== n % lista.length; });
-  };
-  ustaw(0, false);
-  // Mały przycisk ↑/↓ pod oknami (Kacper 25.11 17:36): przełącza od razu i liczy 6 s od nowa; nie zatrzymuje zmiany na stałe.
-  const ster = okna.parentElement?.querySelector<HTMLElement>('[data-okna-sterowanie]');
-  const licznik = ster?.querySelector<HTMLElement>('[data-okna-licznik]');
-  const opisz = () => { if (licznik) licznik.textContent = `${(i % lista.length) + 1} / ${lista.length}`; };
-  let powrot = 0;
-  const idz = (d: number) => {
-    clearTimeout(powrot);
-    if (i >= lista.length) { i = 0; ustaw(0, false); void tor.offsetHeight; } // klik w trakcie powrotu z kopii na pierwsze okno
-    if (d < 0 && i === 0) { i = lista.length; ustaw(i, false); void tor.offsetHeight; } // z pierwszego na ostatnie: start z kopii
-    i += d;
-    ustaw(i, true);
-    if (i >= lista.length) { i = lista.length; powrot = window.setTimeout(() => { i = 0; ustaw(0, false); opisz(); }, 720); }
-    opisz();
-  };
-  let zegar = 0;
-  const startuj = () => { clearInterval(zegar); zegar = window.setInterval(() => { if (!stop && !najechane && !document.hidden) idz(1); }, 6000); };
-  startuj();
-  if (ster) {
-    ster.hidden = false;
-    opisz();
-    ster.querySelectorAll<HTMLButtonElement>('[data-okna-krok]').forEach((b) => b.addEventListener('click', () => { idz(Number(b.dataset.oknaKrok)); startuj(); }));
-  }
-  okna.addEventListener('pointerenter', () => { najechane = true; });
-  okna.addEventListener('pointerleave', () => { najechane = false; });
-  okna.addEventListener('focusin', () => { najechane = true; });
-  okna.addEventListener('focusout', () => { najechane = false; });
-  okna.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('button')) stop = true; });
-  addEventListener('resize', () => ustaw(i % lista.length, false));
-});
-
 // ---------- 9e. Odsłona przy wejściu w ekran (29 S5 stos kart, 29 S6 stepper): klasa .widoczny raz, gdy segment jest w 25% widoczny ----------
 {
   const odslony = [...document.querySelectorAll<HTMLElement>('[data-odslon]')];
@@ -644,59 +457,9 @@ document.querySelectorAll<HTMLElement>('[data-rozwin-grupa]').forEach((grupa) =>
   });
 }
 
-// ---------- 9f. 27 S1: klikalne okno strony i czat w ilustracji (plansze 450:1815 i 450:1947, dane przykładowe) ----------
-{
-  document.querySelectorAll<HTMLElement>('[data-okno-demo]').forEach((okno) => {
-    const terminy = [...okno.querySelectorAll<HTMLButtonElement>('[data-termin]')];
-    const rezerwuj = okno.querySelector<HTMLButtonElement>('[data-rezerwuj]')!;
-    const potw = okno.querySelector<HTMLElement>('[data-potwierdzenie]')!;
-    let wybrany = '';
-    terminy.forEach((b) => b.addEventListener('click', () => {
-      wybrany = b.textContent ?? '';
-      terminy.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      rezerwuj.textContent = `Zarezerwuj ${wybrany}`;
-      rezerwuj.hidden = false; potw.hidden = true; rezerwuj.classList.remove('zwija');
-    }));
-    rezerwuj.addEventListener('click', () => {
-      if (!wybrany) { terminy[0]?.focus(); terminy.forEach((x) => x.animate?.([{ borderColor: 'var(--fk-akcent)' }, {}], { duration: 600 })); return; }
-      const pokaz = () => { rezerwuj.hidden = true; potw.textContent = `✓ Zarezerwowano: ${wybrany}`; potw.hidden = false; };
-      if (ograniczRuch()) { pokaz(); return; }
-      rezerwuj.classList.add('zwija');
-      setTimeout(pokaz, 300);
-    });
-  });
-  const czat = document.querySelector<HTMLElement>('[data-czat-hero]');
-  if (czat) {
-    const lista = czat.querySelector<HTMLElement>('[data-czat-lista]')!;
-    const cid = [...(lista.querySelector('li')?.attributes ?? [])].filter((a) => a.name.startsWith('data-astro-cid'));
-    const dymek = (kto: 'klient' | 'asystent', tekst: string, klasa = '') => {
-      const li = document.createElement('li');
-      li.className = `dymek ${kto} nowy ${klasa}`.trim();
-      const s = document.createElement('small');
-      s.textContent = kto === 'klient' ? 'Klient' : 'Asystent';
-      li.append(s, tekst);
-      [li, s].forEach((e) => cid.forEach((a) => e.setAttribute(a.name, a.value)));
-      lista.append(li);
-      lista.scrollTo({ top: lista.scrollHeight, behavior: ograniczRuch() ? 'auto' : 'smooth' });
-      return li;
-    };
-    lista.scrollTop = lista.scrollHeight;
-    czat.querySelectorAll<HTMLButtonElement>('[data-odpowiedz]').forEach((b) => b.addEventListener('click', () => {
-      const pytanie = b.textContent ?? '', odp = b.dataset.odpowiedz!;
-      const dalej = () => {
-        const fokus = document.activeElement === b;
-        const nast = (b.nextElementSibling ?? b.previousElementSibling) as HTMLElement | null;
-        b.remove(); dymek('klient', pytanie);
-        if (fokus) (nast ?? lista).focus();
-      };
-      if (ograniczRuch()) { dalej(); dymek('asystent', odp); return; }
-      b.classList.add('wcisnieta');
-      setTimeout(() => {
-        dalej();
-        let pisze: HTMLElement | null = null;
-        setTimeout(() => { pisze = dymek('asystent', '• • •', 'pisze'); pisze.setAttribute('aria-hidden', 'true'); }, 600);
-        setTimeout(() => { pisze?.remove(); dymek('asystent', odp); }, 1200);
-      }, 100);
-    }));
-  }
-}
+// ---------- 11. „Planowany koniec” realizacji (src/lib/okres.ts) ----------
+// Strona jest budowana raz, a termin mija później: miniony plan usuwamy przy wyświetleniu, żeby nie wyglądał na opóźnienie.
+document.querySelectorAll<HTMLElement>('[data-plan-do]').forEach((el) => {
+  if (Date.parse(el.dataset.planDo!) > Date.now()) return;
+  el.textContent = (el.textContent ?? '').replace(/, planowany koniec [\d.]+/, '');
+});

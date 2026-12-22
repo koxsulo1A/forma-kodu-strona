@@ -4,7 +4,8 @@
 // Ruch (Figma 513:1038): segment przypięty; na starcie nagłówek i słupek „12 000”, każdy odcinek przewijania dokłada kolejny słupek
 // (rośnie 0,4 s), przy ostatnim po 0,3 s pojawia się „7,5%” z obserwacją (ruch.ts, krokiPrzypiete). Bez JS / „ogranicz ruch”: wszystko widać.
 // Wysokości i kolory w klasach poz0–poz3 (nie w0–w3: .w1 to globalne wycięcie W1) (CSP blokuje atrybut style). Telefon: słupki poziome jeden pod drugim.
-interface Props { t: any }
+import type { Tresc } from '../../lib/tresc';
+interface Props { t: Tresc<'strona-analiza-seo-geo', 's6_lejek'> }
 const { t } = Astro.props;
 const fmt = (n: number) => n.toLocaleString('pl-PL', { useGrouping: 'always' } as any);
 // Liczby pokazujemy tylko z podanym źródłem (zrodlo + data). Bez źródła: numer etapu, bez wymyślonych wartości (review 14.12, R-034).
@@ -21,7 +22,7 @@ const ostatni = t.etapy.length - 1;
       <p class="obserwacja">{t.obserwacja}</p>
     </div>
     <ol role="list" class="slupki">
-      {t.etapy.map((e: any, i: number) => (
+      {t.etapy.map((e, i) => (
         <li class={`poz${Math.min(i, 3)}`} data-krok={i}>
           <span class="liczba naglowkowy">{t.zrodlo ? fmt(e.liczba) : String(i + 1).padStart(2, '0')}</span>
           <span class="slupek" aria-hidden="true"></span>

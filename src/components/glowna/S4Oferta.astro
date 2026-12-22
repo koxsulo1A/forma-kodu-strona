@@ -3,10 +3,11 @@
 // Pole „status” jest w panelu, ale na komputerze go nie pokazujemy (decyzja schematu); „wkrótce” widać po obrysie i w treści.
 // Zdjęcia w każdym kafelku (27b S6 „ŻYWA STRONA”, Kacper 03.12): treść ekranu dopasowana do usługi, zasłona 74% w kolorze kafla, rozmycie 6/5 px.
 // Telefon: każdy rząd jako karta swipe ze wskaźnikiem od 01 (makieta 375 / S4).
+import type { Tresc } from '../../lib/tresc';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
 import OcenaMala from '../opinie/OcenaMala.astro';
-import { wkrotcePoNazwie, bezZdaniaNiedostepna } from '../../lib/statusy.mjs';
-interface Props { t: any }
+import { sterowana, wkrotcePoNazwie, bezZdaniaNiedostepna } from '../../lib/statusy.mjs';
+interface Props { t: Tresc<'strona-glowna', 's4_oferta'> }
 const { t } = Astro.props;
 const u = t.uslugi;
 const kafel = (x: any, styl: string, duzy = false) => ({ ...x, styl, duzy });
@@ -14,7 +15,7 @@ const zdjecia = ['glowna-s6-strony', 'glowna-s6-wordpress', 'glowna-s6-naprawa',
 const wszystkie = [
   kafel(u[0], 'zielen', true), kafel(u[1], 'niebieski'),
   kafel(u[2], 'bialy'), kafel(u[3], 'bialy'), kafel(u[4], 'bialy'), kafel(u[5], 'bialy'),
-  kafel(u[6], 'fiolet', true), kafel(u[7], wkrotcePoNazwie(u[7]?.nazwa) ? 'wkrotce' : 'niebieski'),
+  kafel(u[6], 'fiolet', true), kafel(u[7], (sterowana(u[7]?.nazwa) ? wkrotcePoNazwie(u[7].nazwa) : u[7]?.status === 'wkrótce') ? 'wkrotce' : 'niebieski'),
 ].map((x, i) => ({ ...x, zdjecie: zdjecia[i] })).filter((x) => x.nazwa);
 // Ostatni kafel (Analiza SEO/GEO): status z panelu „Statusy usług”. „Dostępna” = zwykły kafel i opis bez zdania „Usługa jeszcze niedostępna.”.
 const seo = wszystkie.find((x) => x.styl !== 'bialy' && x.nazwa === 'Analiza SEO/GEO');
@@ -51,7 +52,7 @@ if (seo && seo.styl !== 'wkrotce') seo.opis = bezZdaniaNiedostepna(seo.opis ?? '
       ))}
     </ul>
     <div class="wskaznik-swipe" id="s4-wskaznik" aria-hidden="true">
-      <ol>{wszystkie.map((_, i) => <li aria-current={String(i === 0)}></li>)}</ol>
+      <ol>{wszystkie.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
       <span data-licznik>1 z {wszystkie.length}</span>
     </div>
   </div>

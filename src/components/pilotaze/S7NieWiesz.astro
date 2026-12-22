@@ -2,8 +2,9 @@
 // 32 S7 Nie wiesz, czy pilotaż jest dla Ciebie? (wariant D): pytanie po lewej, odpowiedź i przycisk po prawej, rozdzielone pionową linią.
 // Przycisk otwiera sheet „Opisz projekt” (bez JS: /kontakt).
 // Lewa połowa: zdjęcie okna czatu (32 S7 „ŻYWA STRONA”, Kacper 03.12), zasłona 72%, rozmycie 6/5 px; na telefonie za całą sekcją.
+import type { Tresc } from '../../lib/tresc';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-pilotaze', 's7_nie_wiesz'> }
 const { t } = Astro.props;
 ---
 <section class="s7 baza segment" id="nie-wiesz" data-segment="S7 Nie wiesz" aria-labelledby="s7-h">

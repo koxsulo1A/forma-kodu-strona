@@ -8,9 +8,9 @@ sequenceDiagram
   participant W as Worker Cloudflare /api/kontakt
   participant B as Brevo API
   participant S as Skrzynka kontakt@formakodu.pl
-  K->>K: walidacja (strona.ts, sekcja 6)
+  K->>K: walidacja (formularze.ts)
   K->>W: POST formularz (Accept: application/json)
-  W->>W: Origin, rozmiar, pułapka strona_www, walidacja pól
+  W->>W: Origin, rozmiar, pułapka strona_www, walidacja pól, Turnstile (gdy są klucze)
   alt brak sekretu BREVO_API_KEY
     W-->>K: 503 + adres e-mail zastępczy
   else dane poprawne
@@ -25,10 +25,10 @@ sequenceDiagram
 ```mermaid
 flowchart LR
   F[Formularz] --> W[/api/powiadom/]
-  W --> M[e-mail do nas]
-  W --> L{listaPowiadom > 0?}
+  W --> M[e-mail do nas: dowód zgody]
+  M --> L{listaPowiadom > 0?}
   L -- nie --> K[koniec]
-  L -- tak --> D{szablonDoi > 0?}
+  L -- tak --> D{BREVO_SZABLON_DOI?}
   D -- tak --> DOI[Brevo: mail z linkiem potwierdzenia] --> LISTA[lista Brevo]
   D -- nie --> LISTA
 ```

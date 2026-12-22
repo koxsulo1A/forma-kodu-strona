@@ -2,14 +2,15 @@
 // 35 S2 Cennik wszystkich usług, jeden segment (Figma 662:2514): dwie kolumny grup z pozycjami (nazwa, opis, cena), pod spodem koszty stałe i uwaga.
 // Ceny z jednego cennika (relacja do kolekcji „Ceny”); pozycje bez ceny pokazują tekst („wycena”, „wkrótce”) z podpisem.
 // Telefon (Figma 664:2152): grupy jedna pod drugą, cena pod opisem; koszty stałe w siatce 2 kolumn.
+import type { Tresc } from '../../lib/tresc';
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
 import { sterowana, wkrotcePoNazwie } from '../../lib/statusy.mjs';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-cennik', 's2_cennik'> }
 const { t } = Astro.props;
-const kwotaBez = (slug: string) => cenaTekst(cena(slug)).replace(/ netto.*$/, '');
-const grupy = t.grupy.map((g: any) => ({
+const kwotaBez = (slug: string) => cenaTekst(cena(slug));
+const grupy = t.grupy.map((g) => ({
   ...g,
-  pozycje: g.pozycje.map((p: any) => {
+  pozycje: g.pozycje.map((p) => {
     const kwota = p.cena ? kwotaBez(p.cena) : '';
     // Trzy usługi ze „Statusów usług” w panelu: „dostępna” zdejmuje „wkrótce” z podpisu; usługa bez ceny w cenniku (SEO/GEO) dostaje to samo, co inne pozycje bez ceny: „wycena” i „po rozmowie”.
     if (!sterowana(p.nazwa) || wkrotcePoNazwie(p.nazwa)) return { ...p, kwota };
@@ -20,7 +21,6 @@ const grupy = t.grupy.map((g: any) => ({
     };
   }),
 }));
-const kolumny = [grupy.slice(0, 2), grupy.slice(2)];
 // Kolumna 1: strony + sklepy, kolumna 2: automatyzacje + naprawa (jak na makiecie). Kolejność w panelu: strony, automatyzacje, sklepy, naprawa.
 const ukl = [[grupy[0], grupy[2]], [grupy[1], grupy[3]]];
 ---
@@ -36,14 +36,14 @@ const ukl = [[grupy[0], grupy[2]], [grupy[1], grupy[3]]];
       <div class="kolumny">
         {ukl.map((kol) => (
           <div class="kolumna">
-            {kol.filter(Boolean).map((g: any) => (
+            {kol.filter(Boolean).map((g) => (
               <section class="grupa" aria-label={g.nazwa}>
                 <div class="grupa-naglowek">
                   <h3 class="t-h4 naglowkowy">{g.nazwa}</h3>
                   {g.link_tekst && g.link_url && <a class="t-maly link" href={g.link_url}>{g.link_tekst} →</a>}
                 </div>
                 <ul role="list" class="pozycje">
-                  {g.pozycje.map((p: any) => (
+                  {g.pozycje.map((p) => (
                     <li class="pozycja">
                       <div class="opis">
                         <p class="t-tresc-mocna naglowkowy nazwa">{p.nazwa}</p>
@@ -65,7 +65,7 @@ const ukl = [[grupy[0], grupy[2]], [grupy[1], grupy[3]]];
           {t.koszty_podpis && <p class="t-maly pomocniczy">{t.koszty_podpis}</p>}
         </div>
         <dl class="koszty-lista">
-          {t.koszty.map((k: any) => (
+          {t.koszty.map((k) => (
             <div>
               <dt class="t-maly pomocniczy">{k.nazwa}</dt>
               <dd class="t-h4 naglowkowy">{k.kwota}</dd>

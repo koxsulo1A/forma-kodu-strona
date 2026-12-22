@@ -2,7 +2,8 @@
 // S2b Dane z badań (Kacper 28.11): liczby z oficjalnych badań, każda ze źródłem i linkiem, pod nimi wnioski.
 // Używane na stronie głównej (strony, wyszukiwarka, AI) i na /automatyzacje (AI w firmach).
 // Komputer: liczby w jednym rzędzie (2–4 kolumny). Telefon: jedna karta swipe ze wskaźnikiem od 01 (zasada mobile 28).
-interface Props { t: any; id: string }
+import type { Tresc } from '../../lib/tresc';
+interface Props { t: Tresc<'strona-automatyzacje', 's2b_badania'> | Tresc<'strona-glowna', 's2b_badania'>; id: string }
 const { t, id } = Astro.props;
 const wsk = `${id}-wskaznik`;
 ---
@@ -13,7 +14,7 @@ const wsk = `${id}-wskaznik`;
       {t.lead && <p class="t-tresc-l"><span class="pierwsze">{t.lead.split('. ')[0]}{t.lead.includes('. ') ? '.' : ''}</span> <span class="reszta">{t.lead.split('. ').slice(1).join('. ')}</span></p>}
     </header>
     <ul role="list" class="liczby swipe" data-swipe={wsk} data-kolumny={t.liczby.length}>
-      {t.liczby.map((l: any) => (
+      {t.liczby.map((l) => (
         <li class="w1 wyciecie">
           <p class="t-liczba wartosc">{l.wartosc}</p>
           <p class="t-tresc">{l.opis}</p>
@@ -23,12 +24,12 @@ const wsk = `${id}-wskaznik`;
       ))}
     </ul>
     <div class="wskaznik-swipe" id={wsk} aria-hidden="true">
-      <ol>{t.liczby.map((_: any, i: number) => <li aria-current={String(i === 0)}></li>)}</ol>
+      <ol>{t.liczby.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
       <span data-licznik>1 z {t.liczby.length}</span>
     </div>
     {t.wnioski?.length > 0 && (
       <ul role="list" class="wnioski">
-        {t.wnioski.map((w: any) => (
+        {t.wnioski.map((w) => (
           <li>
             <p class="t-tresc">{w.tekst}</p>
             <p class="t-maly zrodlo">Źródło: <a href={w.url} rel="noopener" target="_blank">{w.zrodlo}<span class="sr-only"> (otwiera się w nowej karcie)</span></a></p>

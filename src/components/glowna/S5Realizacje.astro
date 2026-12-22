@@ -3,15 +3,15 @@
 // Wyróżniona realizacja ma panel rozwinięty pod pierwszym rzędem. Bez pustych kafli i zrzutów zastępczych (Kacper 01.12).
 // Telefon: jedna karta swipe ze wskaźnikiem od 01, panel ukryty (kafel prowadzi do podstrony).
 // Telefon: pętla bez końca (data-petla, zasada mobile 28): kopie kafli dokłada strona.ts.
-import { realizacjeWybrane } from '../../lib/tresc';
+import { realizacjeWybrane, type Tresc } from '../../lib/tresc';
 import Ikona from '../wspolne/Ikona.astro';
-interface Props { t: any }
+interface Props { t: Tresc<'strona-glowna', 's5_realizacje'> }
 const { t } = Astro.props;
 const lista = await realizacjeWybrane(t.realizacje);
 const wyrozniona = lista.find((r) => r.entry.wyrozniona) ?? null;
-const status = (e: any) =>
+const status = (e) =>
   `${e.typ === 'projekt własny' ? 'Projekt własny' : e.typ === 'klient' ? 'Projekt klienta' : 'Przykład układu'}, ${e.status === 'w toku' ? 'w przygotowaniu' : 'zakończony'}`;
-const link = (r: any) => (r.entry.typ === 'przykład układu' ? null : `/realizacje/${r.slug}`);
+const link = (r) => (r.entry.typ === 'przykład układu' ? null : `/realizacje/${r.slug}`);
 const kafle = lista.length;
 ---
 <section class="s5 baza segment" id="realizacje" data-segment="S5 Realizacje" aria-labelledby="s5-h">
@@ -39,7 +39,7 @@ const kafle = lista.length;
                 <dl class="fakty">
                   <div><dt class="t-etykieta pomocniczy">Rodzaj</dt><dd class="t-maly">{wyrozniona.entry.kategoria}</dd></div>
                   <div><dt class="t-etykieta pomocniczy">Status</dt><dd class="t-maly">{status(wyrozniona.entry)}</dd></div>
-                  {wyrozniona.entry.zakres.map((z: any) => <div><dt class="t-etykieta pomocniczy">{z.tytul}</dt><dd class="t-maly">{z.opis}</dd></div>)}
+                  {wyrozniona.entry.zakres.map((z) => <div><dt class="t-etykieta pomocniczy">{z.tytul}</dt><dd class="t-maly">{z.opis}</dd></div>)}
                   <div><dt class="t-etykieta pomocniczy">Wyniki</dt><dd class="t-maly">{wyrozniona.entry.status === 'gotowe' ? 'brak pomiaru' : 'jeszcze nie zmierzone: projekt w toku'}</dd></div>
                 </dl>
               </div>
@@ -49,7 +49,7 @@ const kafle = lista.length;
       ))}
     </ul>
     <div class="wskaznik-swipe" id="s5-wskaznik" aria-hidden="true">
-      <ol>{Array.from({ length: kafle }, (_, i) => <li aria-current={String(i === 0)}></li>)}</ol>
+      <ol>{Array.from({ length: kafle }, (_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
       <span data-licznik>1 z {kafle}</span>
     </div>
     <a class="t-maly akcentowy wszystkie" href="/realizacje">{t.link_wszystkie} <Ikona nazwa="strzalka" rozmiar={16} /></a>

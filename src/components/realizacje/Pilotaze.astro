@@ -2,9 +2,10 @@
 // 31 S3 i 31b S7 (ten sam segment, treść z panelu „Strona 31” → S3 Pilotaże): nagłówek po lewej, po prawej 3 warunki z ✓ i przycisk do /pilotaze.
 // Makieta: elementy wjeżdżają z prawej po kolei. Kod: to samo przy wejściu w ekran (data-odslon), bez ruchu przy ograniczeniu animacji.
 // Na /realizacje (31 S3 „ŻYWA STRONA”, Kacper 03.12) tło: siatka portfolio z pustym miejscem, zasłona 72%, rozmycie 6/5 px (prop zdjecie).
+import type { Tresc } from '../../lib/tresc';
 import Ikona from '../wspolne/Ikona.astro';
 import ZdjecieTla from '../wspolne/ZdjecieTla.astro';
-interface Props { t: any; nr: string; zdjecie?: boolean }
+interface Props { t: Tresc<'strona-realizacje', 's3_pilotaze'>; nr: string; zdjecie?: boolean }
 const { t, nr, zdjecie = false } = Astro.props;
 const id = `${nr.toLowerCase()}-pilotaze-h`;
 ---

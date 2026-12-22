@@ -3,7 +3,8 @@
 // Bez JS widać wszystkie cztery panele jeden pod drugim; z JS jeden aktywny (przyciski z aria-pressed, strzałki lewo/prawo).
 // Tło przy każdej sytuacji (Kacper 08.12, zastępuje zdjęcia z 03.12/04.12): rozmyta kratka W1 w prawej części panelu (330 px, pełna wysokość) z zanikiem w lewo;
 // na telefonie słabsza kratka pod całym panelem.
-interface Props { t: any }
+import type { Tresc } from '../../lib/tresc';
+interface Props { t: Tresc<'strona-sklepy-internetowe', 's2_dla_kogo'> }
 const { t } = Astro.props;
 ---
 <section class="s2 baza segment" id="dla-kogo" data-segment="S2 Dla kogo" aria-labelledby="s2-h">
@@ -15,9 +16,9 @@ const { t } = Astro.props;
     </header>
     <div class="wyciecie panel">
       <div class="przelacznik" role="group" aria-label={t.naglowek}>
-        {t.opcje.map((o: any, i: number) => <button type="button" class="opcja t-tresc-mocna" data-opcja={i} aria-pressed={i === 0 ? 'true' : 'false'}>{o.nazwa}</button>)}
+        {t.opcje.map((o, i) => <button type="button" class="opcja t-tresc-mocna" data-opcja={i} aria-pressed={i === 0 ? 'true' : 'false'}>{o.nazwa}</button>)}
       </div>
-      {t.opcje.map((o: any, i: number) => (
+      {t.opcje.map((o, i) => (
         <div class="zawartosc" data-panel={i} hidden={i !== 0 ? true : undefined}>
           <div class="opis">
             <h3 class="t-h3 naglowkowy">{o.nazwa}</h3>
