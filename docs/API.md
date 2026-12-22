@@ -26,5 +26,5 @@ Przeglądarka z JS wysyła `Accept: application/json` i dostaje JSON. Bez JS for
 - Sekret Cloudflare: `BREVO_API_KEY` (Workers & Pages → forma-kodu-strona → Settings → Variables and Secrets).
 - Jawne ustawienia: `USTAWIENIA` w `src/lib/wysylka.ts` (nazwa nadawcy, ID listy, adres po potwierdzeniu). E-mail i domena: `firma.json`, termin odpowiedzi: zmienna `termin_odpowiedzi`.
 - Double opt-in: sekret `BREVO_SZABLON_DOI` = numer szablonu z linkiem `{{ params.DOIurl }}`. Brak = zapis od razu.
-- Turnstile: `PUBLIC_TURNSTILE_SITE_KEY` (zmienna budowania, ustawiana w środowisku, nie w pliku `.env`, bo od niej zależy też tekst polityki) i `TURNSTILE_SECRET_KEY` (sekret Workera). Bez obu test jest wyłączony. Po dodaniu klucza strony potrzebne jest nowe wdrożenie.
+- Turnstile: `PUBLIC_TURNSTILE_SITE_KEY` (zmienna budowania) i `TURNSTILE_SECRET_KEY` (sekret Workera). Bez obu test jest wyłączony. Po dodaniu klucza strony potrzebne jest nowe wdrożenie.
 - Test lokalny: `npm run build && npx wrangler dev -c dist/server/wrangler.json` (+ `dist/server/.dev.vars` z kluczem testowym).
