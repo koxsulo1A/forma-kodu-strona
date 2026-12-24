@@ -2,7 +2,7 @@
 // 36 S1 Hero Sklepów (Figma 653:212): H1 z ceną z cennika, lead, dwa przyciski, uwaga o stronach, tagi i makieta okna przeglądarki z kartą produktu.
 // Makieta to ilustracja (aria-hidden): treść karty z panelu, nie prawdziwy produkt. Telefon: makieta pod tekstem, pełna szerokość.
 // Ruch (Figma 656:304, „S1: okno sklepu, od produktu do przyjętego zamówienia”): cztery kroki w pętli co 6 s: produkt, klik „Dodaj do koszyka” (licznik 0 → 1, przycisk zielenieje),
-// kasa z wyborem płatności, „Zamówienie przyjęte”. Najechanie zatrzymuje pętlę, klik w okno przechodzi do następnego kroku; „ogranicz ruch” = jeden kadr 4 bez pętli.
+// kasa z wyborem płatności, „Zamówienie przyjęte”. Pętlę zatrzymuje najechanie albo przycisk „Zatrzymaj animację” (WCAG 2.2.2, klawiatura i dotyk); klik w okno przechodzi do następnego kroku; „ogranicz ruch” = jeden kadr 4 bez pętli.
 // Bez JS widać krok 1. Zmienia się tylko opacity i kolory (data-krok na .makieta), bez skoków układu.
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
 import { rt, type Tresc } from '../../lib/tresc';
@@ -28,6 +28,7 @@ const uwaga = rt(t.uwaga);
       {t.uwaga && <p class="t-maly pomocniczy uwaga" set:html={uwaga} />}
       {t.tagi.length > 0 && <ul role="list" class="tagi">{t.tagi.map((x: string) => <li class="t-etykieta">{x}</li>)}</ul>}
     </div>
+    <div class="makieta-kol">
     <div class="makieta" aria-hidden="true">
     <div class="okno">
       <div class="pasek"><i></i><i></i><i></i><span class="adres t-maly" data-adres>twojsklep.pl/produkt</span><span class="licznik t-maly">Koszyk <b data-licznik>0</b></span></div>
@@ -62,6 +63,7 @@ const uwaga = rt(t.uwaga);
     </div>
   </div>
   </div>
+  </div>
 </section>
 
 <script>
@@ -77,6 +79,7 @@ const uwaga = rt(t.uwaga);
     const tekstKoszyka = koszyk.textContent ?? '';
     let krok = 0;
     let stop = false;
+    let reczny = false; // przycisk „Zatrzymaj animację” (WCAG 2.2.2): działa z klawiatury i dotyku, wzór jak „Zatrzymaj przesuwanie” przy realizacjach
     let widoczne = true;
     let czas: ReturnType<typeof setTimeout> | undefined;
     const ustaw = (n: number) => {
@@ -89,12 +92,24 @@ const uwaga = rt(t.uwaga);
     const dalej = () => ustaw((krok + 1) % 4);
     const plan = () => {
       clearTimeout(czas);
-      if (stop || !widoczne || document.hidden) return;
+      if (stop || reczny || !widoczne || document.hidden) return;
       czas = setTimeout(() => { dalej(); plan(); }, PAUZA);
     };
     m.classList.add('gra');
     if (ograniczRuch()) { ustaw(3); return; }
     ustaw(0);
+    const przycisk = document.createElement('button');
+    przycisk.type = 'button';
+    przycisk.className = 'pas-stop t-maly';
+    przycisk.setAttribute('aria-pressed', 'false');
+    przycisk.textContent = 'Zatrzymaj animację';
+    przycisk.addEventListener('click', () => {
+      reczny = !reczny;
+      przycisk.setAttribute('aria-pressed', String(reczny));
+      przycisk.textContent = reczny ? 'Wznów animację' : 'Zatrzymaj animację';
+      if (reczny) clearTimeout(czas); else plan();
+    });
+    m.after(przycisk);
     okno.addEventListener('pointerenter', () => { stop = true; clearTimeout(czas); });
     okno.addEventListener('pointerleave', () => { stop = false; plan(); });
     okno.addEventListener('click', () => { dalej(); plan(); });
@@ -123,6 +138,8 @@ const uwaga = rt(t.uwaga);
   .adres { margin-left: 12px; padding: 2px 12px; border-radius: var(--radius-pill); background: var(--fk-tlo); color: var(--fk-tekst-pomocniczy); }
   .licznik { margin-left: auto; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--fk-akcent); color: var(--fk-tekst-na-akcencie); transition: background-color 160ms var(--fk-krzywa-standard); }
   .licznik b { font-weight: 600; }
+  .makieta-kol { display: grid; gap: 12px; min-width: 0; }
+  .makieta-kol :global(.pas-stop) { justify-self: end; }
   .ekrany { display: grid; }
   .ekran { grid-area: 1 / 1; }
   .suma b { color: var(--fk-akcent); font-weight: 600; }
