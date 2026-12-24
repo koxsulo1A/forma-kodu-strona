@@ -74,10 +74,14 @@ html:not(.bez-ruchu) .przewijane [role=tabpanel]:not([hidden]) { animation: fk-w
   html.js:not(.bez-ruchu) [data-segment^="S1 "] > .kontener > :not(.sr-only):not(.wskaznik-swipe) {
     animation: fk-wejscie 500ms var(--fk-krzywa-wejscie) 200ms backwards;
   }
+  /* Pierwszy blok (nagłówek H1 = element LCP): wjeżdża bez zanikania, więc tekst jest widoczny od pierwszego malowania.
+     Z animacją krycia LCP czekał do końca animacji (+0,5–0,7 s), pomiar 24.12. */
+  html.js:not(.bez-ruchu) [data-segment^="S1 "] > .kontener > :nth-child(1):not(.sr-only) { animation: fk-wejscie-przesuw 500ms var(--fk-krzywa-wejscie) backwards; }
   html.js:not(.bez-ruchu) [data-segment^="S1 "] > .kontener > :nth-child(2) { animation-delay: 300ms; }
   html.js:not(.bez-ruchu) [data-segment^="S1 "] > .kontener > :nth-child(n+3) { animation-delay: 400ms; }
 }
 @keyframes fk-wejscie { from { opacity: 0; transform: translate3d(0, 24px, 0); } }
+@keyframes fk-wejscie-przesuw { from { transform: translate3d(0, 24px, 0); } }
 
 /* Segment, którego treść wjeżdża z boku: przycinamy to, co wystaje (bez poziomego paska przewijania; sticky działa dalej). */
 .ruch-poziomy { overflow-x: clip; }
