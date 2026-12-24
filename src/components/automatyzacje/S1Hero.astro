@@ -100,7 +100,10 @@ const pola = [['Usługa', 'Trening personalny'], ['Termin', 'wtorek i czwartek, 
   @media (prefers-reduced-motion: no-preference) {
     :global(html.js:not(.bez-ruchu)) .okna { height: var(--wys-okna); overflow: hidden; border-radius: 16px; }
     :global(html.js:not(.bez-ruchu)) .okno { height: var(--wys-okna); }
-    :global(html.js:not(.bez-ruchu)) .sterowanie[hidden] { display: flex; visibility: hidden; }
+    /* Globalne [hidden] { display: none !important } wygrywa ze zwykłym display, więc tu też !important. visibility: hidden = rząd niewidoczny i poza klawiaturą,
+       a min-height = wysokość rzędu po starcie skryptu (przycisk „Zatrzymaj zmianę” z PR #41 ma 39 px, strzałki 36 px). */
+    :global(html.js:not(.bez-ruchu)) .sterowanie { min-height: 39px; }
+    :global(html.js:not(.bez-ruchu)) .sterowanie[hidden] { display: flex !important; visibility: hidden; }
   }
   .okna-tor { display: grid; gap: 24px; }
   .okna.karuzela { height: var(--wys-okna); overflow: hidden; border-radius: 16px; }
