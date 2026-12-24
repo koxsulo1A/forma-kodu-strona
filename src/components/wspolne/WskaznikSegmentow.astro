@@ -53,4 +53,11 @@
   }
   .wskaznik-pominiete[hidden] { display: none; }
   .wskaznik-pominiete :global(a) { display: block; font-size: 12px; color: var(--fk-tekst-pomocniczy); }
+  /* Audyt 24.12: pas 200 px mieści się obok treści (kontener do 1680 px, marginesy 30 px) dopiero od ok. 2100 px. Poniżej
+     zostają same kreski, szyna i paski segmentów; nazwy są tylko dla czytnika ekranu, a fokus z klawiatury je odsłania. */
+  @media (max-width: 2099.98px) {
+    .wskaznik-pominiete { display: none; }
+    .wskaznik-lista :global(a:not(:focus-visible)) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; padding: 0; box-shadow: none; }
+    .wskaznik-kreska b { display: none; }
+  }
 </style>
