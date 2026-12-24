@@ -4,4 +4,4 @@ strony: ["automatyzacje"]
 kolejnosc: 8
 aktualizacja: "{{data_publikacji}}"
 ---
-Dostajesz instrukcję wyłączenia i sprawdzenia, co zrobiła.
+Dostajesz instrukcję: jak wyłączyć automatyzację i jak sprawdzić, co zrobiła.

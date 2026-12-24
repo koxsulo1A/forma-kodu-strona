@@ -25,7 +25,7 @@ const zMalej = (x: string) => (x ? x[0].toLowerCase() + x.slice(1) : x);
             <p class="t-etykieta etap">{e.nazwa}</p>
             <h3 class="narzedzie naglowkowy">{e.narzedzie || e.nazwa}</h3>
             <p class="wiersz">Mierzymy: {zMalej(e.mierzymy)}</p>
-            <p class="wiersz sluzy">Służy Ci: {zMalej(e.sluzy)}</p>
+            <p class="wiersz sluzy">Co z tego masz: {zMalej(e.sluzy)}</p>
           </div>
         </li>
       ))}
