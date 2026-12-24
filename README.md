@@ -31,6 +31,8 @@ npm run release    # to samo co verify, ale zaślepki w treści zatrzymują kont
 | `npm run indexnow` | zgłasza adresy do IndexNow (wymaga `INDEXNOW_KEY`) |
 | `npm run audyt` / `audyt:ci` | Unlighthouse |
 
+Opinie: `PUBLIC_PODGLAD_OPINII=1 npm run build` (lokalnie `PUBLIC_PODGLAD_OPINII=1 npm run dev`) pokazuje segment Opinie z testowymi wpisami (`podglad: true`), ale tylko przy `TYMCZASOWY_NOINDEX = true`. Domyślnie 0: segment jest ukryty do czasu prawdziwych opinii. Dotyczy zachowania po scaleniu PR #31.
+
 Na każdym pull requeście GitHub Actions (`.github/workflows/kontrole.yml`) uruchamia `npm run verify`. Dependabot jest włączony (`.github/dependabot.yml`).
 
 ## Publikacja i noindex
