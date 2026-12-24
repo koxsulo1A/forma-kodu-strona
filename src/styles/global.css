@@ -198,6 +198,15 @@ h1, h2, h3, h4 { color: var(--fk-tekst-naglowek); text-wrap: balance; }
 /* Kopie kart pętli (data-petla) tylko na telefonie */
 @media (min-width: 1024px) { .swipe > [data-kopia] { display: none !important; } }
 .wskaznik-swipe { display: none; }
+.swipe-nav { display: none; }
+@media (max-width: 1023.98px) {
+  /* Strzałki karuzeli (makieta 23.12): przyciski działają z klawiatury i dotyku, kropki zostają dekoracją. */
+  .swipe-nav { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+  .swipe-nav .wskaznik-swipe { margin-top: 0; flex: 1; justify-content: center; }
+  .swipe-strzalka { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--fk-obrys-kontrolka); background: transparent; color: var(--fk-tekst-naglowek); cursor: pointer; }
+  .swipe-strzalka .wstecz { transform: scaleX(-1); }
+  .swipe-strzalka:focus-visible { outline: 3px solid var(--fk-fokus); outline-offset: 2px; }
+}
 @media (max-width: 1023.98px) {
   .wskaznik-swipe {
     display: flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--fk-tekst-pomocniczy);

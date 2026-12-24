@@ -3,19 +3,67 @@
 // Używane na stronie głównej (strony, wyszukiwarka, AI) i na /automatyzacje (AI w firmach).
 // Komputer: liczby w jednym rzędzie (2–4 kolumny). Telefon: jedna karta swipe ze wskaźnikiem od 01 (zasada mobile 28).
 import type { Tresc } from '../../lib/tresc';
-interface Props { t: Tresc<'strona-automatyzacje', 's2b_badania'> | Tresc<'strona-glowna', 's2b_badania'>; id: string }
-const { t, id } = Astro.props;
+import Ikona from '../wspolne/Ikona.astro';
+interface Props { t: Tresc<'strona-automatyzacje', 's2b_badania'> | Tresc<'strona-glowna', 's2b_badania'>; id: string; wykres?: boolean }
+const { t, id, wykres = false } = Astro.props;
 const wsk = `${id}-wskaznik`;
+
+// Wykres kratkowy (nowy wygląd 23.12, tylko strona główna): sto kwadratów, wypełnianych od dołu, od lewej.
+// Wartości bierzemy z tekstów z panelu („67 na 100”, „22,6%”), więc nic nie trzeba wpisywać drugi raz.
+const liczba = (s: string) => {
+  const m = /(\d+(?:[.,]\d+)?)/.exec(s ?? '');
+  return m ? Number(m[1].replace(',', '.')) : null;
+};
+const KRATKA = 30;
+const komorka = (i: number) => ({ x: (i % 10) * KRATKA + 3, y: (9 - Math.floor(i / 10)) * KRATKA + 3 });
+// Zwraca prostokąty: pełne kwadraty i jeden ułamkowy na końcu (np. 22,6 = 22 pełne + 0,6).
+const kwadraty = (od: number, do_: number) => {
+  const wynik: { x: number; y: number; w: number }[] = [];
+  for (let i = Math.floor(od); i < Math.ceil(do_); i++) {
+    const w = Math.min(1, do_ - i) - Math.max(0, od - i);
+    if (w <= 0) continue;
+    const { x, y } = komorka(i);
+    wynik.push({ x: x + Math.max(0, od - i) * 24, y, w: w * 24 });
+  }
+  return wynik;
+};
+const wykresy = t.liczby.map((l) => {
+  const v = Math.min(100, liczba(l.wartosc) ?? 0);
+  const c = l.porownanie ? liczba(l.porownanie) : null;
+  return {
+    wynik: kwadraty(0, v),
+    wiecej: c !== null && c > v ? kwadraty(v, Math.min(100, c)) : [],
+    zostaje: c !== null && c < v ? kwadraty(0, c) : [],
+  };
+});
+const maWiecej = wykresy.some((w) => w.wiecej.length);
+const maZostaje = wykresy.some((w) => w.zostaje.length);
+const linie = Array.from({ length: 11 }, (_, i) => i * KRATKA);
 ---
-<section class="badania baza segment" id={id} data-segment="Dane z badań" aria-labelledby={`${id}-h`}>
+<section class:list={['badania', 'baza', 'segment', { 'z-wykresem': wykres }]} id={id} data-segment="Dane z badań" aria-labelledby={`${id}-h`}>
   <div class="kontener badania-wnetrze">
     <header class="naglowek">
       <h2 id={`${id}-h`} class="t-h2 naglowkowy h-waga">{t.naglowek.split(' ').slice(0, -2).join(' ')} <span class="mocne">{t.naglowek.split(' ').slice(-2).join(' ')}</span></h2>
       {t.lead && <p class="t-tresc-l"><span class="pierwsze">{t.lead.split('. ')[0]}{t.lead.includes('. ') ? '.' : ''}</span> <span class="reszta">{t.lead.split('. ').slice(1).join('. ')}</span></p>}
     </header>
+    {wykres && (
+      <ul role="list" class="legenda t-maly" aria-label="Jak czytać wykresy">
+        <li><i class="kw kw--wynik" aria-hidden="true"></i>wynik</li>
+        {maWiecej && <li><i class="kw kw--wiecej" aria-hidden="true"></i>tyle więcej ma średnia UE</li>}
+        {maZostaje && <li><i class="kw kw--zostaje" aria-hidden="true"></i>tyle zostaje, gdy jest odpowiedź AI</li>}
+      </ul>
+    )}
     <ul role="list" class="liczby swipe" data-swipe={wsk} data-kolumny={t.liczby.length}>
-      {t.liczby.map((l) => (
-        <li class="w1 wyciecie">
+      {t.liczby.map((l, n) => (
+        <li class:list={[wykres ? 'karta-wykres' : 'w1 wyciecie']}>
+          {wykres && (
+            <svg class="waffle" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+              {linie.map((p) => <path class="siatka" d={`M${p} 0V300M0 ${p}H300`} />)}
+              {wykresy[n].wiecej.map((k) => <rect class="k-wiecej" x={k.x} y={k.y} width={k.w} height="24" rx="5" />)}
+              {wykresy[n].wynik.map((k) => <rect class="k-wynik" x={k.x} y={k.y} width={k.w} height="24" rx="5" />)}
+              {wykresy[n].zostaje.map((k) => <rect class="k-zostaje" x={k.x} y={k.y} width={k.w} height="24" rx="5" />)}
+            </svg>
+          )}
           <p class="t-liczba wartosc">{l.wartosc}</p>
           <p class="t-tresc">{l.opis}</p>
           {l.porownanie && <p class="t-maly-mocny porownanie">{l.porownanie}</p>}
@@ -23,10 +71,21 @@ const wsk = `${id}-wskaznik`;
         </li>
       ))}
     </ul>
+    {wykres ? (
+    <div class="swipe-nav" data-tor={wsk}>
+      <button type="button" class="swipe-strzalka" data-kierunek="-1" aria-label="Poprzednia karta"><Ikona nazwa="strzalka" rozmiar={16} class="wstecz" /></button>
+      <div class="wskaznik-swipe" id={wsk} aria-hidden="true">
+        <ol>{t.liczby.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
+        <span data-licznik>1 z {t.liczby.length}</span>
+      </div>
+      <button type="button" class="swipe-strzalka" data-kierunek="1" aria-label="Następna karta"><Ikona nazwa="strzalka" rozmiar={16} /></button>
+    </div>
+    ) : (
     <div class="wskaznik-swipe" id={wsk} aria-hidden="true">
       <ol>{t.liczby.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
       <span data-licznik>1 z {t.liczby.length}</span>
     </div>
+    )}
     {t.wnioski?.length > 0 && (
       <ul role="list" class="wnioski">
         {t.wnioski.map((w) => (
@@ -69,4 +128,36 @@ const wsk = `${id}-wskaznik`;
   .liczby .porownanie { font-weight: 400; color: var(--fk-tekst-pomocniczy); }
   .wnioski .t-tresc { font-size: var(--fk-font-tresc-l); line-height: 1.55; text-wrap: pretty; }
   @media (max-width: 1023.98px) { .liczby li { padding: 24px 20px; } }
+
+  /* ---------- Wykres kratkowy (nowy wygląd 23.12, makieta 37:195; tylko z wykres={true}) ---------- */
+  .z-wykresem { --kw-wynik: var(--fk-przelamanie); --kw-obrys: #162c6b; --kw-jasny: #dde4fb; --kw-jasny-obrys: var(--fk-przelamanie); --kw-zielony: #93dfb0; --kw-siatka: var(--fk-obrys); }
+  :global(:root[data-theme='dark']) .z-wykresem { --kw-wynik: #4a68d6; --kw-obrys: #2c46a8; --kw-jasny: rgb(168 152 255 / 0.18); --kw-jasny-obrys: #a898ff; --kw-siatka: #2a2a2f; }
+  .z-wykresem .badania-wnetrze { gap: 28px; }
+  .z-wykresem .naglowek { max-width: none; gap: 14px; }
+  .z-wykresem .h-waga { font-weight: 800; letter-spacing: -0.025em; font-size: clamp(2rem, 1.2rem + 3.4vw, 3.5rem); line-height: 1.05; }
+  .z-wykresem .naglowek .t-tresc-l { font-size: var(--fk-font-tresc-l); color: var(--fk-tekst-pomocniczy); max-width: 46em; }
+  .z-wykresem .naglowek .pierwsze { display: inline; }
+  .z-wykresem .naglowek .reszta { display: inline; margin: 0; font-size: inherit; }
+  .legenda { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 0; margin: 0; list-style: none; color: var(--fk-tekst); }
+  .legenda li { display: inline-flex; align-items: center; gap: 10px; }
+  .kw { display: inline-block; width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid var(--kw-obrys); background: var(--kw-wynik); }
+  .kw--wiecej { background: var(--kw-jasny); border-color: var(--kw-jasny-obrys); }
+  .kw--zostaje { background: var(--kw-zielony); border-color: var(--kw-zielony); }
+  .z-wykresem .liczby { gap: 52px 53px; }
+  .z-wykresem .liczby > li.karta-wykres { padding: 0; gap: 14px; }
+  .waffle { display: block; width: 100%; height: auto; aspect-ratio: 1; margin-bottom: 14px; }
+  .waffle .siatka { fill: none; stroke: var(--kw-siatka); stroke-width: 1; opacity: 0.8; }
+  .waffle .k-wynik { fill: var(--kw-wynik); stroke: var(--kw-obrys); stroke-width: 1.5; }
+  .waffle .k-wiecej { fill: var(--kw-jasny); stroke: var(--kw-jasny-obrys); stroke-width: 1.5; }
+  .waffle .k-zostaje { fill: var(--kw-zielony); }
+  .z-wykresem .liczby .wartosc { color: var(--fk-tekst-naglowek); font-size: clamp(2rem, 1.4rem + 1.5vw, 2.75rem); line-height: 1.1; letter-spacing: -0.04em; white-space: nowrap; }
+  .z-wykresem .liczby .t-tresc { font-size: var(--fk-font-tresc-l); font-weight: 400; line-height: 1.5; color: var(--fk-tekst); text-wrap: pretty; }
+  .z-wykresem .liczby .porownanie { color: var(--fk-tekst-naglowek); font-weight: 700; }
+  .z-wykresem .wnioski { gap: 24px 46px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; }
+  .z-wykresem .wnioski li { padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--fk-obrys); gap: 14px; }
+  @media (max-width: 1023.98px) {
+    .z-wykresem .liczby > li.karta-wykres { flex-basis: 100%; }
+    .z-wykresem .wnioski { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .z-wykresem .wnioski li { padding: 20px 0; }
+  }
 </style>
