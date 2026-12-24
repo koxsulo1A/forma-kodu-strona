@@ -95,6 +95,13 @@ const pola = [['Usługa', 'Trening personalny'], ['Termin', 'wtorek i czwartek, 
   .strzalka:focus-visible { outline: 3px solid var(--fk-fokus); outline-offset: 2px; }
   .licznik { min-width: 44px; text-align: center; color: var(--fk-tekst-pomocniczy); }
   .okna { --wys-okna: 460px; }
+  /* Rezerwacja wysokości przed uruchomieniem skryptu (CLS): klasę .karuzela dodaje dopiero przyklady.ts, a do tego czasu trzy okna leżały jedno pod drugim
+     (hero ~1500 px zamiast ~600 px) i cała strona poniżej „skakała” po załadowaniu. Warunki jak w skrypcie: JS włączony, bez „ogranicz ruch” (system i przełącznik strony). */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js:not(.bez-ruchu)) .okna { height: var(--wys-okna); overflow: hidden; border-radius: 16px; }
+    :global(html.js:not(.bez-ruchu)) .okno { height: var(--wys-okna); }
+    :global(html.js:not(.bez-ruchu)) .sterowanie[hidden] { display: flex; visibility: hidden; }
+  }
   .okna-tor { display: grid; gap: 24px; }
   .okna.karuzela { height: var(--wys-okna); overflow: hidden; border-radius: 16px; }
   .okna.karuzela .okna-tor { will-change: transform; }
