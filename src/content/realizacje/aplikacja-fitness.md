@@ -2,7 +2,7 @@
 naglowek: Aplikacja fitness
 zdjecie_glowne: ../../assets/realizacje/ilustracja-aplikacja-treningowa.png
 zdjecie_alt: 'Ilustracja: monitor z zarysem sylwetki i wykresem, bez tekstu'
-opis: 'Aplikacja do treningu siłowego dla początkujących i zaawansowanych: automatyczne planowanie cykli, model 3D do zgłaszania bólu i trening, który działa bez internetu.'
+opis: 'Aplikacja do treningu siłowego dla początkujących i zaawansowanych: automatyczne planowanie cykli, model 3D do zgłaszania bólu i trening bez internetu.'
 technologie: []
 miasto: ''
 data: '2026-11'
