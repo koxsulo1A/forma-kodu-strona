@@ -54,7 +54,7 @@ const ceny = (u) => {
               <div class="glowna-tekst">
                 <h3 class="t-h3">{glowna.nazwa}</h3>
                 <p class="t-tresc">{glowna.opis}</p>
-                {glowna.ograniczenie && <p class="t-maly">Ograniczenie: {glowna.ograniczenie}</p>}
+                {glowna.ograniczenie && <p class="t-maly">Warto wiedzieć: {glowna.ograniczenie}</p>}
               </div>
               <p class="glowna-cena"><span class="t-etykieta">{cg!.etykieta}</span><span class="t-przycisk">{cg!.tekst}</span></p>
             </article>
@@ -68,7 +68,7 @@ const ceny = (u) => {
                     <div class="u-tekst">
                       <h3 class="t-h4 naglowkowy">{u.nazwa}</h3>
                       <p class="t-maly">{u.opis}</p>
-                      {u.ograniczenie && <p class="t-maly">Ograniczenie: {u.ograniczenie}</p>}
+                      {u.ograniczenie && <p class="t-maly">Warto wiedzieć: {u.ograniczenie}</p>}
                     </div>
                     <p class="u-cena"><span class="t-etykieta">{c.etykieta}</span><span class="t-przycisk naglowkowy">{c.tekst}</span></p>
                   </li>
