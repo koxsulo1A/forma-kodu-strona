@@ -13,7 +13,7 @@ import S7Koszta from '../components/strony-internetowe/S7Koszta.astro';
 import S6Pilotaz from '../components/sklepy/S6Pilotaz.astro';
 import S7Pytania from '../components/sklepy/S7Pytania.astro';
 import S8Opisz from '../components/sklepy/S8Opisz.astro';
-import ProcesPasek from '../components/sekcje/ProcesPasek.astro';
+import ProcesOs from '../components/sekcje/ProcesOs.astro';
 
 const t = await trescStrony('strona-sklepy-internetowe');
 if (!t) throw new Error('Brak treści strony: src/content/strony/sklepy-internetowe.json');
@@ -30,7 +30,7 @@ const okruszki = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'Sklepy inter
   <S4aPoza t={t.s4a_poza} />
   <S4Pakiety t={t.s4_pakiety} />
   <S7Koszta t={koszty} nr="S4c" />
-  <ProcesPasek t={t.s4b_proces} nr="S4b" />
+  <ProcesOs t={t.s4b_proces} nr="S4b" />
   <S6Pilotaz t={t.s6_pilotaz} wolne={kat?.wolne ?? 0} miejsca={kat?.miejsca ?? 0} />
   <S7Pytania t={t.s7_pytania} />
   <S8Opisz t={t.s8_formularz} />

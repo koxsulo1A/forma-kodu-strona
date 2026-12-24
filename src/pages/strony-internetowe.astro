@@ -14,7 +14,7 @@ import S9Wcag from '../components/strony-internetowe/S9Wcag.astro';
 import S10Obowiazek from '../components/strony-internetowe/S10Obowiazek.astro';
 import S11Ai from '../components/strony-internetowe/S11Ai.astro';
 import S12Realizacje from '../components/strony-internetowe/S12Realizacje.astro';
-import ProcesPasek from '../components/sekcje/ProcesPasek.astro';
+import ProcesOs from '../components/sekcje/ProcesOs.astro';
 import S8Cennik from '../components/glowna/S8Cennik.astro';
 import S10Technologie from '../components/glowna/S10Technologie.astro';
 import Opinie from '../components/opinie/Opinie.astro';
@@ -39,7 +39,7 @@ const okruszki = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'Strony inter
   <S10Obowiazek t={t.s10_obowiazek} />
   <S11Ai t={t.s11_ai} />
   <S12Realizacje t={t.s12_realizacje} />
-  <ProcesPasek t={t.s13_proces} nr="S13" />
+  <ProcesOs t={t.s13_proces} nr="S13" />
   <S8Cennik t={t.s14_kalkulator} nr="S14" nazwa="Pakiety i ceny" kosztyStale={false} />
   <S7Koszta t={t.s7_koszta} nr="S14b" id="koszta" />
   <Opinie naglowek={t.s15_opinie.naglowek} id="opinie" nr="S15" />
