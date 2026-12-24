@@ -275,6 +275,16 @@ document.querySelectorAll<HTMLElement>('[data-swipe]').forEach((tor) => {
   }, { passive: true });
 });
 
+// Strzałki karuzeli (telefon): przesuwają tor o jedną kartę; pętla (data-petla) sama przeskakuje po zatrzymaniu przewijania.
+document.querySelectorAll<HTMLButtonElement>('.swipe-nav [data-kierunek]').forEach((b) => b.addEventListener('click', () => {
+  const tor = document.querySelector<HTMLElement>(`[data-swipe="${b.closest<HTMLElement>('.swipe-nav')?.dataset.tor}"]`);
+  const karta = tor && ([...tor.children] as HTMLElement[]).find((c) => c.offsetWidth > 0);
+  if (!tor || !karta) return;
+  const odstep = parseFloat(getComputedStyle(tor).columnGap) || 12;
+  const redukcja = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('bez-ruchu');
+  tor.scrollBy({ left: Number(b.dataset.kierunek) * (karta.offsetWidth + odstep), behavior: redukcja ? 'auto' : 'smooth' });
+}));
+
 // ---------- 7b. Filtr kategorii (31 S2): przyciski aria-pressed, ukrywa karty innych kategorii, przelicza „Pokazano X z Y” i kropki swipe ----------
 document.querySelectorAll<HTMLElement>('[data-filtr]').forEach((box) => {
   const przyciski = [...box.querySelectorAll<HTMLButtonElement>('button[data-kategoria]')];

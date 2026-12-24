@@ -33,9 +33,13 @@ const kafle = lista.length;
         </li>
       ))}
     </ul>
-    <div class="wskaznik-swipe" id="s5-wskaznik" aria-hidden="true">
-      <ol>{Array.from({ length: kafle }, (_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
-      <span data-licznik>1 z {kafle}</span>
+    <div class="swipe-nav" data-tor="s5-wskaznik">
+      <button type="button" class="swipe-strzalka" data-kierunek="-1" aria-label="Poprzednia karta"><Ikona nazwa="strzalka" rozmiar={16} class="wstecz" /></button>
+      <div class="wskaznik-swipe" id="s5-wskaznik" aria-hidden="true">
+        <ol>{Array.from({ length: kafle }, (_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
+        <span data-licznik>1 z {kafle}</span>
+      </div>
+      <button type="button" class="swipe-strzalka" data-kierunek="1" aria-label="Następna karta"><Ikona nazwa="strzalka" rozmiar={16} /></button>
     </div>
     <a class="t-maly akcentowy wszystkie" href="/realizacje">{t.link_wszystkie} <Ikona nazwa="strzalka" rozmiar={16} /></a>
   </div>

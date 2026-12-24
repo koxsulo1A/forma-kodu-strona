@@ -3,6 +3,7 @@
 // Używane na stronie głównej (strony, wyszukiwarka, AI) i na /automatyzacje (AI w firmach).
 // Komputer: liczby w jednym rzędzie (2–4 kolumny). Telefon: jedna karta swipe ze wskaźnikiem od 01 (zasada mobile 28).
 import type { Tresc } from '../../lib/tresc';
+import Ikona from '../wspolne/Ikona.astro';
 interface Props { t: Tresc<'strona-automatyzacje', 's2b_badania'> | Tresc<'strona-glowna', 's2b_badania'>; id: string; wykres?: boolean }
 const { t, id, wykres = false } = Astro.props;
 const wsk = `${id}-wskaznik`;
@@ -70,10 +71,21 @@ const linie = Array.from({ length: 11 }, (_, i) => i * KRATKA);
         </li>
       ))}
     </ul>
+    {wykres ? (
+    <div class="swipe-nav" data-tor={wsk}>
+      <button type="button" class="swipe-strzalka" data-kierunek="-1" aria-label="Poprzednia karta"><Ikona nazwa="strzalka" rozmiar={16} class="wstecz" /></button>
+      <div class="wskaznik-swipe" id={wsk} aria-hidden="true">
+        <ol>{t.liczby.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
+        <span data-licznik>1 z {t.liczby.length}</span>
+      </div>
+      <button type="button" class="swipe-strzalka" data-kierunek="1" aria-label="Następna karta"><Ikona nazwa="strzalka" rozmiar={16} /></button>
+    </div>
+    ) : (
     <div class="wskaznik-swipe" id={wsk} aria-hidden="true">
       <ol>{t.liczby.map((_, i) => <li aria-current={i === 0 ? 'true' : 'false'}></li>)}</ol>
       <span data-licznik>1 z {t.liczby.length}</span>
     </div>
+    )}
     {t.wnioski?.length > 0 && (
       <ul role="list" class="wnioski">
         {t.wnioski.map((w) => (
