@@ -35,7 +35,7 @@ const firma = (await getEntry('firma', 'firma'))!.data;
               <p class="t-etykieta pomocniczy">Pozostałe z naszej oferty</p>
               <div class="chipsy">{t.opcje_pozostale.map((o: string, i: number) => <label class="chip t-maly" for={`p-rodzaj-p${i}`}><input type="radio" name="rodzaj" value={o} id={`p-rodzaj-p${i}`} /><Ikona nazwa="check" rozmiar={12} class="znak" />{o}</label>)}</div>
             </div>
-            <p class="pole-blad t-maly" id="p-rodzaj-blad" hidden>Wybierz jedną opcję. Jeśli nie wiesz, zaznacz „Nie wiem”.</p>
+            <p class="pole-blad t-maly" id="p-rodzaj-blad" hidden>Wybierz jedną opcję. Jeśli nie wiesz, zaznacz „Nie wiem, doradźcie”.</p>
           </fieldset>
 
           <fieldset class="etap" id="etap-2">
