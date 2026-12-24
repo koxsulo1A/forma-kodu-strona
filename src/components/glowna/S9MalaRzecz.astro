@@ -66,6 +66,8 @@ const { t } = Astro.props;
   @media (max-width: 1023.98px) {
     .schody { grid-template-columns: 1fr; gap: 12px; }
     .stopien[data-st] { min-height: 0; padding: 24px; }
+    /* Nagłówek ma własny odstęp od krawędzi panelu (wcześniej przylegał do niej); stopnie zostają na całą szerokość. */
     .s9-wnetrze { border: 0; padding-inline: 0; }
+    .s9-naglowek { padding-inline: 20px; box-sizing: border-box; }
   }
 </style>
