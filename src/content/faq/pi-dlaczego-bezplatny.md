@@ -4,4 +4,4 @@ strony: ["pilotaze"]
 kolejnosc: 1
 aktualizacja: "{{data_publikacji}}"
 ---
-Nie mamy jeszcze ukończonych realizacji, które moglibyśmy pokazać. W zamian za bezpłatną pracę dostajemy prawdziwą realizację, którą pokażemy za Twoją zgodą, i pomiar czasu, z którego policzymy uczciwe ceny.
+Haczyka nie ma, jest wymiana. Nie mamy jeszcze ukończonych realizacji do pokazania. Ty dostajesz bezpłatną pracę, a my prawdziwy projekt, który pokażemy za Twoją zgodą. Przy okazji sprawdzamy, ile czasu zajmuje nam taka praca.

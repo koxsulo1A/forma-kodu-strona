@@ -1,7 +1,7 @@
 {
   "s1_hero": {
-    "h1": "Realizacje: pokazujemy tylko projekty, które istnieją",
-    "lead": "Masz dość portfolio pełnego ładnych obrazków, za którymi nic nie stoi? U nas każdy projekt ma prawdziwy status. Projekty klientów są w toku, żaden nie jest jeszcze ukończony.",
+    "h1": "Realizacje: projekty w toku, z prawdziwym statusem",
+    "lead": "Dopiero zaczynamy, więc pokazujemy to, co naprawdę robimy: projekty klientów i nasze własne. Wyniki dopiszemy, kiedy będzie co mierzyć.",
     "cta_1": "Opisz swój projekt",
     "cta_2": "Zobacz, jak pracujemy",
     "wyrozniony_projekt": "salon-stylizacji-rzes-i-brwi",
@@ -12,7 +12,7 @@
   },
   "s2_projekty": {
     "naglowek": "Nad czym pracujemy",
-    "lead": "Każdy projekt ma prawdziwy status. Pole „wynik” zostaje puste, dopóki nie ma wyniku."
+    "lead": "Wyniki dopisujemy dopiero wtedy, gdy je zmierzymy."
   },
   "s3_pilotaze": {
     "naglowek": "Twoja firma może być jedną z pierwszych realizacji",
@@ -22,7 +22,7 @@
   },
   "s4_faq": {
     "etykieta": "",
-    "naglowek": "Pytania, które warto zadać przed rozmową",
+    "naglowek": "Pytania o realizacje",
     "lead": ""
   }
 }

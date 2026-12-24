@@ -31,7 +31,7 @@ const firma = (await getEntry('firma', 'firma'))!.data;
     <p class="pole-blad t-maly" id={`${id}-telefon-blad`} hidden>Wpisz numer telefonu, np. 600 100 200.</p>
   </div>
   <div class="pole">
-    <label class="t-maly naglowkowy" for={`${id}-opis`}>Krótki opis projektu</label>
+    <label class="t-maly naglowkowy" for={`${id}-opis`}>Co chcesz zrobić albo co Ci dziś przeszkadza?</label>
     <textarea id={`${id}-opis`} name="opis" rows="3" placeholder="np. strona z rezerwacją wizyt dla gabinetu" required maxlength="2000"></textarea>
     <p class="pole-blad t-maly" id={`${id}-opis-blad`} hidden>Napisz choć jedno zdanie o projekcie.</p>
   </div>

@@ -4,4 +4,4 @@ strony: ["pilotaze"]
 kolejnosc: 5
 aktualizacja: "{{data_publikacji}}"
 ---
-Nic się nie dzieje. Jedynym warunkiem udziału w pilotażu jest zgoda na pokazanie tego projektu w naszych realizacjach i w case study. Hosting nie jest warunkiem: płacisz za niego dopiero wtedy, gdy strona jest gotowa do publikacji (przy WordPressie wcześniej, bo potrzebuje serwera już w czasie budowy).
+Możesz zrezygnować w każdej chwili i nic nie płacisz za naszą pracę. Jedynym warunkiem udziału w pilotażu jest zgoda na pokazanie tego projektu w naszych realizacjach i w case study. Hosting nie jest warunkiem udziału, szczegóły są w warunkach pilotażu.

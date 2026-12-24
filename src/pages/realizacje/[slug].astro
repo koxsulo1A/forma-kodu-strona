@@ -72,7 +72,7 @@ const s7 = (await trescStrony('strona-realizacje'))?.s3_pilotaze; // S7 = ten sa
         {zdjecie && (
           <figure class="zdjecie-blok">
             <div class="zdjecie"><Image src={zdjecie} alt={d.zdjecie_alt ?? ''} widths={[600, 1100]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" fetchpriority="high" data-vt={r.id} /></div>
-            {d.zdjecie_ilustracja && <figcaption class="t-maly pomocniczy">Ilustracja motywu projektu, nie zrzut ekranu.</figcaption>}
+            {d.zdjecie_ilustracja && <figcaption class="t-maly pomocniczy">Ilustracja, nie zrzut ekranu gotowej strony.</figcaption>}
           </figure>
         )}
         <dl class="dane">

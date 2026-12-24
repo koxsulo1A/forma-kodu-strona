@@ -4,4 +4,4 @@ strony: ["automatyzacje"]
 kolejnosc: 7
 aktualizacja: "{{data_publikacji}}"
 ---
-Zasady dotyczące danych spisujemy przed startem.
+Przed startem spisujemy na piśmie, jakie dane zbiera bot, gdzie są przechowywane i kiedy je usuwamy.

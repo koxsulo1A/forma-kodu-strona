@@ -16,7 +16,7 @@
         "opis": "Raport: co sprawdziliśmy, jak i czego nie."
       }
     ],
-    "notka": "Analiza SEO/GEO jest w przygotowaniu. Najpierw testujemy metodę na własnych projektach i pilotażach. Pozycji w Google nie obiecujemy."
+    "notka": "SEO to widoczność w Google. GEO to widoczność w odpowiedziach AI, takich jak ChatGPT. Usługa ruszy, gdy sprawdzimy metodę na własnych projektach i pilotażach."
   },
   "s2_status": {
     "widoczny": true,
@@ -80,14 +80,13 @@
     "punkty": [
       "Pozycji w wynikach wyszukiwania",
       "Cytowań w odpowiedziach generowanych przez AI",
-      "Wzrostu sprzedaży o określony procent",
-      "Kupowania opinii ani pomocy w ich kupowaniu"
+      "Wzrostu sprzedaży o określony procent"
     ],
-    "podpis": "Obiecujemy raport, w którym każda liczba ma źródło i datę."
+    "podpis": "Obiecujemy raport, w którym każda liczba ma źródło i datę. Nie kupujemy opinii i nie pomagamy ich kupować."
   },
   "s6_lejek": {
     "naglowek": "Tak będziemy opisywać drogę klienta",
-    "etykieta": "Lejek: od wyświetlenia do zapytania",
+    "etykieta": "Droga klienta: od szukania do zapytania",
     "etapy": [
       {
         "liczba": 0,
@@ -117,7 +116,7 @@
       "metoda planowana",
       "wkrótce"
     ],
-    "naglowek": "Od pomiaru do kroku",
+    "naglowek": "Co znajdziesz w raporcie",
     "lead": "Raport ma pięć kroków: co i kiedy zmierzyliśmy, co z tego wynika i co proponujemy zrobić.",
     "kroki": [
       {
@@ -156,6 +155,6 @@
     "usluga": "Pilotaż SEO/GEO"
   },
   "s9_faq": {
-    "naglowek": "Pytania, które warto zadać przed rozmową"
+    "naglowek": "Pytania o analizę"
   }
 }

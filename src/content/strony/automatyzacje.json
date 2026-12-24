@@ -37,8 +37,8 @@
     ]
   },
   "s2b_badania": {
-    "naglowek": "Twoja konkurencja już to robi?",
-    "lead": "W Polsce AI używa mniej firm niż w większości krajów Unii. Kto wdroży automatyzację wcześniej, zaczyna z przewagą.",
+    "naglowek": "Większość firm w Polsce jeszcze tego nie robi",
+    "lead": "AI używa 8 na 100 polskich firm (od 10 osób). Kto zacznie wcześniej, ma przewagę nad konkurencją.",
     "liczby": [
       {
         "wartosc": "88%",
@@ -56,7 +56,7 @@
       },
       {
         "wartosc": "8 na 100",
-        "opis": "firm w Polsce używa AI. Większość wciąż czeka, więc wcześniejsze wdrożenie daje przewagę.",
+        "opis": "firm w Polsce (od 10 osób) używa AI. Większość wciąż czeka.",
         "porownanie": "Średnia UE: 20 na 100",
         "zrodlo": "Eurostat, 2025",
         "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2"
@@ -77,11 +77,11 @@
   },
   "s3_zakres": {
     "naglowek": "Cztery zakresy do wyboru",
-    "lead": "Wybierasz, od czego zaczynamy. Resztę ustalamy na piśmie.",
+    "lead": "Wybierasz, od czego zaczynamy. Resztę spisujemy razem przed startem.",
     "zakresy": [
       {
         "nazwa": "Automatyzacja jednego procesu",
-        "opis": "Jedna powtarzalna czynność, opisana i sprawdzona na Twoich przykładach.",
+        "opis": "Jedna powtarzalna czynność. Na przykład: każde zapytanie z formularza samo trafia do arkusza.",
         "status": "dostępny",
         "cta": "Opisz proces"
       },
@@ -107,19 +107,19 @@
   },
   "s4_boty": {
     "naglowek": "Co potrafią, a czego nie",
-    "lead": "Bot czatowy, automatyczny recepcjonista i automatyzacja procesu. O ograniczeniach mówimy przed startem.",
+    "lead": "Bot czatowy, automatyczny recepcjonista i automatyzacja procesu. Usłyszysz to, zanim cokolwiek uruchomimy.",
     "bloki": [
       {
         "nazwa": "Bot czatowy",
         "tytul": "Bot czatowy: co potrafi, a czego nie",
-        "podtytul": "Usłyszysz to, zanim cokolwiek uruchomimy.",
         "potrafi": [
           "Odpowiada na powtarzalne pytania z Twoich treści",
           "Przekazuje rozmowę człowiekowi, gdy nie zna odpowiedzi",
-          "Działa według listy, którą zatwierdzasz"
+          "Działa według listy, którą zatwierdzasz",
+          "Uruchamia się dopiero po Twojej decyzji"
         ],
         "nie_potrafi": [
-          "Nie zastępuje kontaktu z klientem",
+          "Nie poprowadzi rozmowy w nietypowej sprawie, na przykład reklamacji",
           "Nie rezerwuje terminów bez połączenia z kalendarzem",
           "Nie odpowiada na pytania spoza zatwierdzonych treści"
         ]
@@ -127,7 +127,6 @@
       {
         "nazwa": "Automatyczny recepcjonista",
         "tytul": "Automatyczny recepcjonista: co potrafi, a czego nie",
-        "podtytul": "Usłyszysz to, zanim cokolwiek uruchomimy.",
         "potrafi": [
           "Przyjmuje zgłoszenia i pytania",
           "Przekazuje je do kalendarza lub do Ciebie"
@@ -140,7 +139,6 @@
       {
         "nazwa": "Automatyzacja procesu",
         "tytul": "Automatyzacja procesu: co potrafi, a czego nie",
-        "podtytul": "Usłyszysz to, zanim cokolwiek uruchomimy.",
         "potrafi": [
           "Wykonuje jedną powtarzalną czynność krok po kroku",
           "Działa według opisu sprawdzonego na Twoich przykładach"
@@ -170,7 +168,7 @@
       },
       {
         "tytul": "Pokazujemy obsługę",
-        "opis": "Dostajesz instrukcję, w tym wyłączenia."
+        "opis": "Dostajesz instrukcję: jak to działa i jak to wyłączyć."
       }
     ]
   },
@@ -214,8 +212,8 @@
     ]
   },
   "s8_przyklad": {
-    "naglowek": "Pokazujemy projekt własny, bo automatyzacji dla klientów jeszcze nie zrobiliśmy",
-    "lead": "Wolimy pusty kafel niż wymyśloną realizację.",
+    "naglowek": "Pierwsze automatyzacje dla klientów zrobimy w pilotażu",
+    "lead": "Na razie pokazujemy własny projekt. Wymyślonych realizacji nie pokazujemy.",
     "realizacje": [
       "zdjecia-sprzedazowe"
     ],
@@ -231,12 +229,12 @@
     ],
     "pilotaz": {
       "tytul": "Pilotaż automatyzacji lub bota",
-      "opis": "Z opisem ograniczeń, na pisemnych warunkach.",
+      "opis": "Pierwsze automatyzacje i boty robimy bezpłatnie. Warunek: zgoda na pokazanie efektu w naszych realizacjach.",
       "cta": "Zapytaj o pilotaż"
     }
   },
   "s9_faq": {
-    "naglowek": "Pytania, które warto zadać przed rozmową"
+    "naglowek": "Pytania o automatyzacje i boty"
   },
   "s10_zamkniecie": {
     "naglowek": "Którą czynność powtarzasz najczęściej? Napisz, sprawdzimy ją.",
