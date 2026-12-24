@@ -20,7 +20,7 @@ const { t, wolne, miejsca } = Astro.props;
         </div>
         {miejsca > 0 && <p class="plakietka t-etykieta">{wolne >= miejsca ? `Nabór otwarty: do ${miejsca} miejsc` : `${wolne} ${wolne === 1 ? 'wolne miejsce' : wolne >= 2 && wolne <= 4 ? 'wolne miejsca' : 'wolnych miejsc'} z ${miejsca}`}</p>}
       </div>
-      <ul role="list" class="karty">
+      <ul role="list" class="karty" tabindex="0" aria-label="Zasady pilotażu sklepu">
         {t.karty.map((k: string) => <li class="t-tresc">{k}</li>)}
       </ul>
     </div>
