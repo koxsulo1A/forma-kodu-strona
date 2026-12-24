@@ -48,13 +48,13 @@ document.querySelectorAll<HTMLElement>('[data-czat-demo]').forEach((czat) => {
 document.querySelectorAll<HTMLElement>('[data-okna]').forEach((okna) => {
   const tor = okna.querySelector<HTMLElement>('[data-okna-tor]');
   const lista = [...okna.querySelectorAll<HTMLElement>('[data-okno]')];
-  if (!tor || lista.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!tor || lista.length < 2 || ograniczRuch()) return;
   okna.classList.add('karuzela');
   const kopia = lista[0].cloneNode(true) as HTMLElement; // płynne przejście z ostatniego na pierwszy
   kopia.setAttribute('aria-hidden', 'true'); kopia.inert = true; kopia.removeAttribute('data-okno');
   kopia.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
   tor.append(kopia);
-  let i = 0, stop = false, najechane = false;
+  let i = 0, stop = false, najechane = false, reczny = false; // reczny: przycisk „Zatrzymaj zmianę” (WCAG 2.2.2, klawiatura i dotyk)
   const krok = () => lista[0].offsetHeight + parseFloat(getComputedStyle(tor).rowGap || '0');
   const ustaw = (n: number, anim: boolean) => {
     tor.style.transition = anim ? 'transform 700ms cubic-bezier(0.65, 0, 0.35, 1)' : 'none';
@@ -77,11 +77,23 @@ document.querySelectorAll<HTMLElement>('[data-okna]').forEach((okna) => {
     opisz();
   };
   let zegar = 0;
-  const startuj = () => { clearInterval(zegar); zegar = window.setInterval(() => { if (!stop && !najechane && !document.hidden) idz(1); }, 6000); };
+  const startuj = () => { clearInterval(zegar); zegar = window.setInterval(() => { if (!stop && !najechane && !reczny && !document.hidden) idz(1); }, 6000); };
   startuj();
   if (ster) {
     ster.hidden = false;
     opisz();
+    // Wzór jak „Zatrzymaj przesuwanie” przy pasach realizacji (ruch.ts, pasyRealizacji): przycisk z aria-pressed, klasa .pas-stop.
+    const przycisk = document.createElement('button');
+    przycisk.type = 'button';
+    przycisk.className = 'pas-stop t-maly';
+    przycisk.setAttribute('aria-pressed', 'false');
+    przycisk.textContent = 'Zatrzymaj zmianę';
+    przycisk.addEventListener('click', () => {
+      reczny = !reczny;
+      przycisk.setAttribute('aria-pressed', String(reczny));
+      przycisk.textContent = reczny ? 'Wznów zmianę' : 'Zatrzymaj zmianę';
+    });
+    ster.prepend(przycisk);
     ster.querySelectorAll<HTMLButtonElement>('[data-okna-krok]').forEach((b) => b.addEventListener('click', () => { idz(Number(b.dataset.oknaKrok)); startuj(); }));
   }
   okna.addEventListener('pointerenter', () => { najechane = true; });
