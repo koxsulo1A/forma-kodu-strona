@@ -53,4 +53,17 @@
   }
   .wskaznik-pominiete[hidden] { display: none; }
   .wskaznik-pominiete :global(a) { display: block; font-size: 12px; color: var(--fk-tekst-pomocniczy); }
+  /* Audyt 24.12: kontener ma do 1680 px, więc etykieta (do 170 px + 22 px od krawędzi) mieści się obok treści dopiero od 2064 px.
+     Poniżej: stale widoczne są tylko kreski, szyna i paski segmentów. Nazwa segmentu pokazuje się po najechaniu na jego pasek lub
+     fokusie z klawiatury, na nieprzezroczystym tle (czytnik ekranu ma nazwy zawsze). Podpisy 0/50/100% i stos minionych chowamy. */
+  @media (max-width: 2063.98px) {
+    .wskaznik-pominiete { display: none; }
+    .wskaznik-kreska b { display: none; }
+    .wskaznik-lista :global(li) { pointer-events: auto; }
+    .wskaznik-lista :global(a) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; padding: 0; box-shadow: none; }
+    .wskaznik-lista :global(li:hover a), .wskaznik-lista :global(li:focus-within a), .wskaznik-lista :global(a:focus-visible) {
+      clip-path: none; width: max-content; height: auto; overflow: visible; padding: 2px 6px; z-index: 2;
+      background: var(--fk-tlo); box-shadow: 0 0 0 1px var(--fk-obrys), 0 2px 8px rgb(0 0 0 / 0.18);
+    }
+  }
 </style>
