@@ -5,7 +5,7 @@ import { getEntry } from 'astro:content';
 import { adresPelny } from '../../lib/adres';
 interface Props { usluga: string; dniUsuniecia?: number; wersja?: string; id?: string }
 const firma = (await getEntry('firma', 'firma'))!.data;
-const { usluga, dniUsuniecia = 30, wersja = '1.1', id = 'zgoda-powiadomienie' } = Astro.props;
+const { usluga, dniUsuniecia = 30, wersja = '1.2', id = 'zgoda-powiadomienie' } = Astro.props;
 const adres = adresPelny(firma);
 ---
 <div class="zgoda">
@@ -15,7 +15,7 @@ const adres = adresPelny(firma);
   <input type="hidden" name="zgoda_wersja" value={wersja} />
   <p class="klauzula" id={`${id}-klauzula`}>
     Administratorem Twoich danych jest {firma.nazwa_prawna}, {adres}. Wyślemy Ci jedną wiadomość o starcie usługi
-    i usuniemy adres w ciągu {dniUsuniecia} dni od wysyłki. Zgodę możesz wycofać w każdej chwili:{' '}
+    i usuniemy adres z listy w ciągu {dniUsuniecia} dni od wysyłki. Dowód zgody (datę i wersję tekstu) zachowamy do przedawnienia ewentualnych roszczeń. Zgodę możesz wycofać w każdej chwili:{' '}
     <a href={`mailto:${firma.email_dane_osobowe}`}>{firma.email_dane_osobowe}</a>. Szczegóły:{' '}
     <a href="/polityka-prywatnosci">Polityka prywatności</a>.
   </p>
