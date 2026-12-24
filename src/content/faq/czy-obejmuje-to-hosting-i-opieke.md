@@ -4,4 +4,4 @@ strony: ["glowna"]
 kolejnosc: 6
 aktualizacja: "{{data_publikacji}}"
 ---
-Nie. Domena, hosting i licencje to koszty stałe po Twojej stronie, a opieka i prowadzenie strony to osobna usługa, poza budową strony.
+Nie. Domena i hosting (czasem płatne dodatki) to koszty stałe po Twojej stronie, a opieka i prowadzenie strony to osobna usługa, poza budową strony.

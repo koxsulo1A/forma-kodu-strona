@@ -7,7 +7,7 @@
       "boty czatowe",
       "automatyzacje"
     ],
-    "lead": "Znowu nie odebrałeś telefonu, bo byłeś z klientem? Zrobimy stronę, na której klient sam sprawdzi cenę, wolny termin i dojazd. Powiemy też wprost, czego ta strona nie zrobi.",
+    "lead": "Znowu nie odebrałeś telefonu, bo byłeś z klientem? Zrobimy stronę, na której klient sam sprawdzi cenę, wolny termin i dojazd.",
     "cta_1": "Opisz projekt",
     "cta_2": "Zobacz ofertę",
     "pas_naglowek": "Co dostajesz ze stroną",
@@ -25,8 +25,8 @@
         "opis": "Krok po kroku, na piśmie. Wrócisz do niej za rok."
       },
       {
-        "tytul": "Wynik pomiaru",
-        "opis": "Na starcie ustalamy, co liczymy. Po starcie pokazujemy liczby."
+        "tytul": "Liczby po starcie",
+        "opis": "Razem ustalamy, co liczymy, np. kliknięcia „Zadzwoń”. Po starcie pokazujemy wynik."
       }
     ]
   },
@@ -34,11 +34,11 @@
     "naglowek": "Stronę zrobi dziś każdy. My powiemy Ci, po co jest na niej każdy przycisk.",
     "lead": "Generator złoży stronę w kilka minut. Nie powie Ci, czemu klienci z niej wychodzą. My to sprawdzimy.",
     "wyrozniony": {
-      "tytul": "Rozumiemy to, co budujemy.",
-      "opis": "Wiemy, po co na stronie jest każda sekcja, przycisk i automatyzacja. Zapytasz „po co to jest?”, a my odpowiemy prostym językiem, bez żargonu.",
+      "tytul": "Wytłumaczymy Ci każdy element strony.",
+      "opis": "Zapytasz, po co jest dana sekcja albo przycisk, i dostaniesz odpowiedź zwykłym językiem.",
       "pytanie_wstep": "Pytasz:",
       "pytanie": "„Po co to jest?”",
-      "pytanie_podpis": "i dostajesz odpowiedź."
+      "pytanie_podpis": ""
     },
     "kafle": [
       {
@@ -65,7 +65,7 @@
   },
   "s2b_badania": {
     "naglowek": "Ile firm w Polsce ma stronę i używa AI?",
-    "lead": "Strona, wyszukiwarka i AI to dziś podstawa sprzedaży w internecie. Tak wygląda to w liczbach z oficjalnych badań.",
+    "lead": "Twoi klienci szukają usług w Google i coraz częściej pytają o nie AI. Kilka liczb z badań:",
     "liczby": [
       {
         "wartosc": "67 na 100",
@@ -76,8 +76,8 @@
       },
       {
         "wartosc": "22,6%",
-        "opis": "kliknięć zbiera pierwszy wynik w Google, gdy nad nim nie ma odpowiedzi AI.",
-        "porownanie": "Z odpowiedzią AI: 3,6%",
+        "opis": "kliknięć dostaje pierwszy wynik w Google, gdy nad nim nie ma odpowiedzi AI.",
+        "porownanie": "Gdy odpowiedź AI jest nad nim: 3,6%",
         "zrodlo": "First Page Sage, 2026",
         "url": "https://firstpagesage.com/reports/google-click-through-rates-ctrs-by-ranking-position/"
       },
@@ -98,7 +98,7 @@
     ],
     "wnioski": [
       {
-        "tekst": "Gdy Google pokazuje odpowiedź AI, źródło cytowane w niej jako pierwsze dostaje 5,2% kliknięć, więcej niż pierwszy zwykły wynik. Dlatego robimy strony czytelne dla wyszukiwarki i dla asystentów AI (SEO i GEO).",
+        "tekst": "Gdy Google pokazuje odpowiedź AI, źródło cytowane w niej jako pierwsze dostaje 5,2% kliknięć, więcej niż pierwszy zwykły wynik. Dlatego robimy strony czytelne dla Google (SEO) i dla asystentów AI, takich jak ChatGPT (GEO).",
         "zrodlo": "First Page Sage, 2026",
         "url": "https://firstpagesage.com/reports/google-click-through-rates-ctrs-by-ranking-position/"
       },
@@ -120,7 +120,7 @@
   "s4_oferta": {
     "naglowek": "Co Ci dziś zabiera klientów albo czas?",
     "lead": "Znajdź swój problem. Pod każdym piszemy, co z nim zrobimy.",
-    "akcja_tekst": "Zakres i wycenę rozpisujemy na piśmie przed startem.",
+    "akcja_tekst": "Zakres i wycenę rozpisujemy na piśmie przed startem. Pierwsze projekty robimy bezpłatnie, w pilotażu.",
     "cta": "Opisz projekt",
     "grupa_opieka": "Opieka nad stroną",
     "grupa_sklepy": "Sklepy",
@@ -128,14 +128,14 @@
       {
         "nazwa": "Strony internetowe",
         "pytanie": "Klient wchodzi z telefonu i wychodzi, bo nie znalazł ceny ani terminu?",
-        "opis": "Budujemy stronę, na której cena, termin i dojazd są na pierwszym ekranie telefonu. Dostajesz też panel do zmian, instrukcję i wynik pomiaru.",
+        "opis": "Budujemy stronę, na której cena, termin i dojazd są na pierwszym ekranie telefonu. Dostajesz też panel do zmian, instrukcję i liczby po starcie.",
         "podpozycje": [],
         "status": "dostępne"
       },
       {
-        "nazwa": "Strony WordPress poza pakietami",
-        "pytanie": "Chcesz sam dodawać wpisy, a obecna strona Ci na to nie pozwala?",
-        "opis": "Pakiety podstawowy i na miarę działają na WordPressie, ceny są niżej. Stronę na WordPressie poza pakietami wyceniamy po rozmowie. Wymaga aktualizacji motywu i wtyczek.",
+        "nazwa": "Strona, którą prowadzisz sam",
+        "pytanie": "Chcesz sam dodawać wpisy i podstrony?",
+        "opis": "Zrobimy ją w WordPressie, popularnym panelu do prowadzenia strony. Pakiety podstawowy i na miarę już go mają. Większe strony wyceniamy po rozmowie.",
         "podpozycje": [],
         "status": "na zapytanie"
       },
@@ -156,14 +156,14 @@
       {
         "nazwa": "Sklepy internetowe",
         "pytanie": "Zamówienia spływają w wiadomościach i każde potwierdzasz ręcznie?",
-        "opis": "Sklep na gotowej platformie, z koszykiem, płatnościami i wysyłką. Nie mamy jeszcze ukończonego sklepu do pokazania.",
+        "opis": "Sklep na gotowej platformie, z koszykiem, płatnościami i wysyłką. Pierwsze sklepy robimy w bezpłatnym pilotażu.",
         "podpozycje": [],
         "status": "na zapytanie"
       },
       {
-        "nazwa": "Migracje sklepów",
+        "nazwa": "Przeniesienie sklepu",
         "pytanie": "Platforma sklepu już nie wystarcza, ale boisz się stracić produkty i klientów?",
-        "opis": "Zaczynamy od spisu produktów, klientów i adresów, bo od platformy źródłowej zależy ryzyko. Zakres przeniesienia ustalamy po tym spisie.",
+        "opis": "Najpierw spisujemy, co trzeba przenieść: produkty, klientów i adresy podstron. Potem mówimy, co da się przenieść i ile to kosztuje.",
         "podpozycje": [],
         "status": "na zapytanie"
       },
@@ -180,7 +180,7 @@
       {
         "nazwa": "Analiza SEO/GEO",
         "pytanie": "Ktoś obiecuje Ci pierwsze miejsce w Google, a Ty nie masz jak tego sprawdzić?",
-        "opis": "Przygotujemy analizę, w której każda liczba ma źródło i datę, a braki w danych są nazwane wprost. Pozycji nie obiecujemy. Usługa jeszcze niedostępna.",
+        "opis": "Przygotujemy analizę, w której każda liczba ma źródło i datę, a braki w danych są nazwane wprost. Usługa jeszcze niedostępna.",
         "podpozycje": [],
         "status": "wkrótce"
       }
@@ -218,7 +218,7 @@
       },
       {
         "tytul": "Weryfikacja i testy",
-        "opis": "Sprawdzamy założenia, szybkość, dostępność i SEO.",
+        "opis": "Sprawdzamy, czy strona robi to, co ustaliliśmy, szybko się otwiera, jest wygodna i czy widzi ją Google.",
         "opcjonalny": false
       },
       {
@@ -246,8 +246,8 @@
         "zawiera": [
           "układ dobrany do branży i potrzeb Twoich klientów",
           "sprawdzone układy sekcji",
-          "optymalizacja kodu i wtyczek",
-          "podstawowe SEO: tytuły, opisy, mapa strony",
+          "strona szybko się otwiera (porządkujemy kod i dodatki)",
+          "podstawy widoczności w Google: tytuły, opisy, mapa strony",
           "czas realizacji: 1–2 tygodnie"
         ],
         "cta": "Zapytaj o ten pakiet"
@@ -262,8 +262,8 @@
         "zawiera": [
           "projekt graficzny tylko dla Twojej firmy",
           "układ treści pod Twoich klientów",
-          "optymalizacja kodu, wtyczek i obrazów",
-          "rozszerzone SEO: dane firmy, nagłówki, linki",
+          "szybka strona: porządkujemy kod, dodatki i obrazy",
+          "więcej dla Google: dane firmy, nagłówki, linki",
           "czas realizacji: 2–4 tygodnie"
         ],
         "cta": "Zapytaj o ten pakiet"
@@ -271,16 +271,16 @@
       {
         "etykieta": "Najwyższy pakiet w ofercie",
         "nazwa": "Strona od A do Z",
-        "opis": "Całkowicie nowy motyw graficzny na WordPressie, napisany od zera, albo strona na Astro lub Next.js z wygodnym panelem treści.",
+        "opis": "Zaprojektowana i napisana od zera. Technologię dobieramy razem: WordPress z nowym motywem albo kod (Astro lub Next.js).",
         "cena": "strony-internetowe-od-a-do-z",
         "podpis_ceny": "",
         "polecany": false,
         "zawiera": [
-          "nowy motyw WordPress od A do Z",
+          "nowy wygląd strony w WordPressie, od A do Z",
           "albo Astro lub Next.js z panelem treści",
-          "projekt UI i UX całej strony",
-          "optymalizacja kodu i szybkości przy każdej zmianie",
-          "pełne SEO i GEO: dane strukturalne, widoczność w AI",
+          "projekt wyglądu i wygody obsługi całej strony",
+          "dbamy o szybkość strony przy każdej zmianie",
+          "pełne przygotowanie pod Google i asystentów AI",
           "czas realizacji: od 4 tygodni"
         ],
         "cta": "Zapytaj o ten pakiet"
@@ -294,17 +294,17 @@
         "okres": "rocznie"
       },
       {
-        "nazwa": "Hosting",
+        "nazwa": "Hosting (miejsce na stronę w sieci)",
         "zakres": "{{koszt_hosting_zakres}}",
         "okres": "rocznie"
       },
       {
-        "nazwa": "SSL",
+        "nazwa": "Kłódka przy adresie (SSL)",
         "zakres": "{{koszt_ssl_zakres}}",
         "okres": "rocznie"
       },
       {
-        "nazwa": "Licencje",
+        "nazwa": "Płatne dodatki (licencje)",
         "zakres": "{{koszt_licencje_zakres}}",
         "okres": "rocznie"
       },
@@ -318,7 +318,7 @@
   },
   "s9_mala_rzecz": {
     "naglowek": "Zacznij od jednej małej rzeczy.",
-    "lead": "Jedna rozmowa o sklepie lub aplikacji dzieli Cię od pierwszego kroku.",
+    "lead": "Nie musisz od razu zamawiać całej strony. Wybierz najmniejszy krok, który ma dla Ciebie sens.",
     "cta": "Opisz projekt",
     "stopnie": [
       {
@@ -328,8 +328,8 @@
       },
       {
         "etykieta": "",
-        "tytul": "Jeden landing.",
-        "opis": "Jedna oferta, jedna strona, jeden następny krok dla klienta."
+        "tytul": "Jedna strona.",
+        "opis": "Jedna oferta i jeden następny krok dla klienta."
       },
       {
         "etykieta": "",
@@ -343,7 +343,7 @@
       },
       {
         "etykieta": "",
-        "tytul": "Jedna rozmowa o sklepie lub aplikacji.",
+        "tytul": "Jedna rozmowa o sklepie.",
         "opis": "Duży projekt zaczynamy od spisania wymagań. Na tym etapie niczego jeszcze nie budujemy."
       }
     ]
@@ -351,7 +351,7 @@
   "s10_technologie": {
     "etykieta": "Technologie",
     "naglowek": "Co pracuje pod spodem każdej strony",
-    "podpis": "Każdą z tych technologii dobieramy do Twojej firmy i omawiamy przed startem, żebyś wiedział, za co płacisz.",
+    "podpis": "Nie musisz znać tych nazw. Pokazujemy je, żebyś wiedział, za co płacisz i co po odbiorze jest Twoje. Każdą omawiamy przed startem.",
     "pakiety": [
       {
         "nazwa": "Strona podstawowa",
@@ -360,7 +360,7 @@
         "warstwy": [
           {
             "narzedzie": "Domena i SSL",
-            "rola": "adres i HTTPS"
+            "rola": "adres i kłódka HTTPS"
           },
           {
             "narzedzie": "Hosting z PHP 8.3+",
@@ -372,7 +372,7 @@
           },
           {
             "narzedzie": "Wtyczki WordPress",
-            "rola": "SEO, cache, kopie"
+            "rola": "Google i kopie"
           },
           {
             "narzedzie": "Motyw dobrany do branży",
@@ -388,7 +388,7 @@
         "warstwy": [
           {
             "narzedzie": "Domena i SSL",
-            "rola": "adres i HTTPS"
+            "rola": "adres i kłódka HTTPS"
           },
           {
             "narzedzie": "Hosting z PHP 8.3+",
@@ -400,7 +400,7 @@
           },
           {
             "narzedzie": "Wtyczki WordPress",
-            "rola": "SEO, cache, kopie"
+            "rola": "Google i kopie"
           },
           {
             "narzedzie": "Figma",
@@ -425,11 +425,11 @@
             "warstwy": [
               {
                 "narzedzie": "Domena i SSL",
-                "rola": "adres i HTTPS"
+                "rola": "adres i kłódka HTTPS"
               },
               {
                 "narzedzie": "Hosting PHP + Cloudflare",
-                "rola": "hosting i CDN"
+                "rola": "hosting i szybkość"
               },
               {
                 "narzedzie": "Cloudflare Email lub Resend",
@@ -441,7 +441,7 @@
               },
               {
                 "narzedzie": "Wtyczki WordPress",
-                "rola": "SEO, cache, kopie"
+                "rola": "Google i kopie"
               },
               {
                 "narzedzie": "WordPress + Gutenberg",
@@ -479,7 +479,7 @@
               },
               {
                 "narzedzie": "Next.js lub Astro",
-                "rola": "front end"
+                "rola": "wygląd i działanie"
               }
             ]
           }
@@ -490,7 +490,7 @@
   "s11_a_co_jesli": {
     "etykieta": "",
     "naglowek": "A co jeśli…?",
-    "lead": "Osiem pytań, które warto zadać przed startem. Kliknij pytanie, żeby zobaczyć odpowiedź."
+    "lead": "Pytania, które warto zadać przed startem. Kliknij pytanie, żeby zobaczyć odpowiedź."
   },
   "s12_kim_jestesmy": {
     "osoby": [
@@ -507,7 +507,7 @@
     "kto_opis": "Jesteśmy małą firmą. Dziś za cały projekt odpowiada jedna osoba: prowadzi z Tobą rozmowę, projektuje, pisze kod, sprawdza go i zostaje z Tobą po starcie.",
     "misja": "„Tłumaczymy, co wdrażamy, pokazujemy ograniczenia i nie obiecujemy wyników, których nie da się zmierzyć.”",
     "naglowek": "Pracujemy dla firm, w których klientów zna się po imieniu",
-    "lead": "Salon, gabinet, studio treningowe. Strona ma Ci pomagać w pracy, a nie dokładać obowiązków.",
+    "lead": "Salon, gabinet, studio treningowe. Strona ma Ci pomagać w pracy, a nie dokładać obowiązków. Strona, hasła i prawa do niej są Twoje, więc nie zależysz od nas.",
     "cel": "Narzędzia, na które do niedawna stać było tylko duże firmy, w budżecie małej firmy. I zrozumiałe dla osoby, która z nich korzysta.",
     "zyski_naglowek": "Co zyskujesz, pracując z nami",
     "wyrozniony": {
@@ -517,8 +517,8 @@
     },
     "benefity": [
       {
-        "tytul": "Staranny kod, lekka konstrukcja.",
-        "opis": "Przed oddaniem dostajesz pomiar szybkości i dostępności z datą i nazwą narzędzia. Nie musisz wierzyć nam na słowo."
+        "tytul": "Strona, która szybko się otwiera.",
+        "opis": "Przed oddaniem dostajesz wynik pomiaru szybkości i dostępności, z datą i nazwą narzędzia. Nie musisz wierzyć nam na słowo."
       },
       {
         "tytul": "Treści zmieniasz bez programisty.",
@@ -526,7 +526,7 @@
       },
       {
         "tytul": "Ustalenia na piśmie.",
-        "opis": "Zakres, termin, kryteria odbioru i zasady dotyczące danych spisujemy przed startem."
+        "opis": "Zakres, termin, po czym poznamy, że praca jest skończona, i zasady dotyczące danych spisujemy przed startem."
       },
       {
         "tytul": "Widzisz pracę w trakcie.",
@@ -534,14 +534,14 @@
       }
     ],
     "ograniczenia": {
-      "tytul": "Mówimy też o ograniczeniach.",
+      "tytul": "Co jest jeszcze w przygotowaniu?",
       "opis": "Usługi, których jeszcze nie robimy, mają etykietę „wkrótce”."
     }
   },
   "s13_szczegolowa_oferta": {
     "etykieta": "Pełna oferta",
     "naglowek": "Co robimy dziś i co dopiero przygotowujemy",
-    "lead": "Przy każdej usłudze: zakres, ograniczenie i cena.",
+    "lead": "Przy każdej usłudze: zakres, co warto wiedzieć i cena.",
     "cta_tekst": "Nie wiesz, która pasuje?",
     "cta": "Opisz projekt",
     "zakladki": [
@@ -570,8 +570,8 @@
             "status": "wycena po rozmowie"
           },
           {
-            "nazwa": "Strony WordPress poza pakietami",
-            "opis": "Gdy chcesz sam dodawać wpisy i podstrony. Pakiety podstawowy i na miarę działają na WordPressie, ich ceny są wyżej.",
+            "nazwa": "Strona, którą prowadzisz sam",
+            "opis": "Gdy chcesz sam dodawać wpisy i podstrony. Pakiety podstawowy i na miarę działają na WordPressie, ich ceny znajdziesz wyżej.",
             "ograniczenie": "WordPress wymaga regularnych aktualizacji motywu i wtyczek.",
             "ceny": [],
             "status": "wycena po rozmowie"
@@ -579,7 +579,7 @@
           {
             "nazwa": "Sklepy internetowe",
             "opis": "Gotowa platforma, na przykład WooCommerce: koszyk, płatności, wysyłka.",
-            "ograniczenie": "Nie mamy jeszcze ukończonego sklepu do pokazania; regulamin przygotowuje prawnik.",
+            "ograniczenie": "Pierwsze sklepy robimy w pilotażu; regulamin przygotowuje prawnik.",
             "ceny": [
               {
                 "cena": "sklepy-internetowe-prosty-sklep",
@@ -625,8 +625,8 @@
             "status": "wycena po rozmowie"
           },
           {
-            "nazwa": "Migracje sklepów",
-            "opis": "Zaczynamy od spisu produktów, klientów i adresów, bo od platformy źródłowej zależy ryzyko.",
+            "nazwa": "Przeniesienie sklepu",
+            "opis": "Najpierw spisujemy, co trzeba przenieść: produkty, klientów i adresy podstron.",
             "ograniczenie": "zakres przeniesienia ustalamy po tym spisie.",
             "ceny": [],
             "status": "wycena po rozmowie"
