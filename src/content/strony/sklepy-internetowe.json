@@ -94,7 +94,7 @@
       },
       {
         "tytul": "Panel produktów i zamówień",
-        "opis": "Sam dodajesz produkty i zmieniasz statusy."
+        "opis": "Wprowadzamy do 20 produktów, kolejne dodajesz sam."
       }
     ]
   },
@@ -146,7 +146,8 @@
           "Płatności online",
           "Kurier i odbiór w punkcie",
           "Wersja na telefon",
-          "Panel produktów i zamówień"
+          "Panel produktów i zamówień",
+          "Do 20 produktów wprowadzonych przez nas"
         ]
       },
       {
@@ -175,7 +176,7 @@
       { "nazwa": "Domena", "kwota": "{{koszt_domena_zakres}}", "okres": "rocznie" },
       { "nazwa": "Hosting", "kwota": "{{koszt_hosting_zakres}}", "okres": "rocznie" },
       { "nazwa": "Certyfikat SSL", "kwota": "{{koszt_ssl_zakres}}", "okres": "rocznie" },
-      { "nazwa": "Opieka", "kwota": "{{koszt_opieka_zakres}}", "okres": "miesięcznie" },
+      { "nazwa": "Opieka", "kwota": "po rozmowie", "okres": "miesięcznie, dla chętnych" },
       { "nazwa": "Licencje i wtyczki", "kwota": "{{koszt_licencje_zakres}}", "okres": "zależnie od wtyczek" },
       { "nazwa": "Prowizja za płatności", "kwota": "według operatora", "okres": "od każdej transakcji" }
     ]
@@ -241,7 +242,7 @@
       },
       {
         "pytanie": "Czy sam dodam nowe produkty?",
-        "odpowiedz": "Tak. W panelu produktów i zamówień sam dodajesz produkty, zmieniasz ceny i statusy zamówień."
+        "odpowiedz": "Tak. Do 20 produktów wprowadzamy my, w cenie prostego sklepu. Kolejne dodajesz sam w panelu, w którym też zmieniasz ceny i statusy zamówień."
       },
       {
         "pytanie": "Ile trwa budowa sklepu?",
@@ -250,6 +251,14 @@
       {
         "pytanie": "Do kogo należy sklep?",
         "odpowiedz": "Do Ciebie. Po odbiorze dostajesz wszystkie dostępy i hasła, a w umowie przenosimy na Ciebie prawa do sklepu."
+      },
+      {
+        "pytanie": "Kiedy płacę za sklep?",
+        "odpowiedz": "Połowę na start, a drugą połowę po odbiorze gotowego sklepu. Cenę dostajesz na piśmie, zanim zaczniemy."
+      },
+      {
+        "pytanie": "Co, jeśli po odbiorze znajdę błąd?",
+        "odpowiedz": "Napisz do nas. Błędy zgłoszone w ciągu 30 dni od odbioru poprawiamy bezpłatnie. To nasza dodatkowa obietnica, która nie ogranicza praw, jakie daje Ci ustawa."
       }
     ],
     "stopka": "Masz inne pytanie? [Napisz w formularzu](/sklepy-internetowe#opisz-sklep) →"

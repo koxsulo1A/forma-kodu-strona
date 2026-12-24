@@ -20,7 +20,7 @@
     "kategorie": [
       { "nazwa": "Strony", "opis": "Strona dopasowana do Twojej firmy: wizytówka, landing albo strona firmowa.", "status": "nabór", "wolne": 3, "miejsca": 3, "notka_wkrotce": "" },
       { "nazwa": "Sklepy", "opis": "Sklep z produktami, koszykiem i płatnością, w zakresie ustalonym przed startem.", "status": "nabór", "wolne": 3, "miejsca": 3, "notka_wkrotce": "" },
-      { "nazwa": "Aplikacje", "opis": "Działający prototyp aplikacji z funkcjami, które razem uznamy za najważniejsze.", "status": "wkrótce", "wolne": 0, "miejsca": 3, "notka_wkrotce": "Dziś poza naszą ofertą." },
+      { "nazwa": "Aplikacje", "opis": "Działający prototyp aplikacji z funkcjami, które razem uznamy za najważniejsze.", "status": "wkrótce", "wolne": 0, "miejsca": 3, "notka_wkrotce": "Nabór na pilotaż jeszcze nie ruszył." },
       { "nazwa": "Naprawa i ulepszanie stron", "opis": "Najpierw diagnoza Twojej strony, potem poprawki, które wspólnie wybierzemy.", "status": "nabór", "wolne": 3, "miejsca": 3, "notka_wkrotce": "" },
       { "nazwa": "Automatyzacje", "opis": "Bot czatowy albo automatyzacja jednej powtarzalnej czynności, z opisem ograniczeń.", "status": "nabór", "wolne": 3, "miejsca": 3, "notka_wkrotce": "" },
       { "nazwa": "SEO/GEO (analiza)", "opis": "Analiza widoczności strony w wyszukiwarce i w odpowiedziach AI, z pisemnym raportem.", "status": "wkrótce", "wolne": 0, "miejsca": 3, "notka_wkrotce": "Nabór jeszcze nie ruszył." }
@@ -60,7 +60,7 @@
     "lead": "Zajmie Ci to kilka minut. Wystarczy rodzaj projektu i kontakt, resztę dopytamy w rozmowie. Wysłanie zgłoszenia do niczego Cię nie zobowiązuje.",
     "etapy": ["Rodzaj projektu", "Opis i wymagania", "Kontakt", "Wysyłka"],
     "opcje_strony": ["Strona z jedną ofertą", "Strona firmowa z kilkoma podstronami", "Strona z panelem do edycji treści", "Inna strona"],
-    "opcje_pozostale": ["Sklep internetowy", "Aplikacja", "Naprawa lub ulepszenie obecnej strony", "Automatyzacja", "Bot czatowy", "SEO/GEO (wkrótce, lista oczekujących)", "Nie wiem, doradźcie"],
+    "opcje_pozostale": ["Sklep internetowy", "Aplikacja (wkrótce, lista oczekujących)", "Naprawa lub ulepszenie obecnej strony", "Automatyzacja", "Bot czatowy", "SEO/GEO (wkrótce, lista oczekujących)", "Nie wiem, doradźcie"],
     "podpowiedzi_technologie": ["WordPress", "Gotowy wygląd (motyw)", "Strona statyczna z panelem", "WooCommerce", "Gotowa platforma sklepowa", "Aplikacja webowa", "Aplikacja mobilna", "Nie wiem, doradźcie"],
     "podpowiedzi_wymagania": ["Łatwe dodawanie zdjęć", "Blog", "Płatności online", "Samodzielna edycja treści", "Konta klientów", "Punkty lojalnościowe", "Rezerwacje online", "Formularz kontaktowy", "Wersje językowe"],
     "godziny": ["8:00–10:00", "10:00–12:00", "12:00–15:00", "15:00–18:00", "18:00–20:00", "Dowolna pora"],

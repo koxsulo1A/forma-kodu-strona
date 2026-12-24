@@ -4,4 +4,4 @@ strony: ["glowna"]
 kolejnosc: 4
 aktualizacja: "{{data_publikacji}}"
 ---
-Nie. Wystarczy, że opowiesz nam o firmie i o pytaniach, które zadają Ci klienci. Powiedz też, jaki masz cel i jakie problemy rozwiązujesz. Na tej podstawie przygotujemy profil Twojej firmy i dobierzemy zdjęcia do jej charakteru. Sklep z luksusowymi zegarkami potrzebuje zupełnie innego stylu niż osiedlowy sklep z zegarkami ze średniej półki.
+Nie. Masz wybór: my piszemy teksty na podstawie rozmowy z Tobą albo Ty dajesz gotowe. Zdjęcia dostajemy od Ciebie. W cenie są 2 rundy poprawek, czyli dwa razy zbierasz uwagi w jedną listę, a my je wprowadzamy.

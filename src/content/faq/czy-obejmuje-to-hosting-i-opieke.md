@@ -4,4 +4,4 @@ strony: ["glowna"]
 kolejnosc: 6
 aktualizacja: "{{data_publikacji}}"
 ---
-Nie. Domena i hosting (czasem płatne dodatki) to koszty stałe po Twojej stronie, a opieka i prowadzenie strony to osobna usługa, poza budową strony.
+Nie. Domenę i hosting (czasem płatne dodatki) opłacasz u dostawców. Opieka to osobna usługa dla chętnych: {{cena:opieka-nad-strona}}. Błędy zgłoszone w ciągu 30 dni od odbioru strony poprawiamy bezpłatnie, także bez opieki. Ta obietnica nie ogranicza praw, które daje Ci ustawa.
