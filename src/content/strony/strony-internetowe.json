@@ -1,7 +1,7 @@
 {
   "s1_hero": {
     "h1": "Klient szuka Cię wieczorem w telefonie. Czy znajdzie cenę i wolny termin?",
-    "lead": "Robimy strony dla salonów, gabinetów i studiów treningowych: landing page, stronę firmową albo stronę na WordPressie. Zaczynamy od pytań Twoich klientów, a postęp oglądasz etap po etapie.",
+    "lead": "Robimy strony dla salonów, gabinetów i studiów treningowych: od jednej strony z ofertą po stronę z kilkoma podstronami, którą sam prowadzisz. Zaczynamy od pytań Twoich klientów, a postęp oglądasz etap po etapie.",
     "cta_1": "Opisz swój projekt",
     "cta_2": "Zobacz pakiety",
     "notka": "Szukasz sklepu internetowego? To osobna oferta.",
@@ -55,7 +55,7 @@
     ]
   },
   "s4_dlaczego": {
-    "naglowek": "Sześć rzeczy, które sprawdzisz u nas sam",
+    "naglowek": "Sześć konkretów zamiast obietnic",
     "lead": "Generator zrobi stronę w kilka minut. Trudniej dostać jasną odpowiedź, co w niej jest i co będzie potem. Oto nasze odpowiedzi.",
     "punkty": [
       {
@@ -63,16 +63,16 @@
         "opis": "Prowadzimy kilka projektów naraz, nie kilkadziesiąt. Jedna osoba rozmawia z Tobą, buduje i sprawdza pracę. Nie dzwonisz na infolinię."
       },
       {
-        "tytul": "SEO: podstawy dla Twojej strony",
-        "opis": "Tytuły, opisy podstron i dane firmy zapisane tak, żeby wyszukiwarka je zrozumiała. Pozycji nie obiecujemy."
+        "tytul": "Podstawy widoczności w Google",
+        "opis": "Tytuły, opisy podstron i dane firmy zapisane tak, żeby wyszukiwarka je zrozumiała. Pozycji w wynikach nie obiecujemy."
       },
       {
         "tytul": "Firma w wyszukiwarkach AI",
-        "opis": "Jasny opis firmy i odpowiedzi na pytania klientów w treści strony. Google nie wymaga osobnych plików „dla AI”, więc nie obiecujemy cytowań."
+        "opis": "Opisujemy firmę i odpowiadamy na pytania klientów w treści strony, żeby ChatGPT i podobne narzędzia miały z czego czerpać. Tego, że Cię zacytują, nie obiecujemy."
       },
       {
-        "tytul": "Według standardu WCAG 2.2",
-        "opis": "Budujemy stronę według standardu WCAG 2.2, poziom AA. Wynik kontroli dostajesz na piśmie."
+        "tytul": "Wygodna także dla starszych i słabiej widzących",
+        "opis": "Budujemy według standardu dostępności WCAG 2.2, poziom AA. To między innymi czytelny kontrast, duże przyciski i obsługa bez myszki. Wynik kontroli dostajesz na piśmie."
       },
       {
         "tytul": "Pomiar szybkości z datą",
@@ -80,7 +80,7 @@
       },
       {
         "tytul": "A jeśli firma urośnie?",
-        "opis": "Zapisujemy w zakresie, co da się później rozbudować i ile to będzie kosztować pracy."
+        "opis": "Zapisujemy w zakresie, co da się później rozbudować i ile to mniej więcej będzie kosztować."
       }
     ]
   },
@@ -136,16 +136,16 @@
   "s8_standard": {
     "naglowek": "Standard strony:",
     "cechy": [
-      "Według standardu WCAG 2.2",
-      "Kontrola automatyczna i klawiaturą",
-      "Natywne elementy HTML",
-      "Pomiar szybkości z datą",
-      "Dane opisane wprost"
+      "Zgodna z dostępnością WCAG 2.2",
+      "Sprawdzona automatem i samą klawiaturą",
+      "Zbudowana ze standardowych elementów",
+      "Szybkość zmierzona, wynik z datą",
+      "Ceny i godziny tekstem, nie obrazkiem"
     ]
   },
   "s9_wcag": {
-    "naglowek": "Dostępność powstaje w projekcie, kodzie i treści",
-    "lead": "Nie instalujemy nakładki, która ma „naprawić” stronę jednym skryptem. O dostępność dbamy na każdym etapie, a przed oddaniem sprawdzamy stronę i opisujemy wynik.",
+    "naglowek": "Strona wygodna dla każdego klienta",
+    "lead": "Część klientów słabiej widzi albo nie używa myszki. Dbamy o ich wygodę na każdym etapie i sprawdzamy stronę przed oddaniem. Bez nakładek „naprawiających” wszystko jednym kliknięciem.",
     "kroki": [
       {
         "tytul": "Na etapie projektu",
@@ -195,7 +195,7 @@
   },
   "s11_ai": {
     "naglowek": "Klient pyta ChatGPT o fizjoterapeutę w okolicy. Co zobaczy o Tobie?",
-    "lead": "Przygotowujemy stronę tak, żeby mogli ją odczytać i zrozumieć. Kliknij nazwę, żeby zobaczyć szczegóły:",
+    "lead": "Przygotowujemy stronę tak, żeby asystenci AI mogli ją zrozumieć. Szczegóły są dla dociekliwych, nie musisz ich znać.",
     "dostawcy": [
       {
         "nazwa": "Google (w tym AI Overviews)",
@@ -402,10 +402,10 @@
       }
     ],
     "nie_robimy": {
-      "naglowek": "Nie robimy zbędnych rzeczy",
+      "naglowek": "Czego nie robimy, choć bywa sprzedawane",
       "pozycje": [
         {
-          "tytul": "Pliku llms.txt jako sposobu na widoczność",
+          "tytul": "Nie sprzedajemy pliku llms.txt jako sposobu na widoczność",
           "opis": "Google z tego pliku nie korzysta."
         },
         {
@@ -413,8 +413,8 @@
           "opis": "Polityka spamu Google wymienia to jako nadużycie."
         },
         {
-          "tytul": "Masowych podstron „usługa + miasto”",
-          "opis": "Według polityki Google to strony doorway."
+          "tytul": "Dziesiątek prawie identycznych podstron „usługa + miasto”",
+          "opis": "Według polityki Google to strony doorway, czyli nadużycie."
         },
         {
           "tytul": "Nakładek „naprawiających” dostępność jednym skryptem",
@@ -453,7 +453,7 @@
       },
       {
         "tytul": "Weryfikacja i testy",
-        "opis": "Sprawdzamy założenia, szybkość, dostępność i SEO.",
+        "opis": "Sprawdzamy, czy strona działa jak ustaliliśmy, szybko się otwiera i jest widoczna w Google.",
         "opcjonalny": false
       },
       {
@@ -481,8 +481,8 @@
         "zawiera": [
           "układ dobrany do branży i potrzeb Twoich klientów",
           "sprawdzone układy sekcji",
-          "optymalizacja kodu i wtyczek",
-          "podstawowe SEO: tytuły, opisy, mapa strony",
+          "szybkie otwieranie (porządkujemy kod i dodatki)",
+          "podstawy dla Google: tytuły, opisy, mapa strony",
           "czas realizacji: 1–2 tygodnie"
         ],
         "cta": "Zapytaj o ten pakiet"
@@ -498,7 +498,7 @@
           "projekt graficzny tylko dla Twojej firmy",
           "układ treści pod Twoich klientów",
           "optymalizacja kodu, wtyczek i obrazów",
-          "rozszerzone SEO: dane firmy, nagłówki, linki",
+          "więcej dla Google: dane firmy, nagłówki, linki",
           "czas realizacji: 2–4 tygodnie"
         ],
         "cta": "Zapytaj o ten pakiet"
@@ -506,16 +506,16 @@
       {
         "etykieta": "Najwyższy pakiet w ofercie",
         "nazwa": "Strona od A do Z",
-        "opis": "Całkowicie nowy motyw graficzny na WordPressie, napisany od zera, albo strona na Astro lub Next.js z wygodnym panelem treści.",
+        "opis": "Strona napisana od zera: WordPress z nowym wyglądem albo czysty kod (Astro lub Next.js) z wygodnym panelem treści.",
         "cena": "strony-internetowe-od-a-do-z",
         "podpis_ceny": "",
         "polecany": false,
         "zawiera": [
-          "nowy motyw WordPress od A do Z",
-          "albo Astro lub Next.js z panelem treści",
-          "projekt UI i UX całej strony",
+          "nowy wygląd strony w WordPressie, napisany od zera",
+          "albo czysty kod (Astro lub Next.js) z panelem treści",
+          "projekt wyglądu i wygody obsługi całej strony",
           "optymalizacja kodu i szybkości przy każdej zmianie",
-          "pełne SEO i GEO: dane strukturalne, widoczność w AI",
+          "pełne przygotowanie pod Google i asystentów AI, np. ChatGPT",
           "czas realizacji: od 4 tygodni"
         ],
         "cta": "Zapytaj o ten pakiet"
@@ -555,7 +555,7 @@
     "naglowek": "Nie wierz nam na słowo. Sprawdź u źródła."
   },
   "s16_faq": {
-    "naglowek": "Pytania, które warto zadać przed rozmową"
+    "naglowek": "Pytania o strony internetowe"
   },
   "s17_zamkniecie": {
     "naglowek": "Po wejściu na Twoją stronę klient ma zrozumieć od razu:",
