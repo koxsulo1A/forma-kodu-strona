@@ -8,11 +8,11 @@ interface Props { t: Tresc<'strona-glowna', 's10_technologie'>; nr?: string }
 const { t, nr = 'S10' } = Astro.props;
 const warstwy = (n: number) => (n === 1 ? 'warstwa' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'warstwy' : 'warstw');
 ---
-<section class="s10 baza segment" id="technologie" data-segment={`${nr} Technologie`} aria-labelledby="s10-h">
+<section class="s10 baza segment" id="technologie" data-segment={`${nr} Technologie`} aria-labelledby="technologie-h">
   <div class="kontener s10-wnetrze">
     <header class="s10-naglowek">
       <p class="t-etykieta akcentowy">{t.etykieta}</p>
-      <h2 id="s10-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
+      <h2 id="technologie-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
     </header>
     <div class="kolumny">
       {t.pakiety.map((p, k) => {
