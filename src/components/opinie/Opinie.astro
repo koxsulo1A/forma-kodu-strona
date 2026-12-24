@@ -2,7 +2,8 @@
 // Opinie: 27 S3 i 28 S15. Jeden komponent z opiniami z Google i Trustpilot naraz (kierunek Kacpra 01.12, DESIGN.md „Opinie”):
 // pasek zaufania, jedna linia kart w pętli bez końca (jak pas realizacji: staje po najechaniu, fokusie i przyciskiem),
 // karta: inicjał, gwiazdki, ocena liczbą, pigułka źródła, treść, autor, data, link do źródła.
-// Tylko prawdziwe opinie z panelu („Ustawienia: opinie”). Bez opinii: stan pusty z zarysem kart, bez wymyślonych treści.
+// Tylko prawdziwe opinie z panelu („Ustawienia: opinie”). Bez opinii cały segment się nie renderuje (ani nagłówek, ani ocena, ani stan pusty);
+// znika też z bocznego wskaźnika segmentów, a małe oceny (OcenaMala) i kotwica #opinie znikają razem z nim. Wraca sam, gdy w panelu pojawi się wpis bez `podglad`.
 // Telefon: jedna karta swipe w pętli ze wskaźnikiem. Bez JS i przy „ogranicz ruch”: zwykła siatka.
 import { getEntry } from 'astro:content';
 import { TYMCZASOWY_NOINDEX } from '../../lib/publikacja';
@@ -29,7 +30,7 @@ const linki = [
 ].filter(Boolean) as { nazwa: string; url: string }[];
 const gwiazdki = [1, 2, 3, 4, 5];
 ---
-{op.pokaz_segment && (
+{op.pokaz_segment && !pusty && (
   <section id={id} class="opinie baza segment" data-segment={`${nr} Opinie`} aria-labelledby={`${id}-h`}>
     <div class="kontener opinie-wnetrze">
       <header class="opinie-naglowek">

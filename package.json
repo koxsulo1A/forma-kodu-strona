@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "PUBLIC_PODGLAD_OPINII=${PUBLIC_PODGLAD_OPINII:-1} PANEL=1 astro build && node scripts/generuj-markdown.mjs dist/client ${SITE_URL:-https://formakodu.pl} && node scripts/bramka-publikacji.mjs",
+    "build": "PUBLIC_PODGLAD_OPINII=${PUBLIC_PODGLAD_OPINII:-0} PANEL=1 astro build && node scripts/generuj-markdown.mjs dist/client ${SITE_URL:-https://formakodu.pl} && node scripts/bramka-publikacji.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "tsx --test testy/*.test.ts",
