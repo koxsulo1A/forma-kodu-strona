@@ -1,14 +1,15 @@
 ---
-// 27 S5 Realizacje (wariant B: kafle z panelem). Projekty wskazane ręcznie w panelu (pole „realizacje”), dane z kolekcji Realizacje.
+// 27 S5 Realizacje, nowy wygląd 23.12 (Figma 37:1443 komputer, 37:4209 telefon): karty z oknem przeglądarki i ilustracją, pięć w jednym rzędzie.
+// Dawny wariant B (kafle z panelem) zastąpiony; panel „wyróżnionej” realizacji nie jest już pokazywany. Projekty wskazane ręcznie w panelu (pole „realizacje”), dane z kolekcji Realizacje.
 // Wyróżniona realizacja ma panel rozwinięty pod pierwszym rzędem. Bez pustych kafli i zrzutów zastępczych (Kacper 01.12).
 // Telefon: jedna karta swipe ze wskaźnikiem od 01, panel ukryty (kafel prowadzi do podstrony).
 // Telefon: pętla bez końca (data-petla, zasada mobile 28): kopie kafli dokłada strona.ts.
 import { realizacjeWybrane, type Tresc } from '../../lib/tresc';
 import Ikona from '../wspolne/Ikona.astro';
+import RealizacjaObraz from './RealizacjaObraz.astro';
 interface Props { t: Tresc<'strona-glowna', 's5_realizacje'> }
 const { t } = Astro.props;
 const lista = await realizacjeWybrane(t.realizacje);
-const wyrozniona = lista.find((r) => r.entry.wyrozniona) ?? null;
 const status = (e) =>
   `${e.typ === 'projekt własny' ? 'Projekt własny' : e.typ === 'klient' ? 'Projekt klienta' : 'Przykład układu'}, ${e.status === 'w toku' ? 'w przygotowaniu' : 'zakończony'}`;
 const link = (r) => (r.entry.typ === 'przykład układu' ? null : `/realizacje/${r.slug}`);
@@ -18,34 +19,18 @@ const kafle = lista.length;
   <div class="kontener s5-wnetrze">
     <h2 id="s5-h" class="t-h2 naglowkowy">{t.naglowek}</h2>
     <ul role="list" class="kafle swipe" data-swipe="s5-wskaznik" data-petla>
-      {lista.map((r, i) => (
-        <>
-          <li class:list={['kafel', { aktywny: r === wyrozniona }]}>
-            <p class="kafel-gora">
-              <span class="t-etykieta pomocniczy">{r.entry.kategoria}</span>
-              {r.entry.typ === 'klient' && <span class="t-etykieta oznaczenie">strona klienta</span>}
-            </p>
+      {lista.map((r) => (
+        <li class="kafel">
+          <div class="okno" aria-hidden="true">
+            <div class="okno-pasek"><i></i><i></i><i></i></div>
+            <div class="okno-obraz"><RealizacjaObraz slug={r.slug} /></div>
+          </div>
+          <div class="kafel-tresc">
             <h3 class="t-h4 naglowkowy">{link(r) ? <a href={link(r)}>{r.entry.naglowek}</a> : r.entry.naglowek}</h3>
-            <p class:list={['t-maly', { akcentowy: r === wyrozniona }]}>{r === wyrozniona ? 'Rozwinięte niżej' : status(r.entry)}</p>
-          </li>
-          {i === 2 && wyrozniona && (
-            <li class="panel" aria-labelledby="s5-panel-h">
-              <div class="panel-tresc">
-                <div class="panel-tytul">
-                  <h3 id="s5-panel-h" class="t-h3 naglowkowy">{wyrozniona.entry.naglowek}</h3>
-                  {link(wyrozniona) && <a class="przycisk przycisk--drugi" href={link(wyrozniona)}>Zobacz <span class="sr-only">realizację {wyrozniona.entry.naglowek}</span></a>}
-                </div>
-                <p class="t-tresc">{wyrozniona.entry.opis}</p>
-                <dl class="fakty">
-                  <div><dt class="t-etykieta pomocniczy">Rodzaj</dt><dd class="t-maly">{wyrozniona.entry.kategoria}</dd></div>
-                  <div><dt class="t-etykieta pomocniczy">Status</dt><dd class="t-maly">{status(wyrozniona.entry)}</dd></div>
-                  {wyrozniona.entry.zakres.map((z) => <div><dt class="t-etykieta pomocniczy">{z.tytul}</dt><dd class="t-maly">{z.opis}</dd></div>)}
-                  <div><dt class="t-etykieta pomocniczy">Wyniki</dt><dd class="t-maly">{wyrozniona.entry.status === 'gotowe' ? 'brak pomiaru' : 'jeszcze nie zmierzone: projekt w toku'}</dd></div>
-                </dl>
-              </div>
-            </li>
-          )}
-        </>
+            <p class="t-maly opis">{r.entry.opis}</p>
+            <p class="t-maly status">{status(r.entry)}</p>
+          </div>
+        </li>
       ))}
     </ul>
     <div class="wskaznik-swipe" id="s5-wskaznik" aria-hidden="true">
@@ -59,27 +44,28 @@ const kafle = lista.length;
 <style>
   .s5 { padding-block: clamp(48px, 5.5vw, 77px) clamp(40px, 4vw, 58px); }
   .s5-wnetrze { display: grid; gap: 20px; }
-  .s5-wnetrze > h2 { margin-bottom: 20px; }
-  .kafle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .kafel { position: relative; display: grid; gap: 8px; align-content: start; padding: 24px; border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); border: 1px solid var(--fk-obrys); min-height: 133px; transition: border-color var(--fk-czas-szybki); }
-  .kafel:hover { border-color: var(--fk-obrys-kontrolka); }
-  .kafel.aktywny { border: 2px solid var(--fk-akcent); }
+  .s5-wnetrze > h2 { margin-bottom: 20px; font-weight: 800; letter-spacing: -0.025em; font-size: clamp(2rem, 1.2rem + 3.4vw, 3.5rem); line-height: 1.05; }
+  .kafle { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .kafel { position: relative; display: grid; gap: 18px; align-content: start; border-radius: var(--radius-card); transition: translate var(--fk-czas-szybki); }
+  .kafel:hover { translate: 0 -4px; }
+  .okno { overflow: hidden; border-radius: var(--radius-card); border: 1px solid var(--fk-obrys); background: var(--fk-tlo-podniesione); }
+  .okno-pasek { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: var(--fk-tlo-podniesione); }
+  .okno-pasek i { width: 9px; height: 9px; border-radius: 50%; background: var(--fk-okno-kropka-1, #a8141c); }
+  .okno-pasek i:nth-child(2) { background: var(--fk-okno-kropka-2, #e8730c); }
+  .okno-pasek i:nth-child(3) { background: var(--fk-okno-kropka-3, #93dfb0); }
+  .okno-obraz { aspect-ratio: 256 / 190; }
+  .kafel-tresc { display: grid; gap: 8px; align-content: start; }
+  .kafel-tresc h3 { margin: 0; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.2; }
+  .opis { margin: 0; color: var(--fk-tekst); font-size: var(--fk-font-tresc); line-height: 1.45; }
+  .status { margin: 0; color: var(--fk-tekst-pomocniczy); }
   .kafel a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
   .kafel a { color: inherit; text-decoration: none; }
-  .kafel:focus-within { outline: 3px solid var(--fk-fokus); outline-offset: 3px; }
+  .kafel:focus-within { outline: 3px solid var(--fk-fokus); outline-offset: 4px; }
   .kafel a:focus-visible { outline: none; }
-  .kafel-gora { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .oznaczenie { padding: 4px 12px; border-radius: var(--radius-pill); background: var(--fk-tlo-podniesione); color: var(--fk-akcent); }
-  .pusty { background: transparent; border-color: var(--fk-obrys-kontrolka); }
-  .panel { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 28px; border-radius: var(--radius-card); background: var(--fk-tlo-powierzchnia); border: 1px solid var(--fk-obrys-kontrolka); }
-  .zrzut { min-height: 320px; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 0 24px; text-align: center; border-radius: var(--radius-control); background: var(--fk-tlo-podniesione); border: 1px solid var(--fk-obrys-kontrolka); }
-  .panel-tresc { display: grid; gap: 12px; align-content: start; }
-  .panel-tytul { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  .fakty { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 48px; padding-top: 8px; max-width: 520px; }
-  .fakty div { display: grid; gap: 4px; }
-  .wszystkie { display: inline-flex; align-items: center; gap: 6px; justify-self: start; }
+  .wszystkie { display: inline-flex; align-items: center; gap: 6px; justify-self: start; margin-top: 8px; font-size: var(--fk-font-tresc); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1100px) and (min-width: 1024px) { .kafle { gap: 14px; } }
   @media (max-width: 1023.98px) {
-    .panel { display: none; }
     .s5-wnetrze > h2 { margin-bottom: 4px; }
+    .swipe > .kafel { flex-basis: min(343px, 88%); }
   }
 </style>

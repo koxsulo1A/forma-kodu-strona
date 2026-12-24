@@ -577,6 +577,6 @@ terminale();
 blokiPrzewijane();
 krokiPrzypiete();
 naglowekWzdluz();
-pasyRealizacji();
+// Realizacje na stronie głównej (S6, nowy wygląd 23.12): pięć kart w jednym rzędzie, bez przesuwanego pasa.
 // 27 S3 i 28 S15: opinie w jednej linii, ten sam mechanizm.
 pasyRealizacji('#opinie ul.karty-opinii.swipe', '.opinia', 1, 400);

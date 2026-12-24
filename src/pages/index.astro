@@ -9,7 +9,7 @@ import DaneBadan from '../components/sekcje/DaneBadan.astro';
 import Opinie from '../components/opinie/Opinie.astro';
 import S4Oferta from '../components/glowna/S4Oferta.astro';
 import S5Realizacje from '../components/glowna/S5Realizacje.astro';
-import ProcesPasek from '../components/sekcje/ProcesPasek.astro';
+import ProcesOs from '../components/sekcje/ProcesOs.astro';
 import S8Cennik from '../components/glowna/S8Cennik.astro';
 import S7Koszta from '../components/strony-internetowe/S7Koszta.astro';
 import S9MalaRzecz from '../components/glowna/S9MalaRzecz.astro';
@@ -27,12 +27,12 @@ if (!internetowe) throw new Error('Brak treści strony: src/content/strony/stron
 ---
 <Uklad strona="glowna" nazwaStrony="Strona główna">
   <S1Hero t={t.s1_hero} />
-  <DaneBadan t={t.s2b_badania} id="badania" />
+  <DaneBadan t={t.s2b_badania} id="badania" wykres />
   <S2Dlaczego t={t.s2_dlaczego} />
   <Opinie naglowek={t.s3_opinie.naglowek} id="opinie" />
   <S4Oferta t={t.s4_oferta} />
   <S5Realizacje t={t.s5_realizacje} />
-  <ProcesPasek t={t.s7_proces} nr="S7" />
+  <ProcesOs t={t.s7_proces} nr="S7" />
   <S8Cennik t={t.s8_cennik} kosztyStale={false} />
   <S7Koszta t={internetowe.s7_koszta} nr="S8b" />
   <S9MalaRzecz t={t.s9_mala_rzecz} />

@@ -1,0 +1,85 @@
+---
+// Proces współpracy, nowy wygląd strony głównej (makieta końcowa 23.12, Figma 37:1519 komputer, 37:4251 telefon).
+// Ciemna sekcja na całą szerokość: sześć ikon liniowych, pod nimi oś z zielonymi kropkami, pod osią nazwa i zdanie.
+// Opieka (ostatni etap) ma kropkę przerywaną i szary odcinek: jest dla chętnych.
+// Telefon: oś pionowa po lewej, ikona po prawej stronie tekstu.
+// Teksty z panelu (strona główna → S7), ikony są dekoracją (aria-hidden), kolejność ikon = kolejność etapów.
+interface Etap { tytul: string; opis: string; opcjonalny?: boolean }
+interface Props { t: { naglowek: string; lead?: string; etapy: readonly Etap[] }; nr: string; id?: string }
+const { t, nr, id = 'proces' } = Astro.props;
+const p = nr.toLowerCase();
+// Ikony 100×72, kreska currentColor, akcent zielony przez klasę .z.
+const ikony = [
+  // 1 Rozmowa i wycena: kartka z liniami i ptaszkiem
+  '<path d="M12 4h28l14 14v46H12z"/><path d="M40 4v14h14"/><path d="M20 30h24M20 40h24M20 50h14"/><path class="z" d="M38 54l7 7 13-14"/>',
+  // 2 Makieta i szkic: ramka przerywana
+  '<rect x="4" y="6" width="92" height="60" rx="6" stroke-dasharray="5 4"/><path d="M14 20h26M14 30h18" stroke-dasharray="5 4"/><rect class="z" x="66" y="26" width="22" height="26" rx="3" stroke-dasharray="4 3"/>',
+  // 3 Budowa strony: okno z </>
+  '<rect x="4" y="6" width="92" height="60" rx="8"/><path d="M4 22h92"/><path d="M38 36l-9 8 9 8M62 36l9 8-9 8"/><path class="z" d="M54 33l-8 22"/>',
+  // 4 Weryfikacja: trzy punkty listy
+  '<rect class="z" x="6" y="8" width="14" height="14" rx="3"/><rect class="z" x="6" y="28" width="14" height="14" rx="3"/><rect class="z" x="6" y="48" width="14" height="14" rx="3"/><path d="M11 15l3 3 5-6M11 35l3 3 5-6M11 55l3 3 5-6M32 15h58M32 35h42M32 55h50"/>',
+  // 5 Publikacja: przełącznik
+  '<rect x="4" y="18" width="92" height="38" rx="19"/><circle class="z" cx="24" cy="37" r="7" fill="currentColor"/><path d="M42 37h38"/>',
+  // 6 Opieka: kalendarz ze strzałką odświeżania
+  '<rect x="8" y="12" width="84" height="56" rx="8"/><path d="M8 28h84M30 4v14M70 4v14"/><path class="z" d="M60 40a11 11 0 1 0 2 11M60 34v8h-8"/>',
+];
+---
+<section class="os-proces segment" id={id} data-segment={`${nr} Proces`} aria-labelledby={`${p}-h`}>
+  <div class="kontener os-wnetrze">
+    <div class="os-naglowek">
+      <h2 id={`${p}-h`} class="t-h2 naglowkowy">{t.naglowek}</h2>
+      {t.lead && <p class="t-tresc-l">{t.lead}</p>}
+    </div>
+    <ol role="list" class="os-lista">
+      {t.etapy.map((e, i) => (
+        <li class:list={['etap', { opcja: e.opcjonalny }]}>
+          <svg class="ikona" viewBox="0 0 100 72" width="100" height="72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={ikony[i % ikony.length]} />
+          <span class="szyna" aria-hidden="true"><i class="kropka"></i></span>
+          <h3 class="t-h4 naglowkowy">{e.tytul}</h3>
+          <p class="t-tresc">{e.opis}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .os-proces {
+    position: relative; color: var(--fk-panel-czern-tekst);
+    padding-block: clamp(48px, 6vw, 80px) clamp(48px, 5.5vw, 76px);
+    background: radial-gradient(90% 120% at 0% 0%, rgb(255 255 255 / 0.07), transparent 60%), var(--fk-grad-czern);
+    --os-zielen: var(--fk-sukces-jasne-tlo);
+    --os-szary: rgb(241 244 249 / 0.28);
+  }
+  .os-wnetrze { display: grid; gap: clamp(32px, 4.5vw, 56px); }
+  .os-naglowek { display: grid; gap: 14px; max-width: 860px; }
+  .os-naglowek h2 { color: #fff; margin: 0; font-size: clamp(2rem, 1.2rem + 3.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.025em; }
+  .os-naglowek p { margin: 0; color: rgb(241 244 249 / 0.78); }
+  .os-lista { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .etap { position: relative; display: grid; grid-template-areas: 'ikona' 'szyna' 'tytul' 'opis'; grid-template-rows: auto auto auto 1fr; align-content: start; padding-right: 24px; row-gap: 12px; }
+  .ikona { grid-area: ikona; width: 100px; height: 72px; margin-bottom: 18px; color: #fff; }
+  .ikona :global(.z) { stroke: var(--os-zielen); }
+  .szyna { grid-area: szyna; position: relative; height: 20px; margin-bottom: 14px; }
+  .kropka { position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%; background: var(--os-zielen); z-index: 1; }
+  /* Odcinek od kropki do prawej krawędzi etapu: zielony, a po opiece szary. */
+  .szyna::after { content: ''; position: absolute; left: 9px; right: 0; top: 9px; height: 3px; background: var(--os-zielen); border-radius: 2px; }
+  .etap:last-child .szyna::after { background: var(--os-szary); left: 18px; }
+  .opcja .kropka { background: transparent; border: 2px dashed var(--os-zielen); }
+  .etap h3 { grid-area: tytul; margin: 0; color: #fff; font-size: var(--fk-font-h4); line-height: 1.2; }
+  .etap p { grid-area: opis; margin: 0; color: rgb(241 244 249 / 0.82); font-size: var(--fk-font-tresc); line-height: 1.5; text-wrap: pretty; }
+  /* Pierwszy odcinek zaczyna się już przy lewej krawędzi, kolejne łączą kropki bez przerwy. */
+  .etap:not(:last-child) .szyna::after { right: -1px; }
+
+  @media (max-width: 1023.98px) {
+    .os-lista { grid-template-columns: minmax(0, 1fr); }
+    .etap { grid-template-columns: 18px minmax(0, 1fr) 76px; grid-template-areas: 'szyna tytul ikona' 'szyna opis ikona'; grid-template-rows: auto 1fr; column-gap: 16px; row-gap: 4px; padding: 0 0 30px; }
+    .etap:last-child { padding-bottom: 0; }
+    .ikona { width: 76px; height: 55px; margin: 0; align-self: start; justify-self: end; }
+    .szyna { height: auto; margin: 0; }
+    .kropka { top: 4px; }
+    /* Oś pionowa: od kropki w dół do kropki następnego etapu. */
+    .szyna::after, .etap:not(:last-child) .szyna::after { left: 8px; right: auto; width: 3px; top: 22px; bottom: -32px; height: auto; }
+    .etap:last-child .szyna::after { display: none; }
+    .etap:nth-last-child(2) .szyna::after { background: var(--os-szary); }
+  }
+</style>
