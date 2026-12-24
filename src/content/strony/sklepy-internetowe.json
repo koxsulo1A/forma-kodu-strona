@@ -3,7 +3,7 @@
     "h1_przed": "Sklep internetowy",
     "cena": "sklepy-internetowe-prosty-sklep",
     "h1_po": "",
-    "lead": "Katalog, koszyk, płatności online i wysyłka. Koszty stałe płacisz osobno, dostawcom.",
+    "lead": "Zamówienia spływają w wiadomościach i każde potwierdzasz ręcznie? Zrobimy sklep, w którym klient sam wybiera, płaci i zamawia dostawę.",
     "cta_1": "Opisz swój sklep",
     "cta_2": "Zobacz pakiety",
     "uwaga": "Potrzebujesz tylko strony, bez sprzedaży? To osobna oferta: [Strony internetowe](/strony-internetowe).",
@@ -62,7 +62,7 @@
           "Przeniesienie produktów i klientów",
           "Przekierowanie starych adresów",
           "Spis i diagnoza przed wyceną",
-          "Pakiet: Migracja sklepu, wycena po diagnozie"
+          "Pakiet: Przeniesienie sklepu, wycena po diagnozie"
         ]
       }
     ]
@@ -82,7 +82,7 @@
       },
       {
         "tytul": "Płatności online",
-        "opis": "Bramka wybrana razem z Tobą."
+        "opis": "Operatora płatności wybieramy razem z Tobą."
       },
       {
         "tytul": "Kurier i odbiór w punkcie",
@@ -106,7 +106,7 @@
       {
         "etykieta": "Wyszukiwarki AI",
         "tytul": "Sklep, który asystenci AI potrafią przeczytać",
-        "opis": "Ustawiamy dane produktów (nazwa, cena, dostępność), opisy i plik dla robotów tak, by wyszukiwarki i asystenci AI mogli sklep znaleźć i poprawnie opisać. Miejsca w odpowiedziach AI nie obiecujemy."
+        "opis": "Ustawiamy dane produktów (nazwa, cena, dostępność) i opisy tak, by wyszukiwarki i asystenci AI mogli sklep znaleźć i poprawnie opisać. Miejsca w odpowiedziach AI nie obiecujemy."
       },
       {
         "etykieta": "Allegro",
@@ -114,7 +114,7 @@
         "opis": "Budujemy sklep, w którym klienci kupują także bezpośrednio u Ciebie, nie tylko na Allegro. Połączenie z kontem Allegro wyceniamy po rozmowie."
       },
       {
-        "etykieta": "Dla firm (B2B)",
+        "etykieta": "Dla klientów firmowych",
         "tytul": "Panel logowania dla klientów firmowych",
         "opis": "Klient firmowy loguje się na swoje konto, składa zamówienia i widzi ich historię. Zakres panelu ustalamy z Tobą, cenę podajemy po rozmowie."
       },
@@ -161,7 +161,7 @@
       },
       {
         "etykieta": "Zmiana platformy",
-        "nazwa": "Migracja sklepu",
+        "nazwa": "Przeniesienie sklepu",
         "opis": "Przenosimy produkty, klientów i adresy na nową platformę.",
         "podpis_ceny": "Cena",
         "cena": "",
@@ -201,7 +201,7 @@
       },
       {
         "tytul": "Weryfikacja i testy",
-        "opis": "Sprawdzamy założenia, szybkość, dostępność i SEO.",
+        "opis": "Sprawdzamy, czy sklep działa jak ustaliliśmy, szybko się otwiera i jest widoczny w Google.",
         "opcjonalny": false
       },
       {
@@ -249,7 +249,7 @@
       },
       {
         "pytanie": "Do kogo należy sklep?",
-        "odpowiedz": "Do Ciebie. Sklep należy do kupującego, tak samo jak strona."
+        "odpowiedz": "Do Ciebie. Po odbiorze dostajesz wszystkie dostępy i hasła, a w umowie przenosimy na Ciebie prawa do sklepu."
       }
     ],
     "stopka": "Masz inne pytanie? [Napisz w formularzu](/sklepy-internetowe#opisz-sklep) →"
