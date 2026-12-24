@@ -1,6 +1,9 @@
 ---
 // 36 S1 Hero Sklepów (Figma 653:212): H1 z ceną z cennika, lead, dwa przyciski, uwaga o stronach, tagi i makieta okna przeglądarki z kartą produktu.
 // Makieta to ilustracja (aria-hidden): treść karty z panelu, nie prawdziwy produkt. Telefon: makieta pod tekstem, pełna szerokość.
+// Ruch (Figma 656:304, „S1: okno sklepu, od produktu do przyjętego zamówienia”): cztery kroki w pętli co 6 s: produkt, klik „Dodaj do koszyka” (licznik 0 → 1, przycisk zielenieje),
+// kasa z wyborem płatności, „Zamówienie przyjęte”. Najechanie zatrzymuje pętlę, klik w okno przechodzi do następnego kroku; „ogranicz ruch” = jeden kadr 4 bez pętli.
+// Bez JS widać krok 1. Zmienia się tylko opacity i kolory (data-krok na .makieta), bez skoków układu.
 import { cena, cenaTekst } from '../../lib/ceny.mjs';
 import { rt, type Tresc } from '../../lib/tresc';
 import OcenaMala from '../opinie/OcenaMala.astro';
@@ -27,7 +30,9 @@ const uwaga = rt(t.uwaga);
     </div>
     <div class="makieta" aria-hidden="true">
     <div class="okno">
-      <div class="pasek"><i></i><i></i><i></i><span class="adres t-maly">twojsklep.pl/produkt</span></div>
+      <div class="pasek"><i></i><i></i><i></i><span class="adres t-maly" data-adres>twojsklep.pl/produkt</span><span class="licznik t-maly">Koszyk <b data-licznik>0</b></span></div>
+      <div class="ekrany">
+      <div class="ekran ekran-karta">
       <div class="karta">
         <div class="zdjecie"><Image src={kubek} alt="" widths={[320, 640]} sizes="(min-width: 1024px) 18vw, 45vw" loading="eager" /></div>
         <div class="dane">
@@ -35,15 +40,69 @@ const uwaga = rt(t.uwaga);
           <p class="t-h4 naglowkowy nazwa">{t.produkt_nazwa}</p>
           <p class="t-liczba-m cena">{t.produkt_cena}</p>
           {t.produkt_warianty.length > 0 && <p class="warianty">{t.produkt_warianty.map((w: string, i: number) => <span class:list={['wariant t-maly', { on: i === 0 }]}>{w}</span>)}</p>}
-          <p class="koszyk">Dodaj do koszyka</p>
+          <p class="koszyk" data-koszyk>Dodaj do koszyka</p>
           {t.produkt_dostawa && <p class="t-maly pomocniczy">{t.produkt_dostawa}</p>}
           {t.produkt_gosc && <p class="t-maly pomocniczy gosc">{t.produkt_gosc} <b>Do kasy →</b></p>}
         </div>
+      </div>
+      </div>
+      <div class="ekran ekran-kasa">
+        <p class="t-h4 naglowkowy">Płatność</p>
+        <p class="opcja on t-tresc"><i></i>BLIK</p>
+        <p class="opcja t-tresc"><i></i>Karta płatnicza</p>
+        <p class="opcja t-tresc"><i></i>Przelew online</p>
+        <p class="t-maly pomocniczy suma">Do zapłaty: produkt i dostawa <b>Zapłać →</b></p>
+      </div>
+      <div class="ekran ekran-gotowe">
+        <p class="status" aria-hidden="true">✓</p>
+        <p class="t-h3 naglowkowy">Zamówienie przyjęte</p>
+        <p class="t-tresc">Potwierdzenie wysłaliśmy na e-mail klienta. Zamówienie czeka w panelu, nawet jeśli spłynęło w nocy.</p>
+      </div>
       </div>
     </div>
   </div>
   </div>
 </section>
+
+<script>
+  import { ograniczRuch } from '../../scripts/wspolne';
+  const ADRESY = ['twojsklep.pl/produkt', 'twojsklep.pl/produkt', 'twojsklep.pl/kasa', 'twojsklep.pl/zamowienie'];
+  const PAUZA = 1500; // ms na kroku, razem 6 s
+  document.querySelectorAll<HTMLElement>('.s1 .makieta').forEach((m) => {
+    const okno = m.querySelector<HTMLElement>('.okno');
+    const adres = m.querySelector<HTMLElement>('[data-adres]');
+    const licznik = m.querySelector<HTMLElement>('[data-licznik]');
+    const koszyk = m.querySelector<HTMLElement>('[data-koszyk]');
+    if (!okno || !adres || !licznik || !koszyk) return;
+    const tekstKoszyka = koszyk.textContent ?? '';
+    let krok = 0;
+    let stop = false;
+    let widoczne = true;
+    let czas: ReturnType<typeof setTimeout> | undefined;
+    const ustaw = (n: number) => {
+      krok = n;
+      m.dataset.krok = String(n);
+      adres.textContent = ADRESY[n];
+      licznik.textContent = n === 0 ? '0' : '1';
+      koszyk.textContent = n === 1 ? 'Dodano do koszyka ✓' : tekstKoszyka;
+    };
+    const dalej = () => ustaw((krok + 1) % 4);
+    const plan = () => {
+      clearTimeout(czas);
+      if (stop || !widoczne || document.hidden) return;
+      czas = setTimeout(() => { dalej(); plan(); }, PAUZA);
+    };
+    m.classList.add('gra');
+    if (ograniczRuch()) { ustaw(3); return; }
+    ustaw(0);
+    okno.addEventListener('pointerenter', () => { stop = true; clearTimeout(czas); });
+    okno.addEventListener('pointerleave', () => { stop = false; plan(); });
+    okno.addEventListener('click', () => { dalej(); plan(); });
+    document.addEventListener('visibilitychange', plan);
+    new IntersectionObserver(([e]) => { widoczne = e.isIntersecting; plan(); }).observe(m);
+    plan();
+  });
+</script>
 
 <style>
   .s1 { padding-block: clamp(24px, 3vw, 48px) clamp(32px, 4vw, 64px); }
@@ -62,6 +121,28 @@ const uwaga = rt(t.uwaga);
   .pasek i:nth-child(2) { background: var(--fk-okno-kropka-2); }
   .pasek i:nth-child(3) { background: var(--fk-okno-kropka-3); }
   .adres { margin-left: 12px; padding: 2px 12px; border-radius: var(--radius-pill); background: var(--fk-tlo); color: var(--fk-tekst-pomocniczy); }
+  .licznik { margin-left: auto; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--fk-akcent); color: var(--fk-tekst-na-akcencie); transition: background-color 160ms var(--fk-krzywa-standard); }
+  .licznik b { font-weight: 600; }
+  .ekrany { display: grid; }
+  .ekran { grid-area: 1 / 1; }
+  .suma b { color: var(--fk-akcent); font-weight: 600; }
+  .ekran-kasa, .ekran-gotowe { display: grid; gap: 10px; align-content: center; padding: 20px; }
+  .ekran-kasa > *, .ekran-gotowe > * { margin: 0; }
+  .opcja { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--fk-obrys); border-radius: 10px; }
+  .opcja i { width: 12px; height: 12px; border: 1.5px solid var(--fk-tekst-pomocniczy); border-radius: 50%; }
+  .opcja.on { border: 2px solid var(--fk-tekst-naglowek); }
+  .opcja.on i { border-color: var(--fk-tekst-naglowek); background: radial-gradient(circle, var(--fk-tekst-naglowek) 45%, transparent 50%); }
+  .suma { display: flex; justify-content: space-between; gap: 12px; }
+  .status { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--fk-sukces); color: var(--fk-tekst-na-akcencie); font-weight: 700; font-size: 22px; }
+  .koszyk { transition: background-color 160ms var(--fk-krzywa-standard); }
+  /* Kroki (tylko z JS: klasa .gra). Krok 0 = produkt, 1 = dodano, 2 = kasa, 3 = zamówienie przyjęte. */
+  .gra .ekran-kasa, .gra .ekran-gotowe { opacity: 0; visibility: hidden; }
+  .gra .ekran { transition: opacity 320ms var(--fk-krzywa-standard), visibility 0s linear 320ms; }
+  .gra[data-krok="2"] .ekran-kasa, .gra[data-krok="3"] .ekran-gotowe { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .gra[data-krok="2"] .ekran-karta, .gra[data-krok="3"] .ekran-karta { opacity: 0; visibility: hidden; }
+  .gra:not([data-krok="0"]) .licznik { background: var(--fk-akcent); }
+  .gra[data-krok="1"] .licznik, .gra[data-krok="1"] .koszyk { background: var(--fk-sukces); }
+  .gra { cursor: pointer; }
   .karta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 20px; }
   .zdjecie { display: grid; place-items: center; min-height: 220px; border-radius: 12px; background: var(--fk-tlo-podniesione); }
   .zdjecie { overflow: hidden; }
