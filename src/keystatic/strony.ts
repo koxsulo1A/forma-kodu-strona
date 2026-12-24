@@ -82,7 +82,7 @@ const cennik = (label: string) => seg(label, {
       etykieta: t('Etykieta w pasku', 40, true), nazwa: t('Nazwa (H3)', 50, true), opis: a('Opis', 140),
       cena: cenaRel(), podpis_ceny: a('Podpis pod ceną (przy pustej cenie)', 120),
       polecany: fields.checkbox({ label: 'Polecany pakiet', defaultValue: false }),
-      zawiera: lista('Zawiera', t('Pozycja', 60), 1, 6),
+      zawiera: lista('Zawiera', t('Pozycja', 60), 1, 8),
       cta: t('Przycisk', 30),
     }), 3, 3, 'nazwa'),
     koszty_naglowek: t('Nagłówek kosztów stałych', 60),
@@ -184,7 +184,7 @@ export const strony = {
     }),
     s7_koszta: seg('S7 Koszta po stronie klienta', {
       naglowek: t('Nagłówek H2', 60, true), etykieta: t('Etykieta przy nagłówku', 40),
-      pozycje: lista('Pozycje', fields.object({ nazwa: t('Nazwa', 40, true), zakres: t('Kwota od–do', 30, true), okres: wybor('Okres', ['rocznie', 'miesięcznie', 'jednorazowo']) }), 2, 6, 'nazwa'),
+      pozycje: lista('Pozycje', fields.object({ nazwa: t('Nazwa', 40, true), zakres: t('Kwota od–do', 40, true), okres: wybor('Okres', ['rocznie', 'miesięcznie', 'jednorazowo']) }), 2, 6, 'nazwa'),
     }),
     s8_standard: seg('S8 Standard strony (blok z nagłówkiem po lewej, lista cech po prawej)', { naglowek: t('Nagłówek', 30, true), lead: a('Podnagłówek (opcjonalnie)', 200), cechy: lista('Cechy', t('Cecha', 40), 3, 6) }),
     s9_wcag: seg('S9 Jak wdrażamy WCAG (oś pionowa; bez obietnic „zgodność gwarantowana”)', { naglowek: t('Nagłówek H2', 70, true), lead: a('Lead', 220), kroki: lista('Kroki', tytulOpis(40, 160), 3, 6, 'tytul') }),

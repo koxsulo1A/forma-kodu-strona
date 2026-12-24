@@ -1,0 +1,9 @@
+{
+  "nazwa": "Opieka nad stroną",
+  "kwota_od": 249,
+  "waluta": "PLN",
+  "okres": "miesięcznie",
+  "nasza_cena": true,
+  "zrodlo": "Cennik Forma Kodu, kwota na podstawie porównania z 24.12.2026 (karolnowak.com 275 zł i ekspertwp.pl 350 zł z 1 godziną zmian, krcstudio.pl 249 zł bez godzin); do zmiany w tym polu",
+  "data_odczytu": "2026-12-24"
+}

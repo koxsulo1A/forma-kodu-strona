@@ -109,7 +109,7 @@
   },
   "s7_koszta": {
     "naglowek": "Koszty po Twojej stronie",
-    "etykieta": "Kwoty z rynku, nie nasz cennik",
+    "etykieta": "Opieka: nasza cena, reszta: rynkowe",
     "pozycje": [
       {
         "nazwa": "Domena",
@@ -128,7 +128,7 @@
       },
       {
         "nazwa": "Opieka",
-        "zakres": "{{koszt_opieka_zakres}}",
+        "zakres": "od {{kwota:opieka-nad-strona}} zł",
         "okres": "miesięcznie"
       }
     ]
@@ -479,10 +479,12 @@
         "podpis_ceny": "",
         "polecany": false,
         "zawiera": [
+          "zwykle do 5 podstron, liczbę ustalamy w wycenie",
           "układ dobrany do branży i potrzeb Twoich klientów",
           "sprawdzone układy sekcji",
           "szybkie otwieranie (porządkujemy kod i dodatki)",
           "podstawy dla Google: tytuły, opisy, mapa strony",
+          "teksty piszemy my albo Ty, 2 rundy poprawek w cenie",
           "czas realizacji: 1–2 tygodnie"
         ],
         "cta": "Zapytaj o ten pakiet"
@@ -495,10 +497,12 @@
         "podpis_ceny": "",
         "polecany": true,
         "zawiera": [
+          "zwykle do 10 podstron, liczbę ustalamy w wycenie",
           "projekt graficzny tylko dla Twojej firmy",
           "układ treści pod Twoich klientów",
           "optymalizacja kodu, wtyczek i obrazów",
           "więcej dla Google: dane firmy, nagłówki, linki",
+          "teksty piszemy my albo Ty, 2 rundy poprawek w cenie",
           "czas realizacji: 2–4 tygodnie"
         ],
         "cta": "Zapytaj o ten pakiet"
@@ -511,11 +515,13 @@
         "podpis_ceny": "",
         "polecany": false,
         "zawiera": [
+          "tyle podstron, ile potrzebujesz, ustalamy w wycenie",
           "nowy wygląd strony w WordPressie, napisany od zera",
           "albo czysty kod (Astro lub Next.js) z panelem treści",
           "projekt wyglądu i wygody obsługi całej strony",
           "optymalizacja kodu i szybkości przy każdej zmianie",
           "pełne przygotowanie pod Google i asystentów AI, np. ChatGPT",
+          "teksty piszemy my albo Ty, 2 rundy poprawek w cenie",
           "czas realizacji: od 4 tygodni"
         ],
         "cta": "Zapytaj o ten pakiet"
@@ -545,7 +551,7 @@
       },
       {
         "nazwa": "Opieka i prowadzenie (opcjonalnie)",
-        "zakres": "{{koszt_opieka_zakres}}",
+        "zakres": "od {{kwota:opieka-nad-strona}} zł",
         "okres": "miesięcznie"
       }
     ],

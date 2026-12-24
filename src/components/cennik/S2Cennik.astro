@@ -7,13 +7,15 @@ import { cena, cenaTekst } from '../../lib/ceny.mjs';
 import { sterowana, wkrotcePoNazwie } from '../../lib/statusy.mjs';
 interface Props { t: Tresc<'strona-cennik', 's2_cennik'> }
 const { t } = Astro.props;
-const kwotaBez = (slug: string) => cenaTekst(cena(slug));
+// Okres („miesięcznie”) idzie do podpisu pod kwotą, żeby kwota mieściła się w wąskiej kolumnie.
+const okres = (slug: string) => { const o = cena(slug)?.okres; return o && o !== 'jednorazowo' ? o : ''; };
+const kwotaBez = (slug: string) => cenaTekst(cena(slug)).replace(/ (miesięcznie|rocznie)$/, '');
 const grupy = t.grupy.map((g) => ({
   ...g,
   pozycje: g.pozycje.map((p) => {
     const kwota = p.cena ? kwotaBez(p.cena) : '';
     // Trzy usługi ze „Statusów usług” w panelu: „dostępna” zdejmuje „wkrótce” z podpisu; usługa bez ceny w cenniku (SEO/GEO) dostaje to samo, co inne pozycje bez ceny: „wycena” i „po rozmowie”.
-    if (!sterowana(p.nazwa) || wkrotcePoNazwie(p.nazwa)) return { ...p, kwota };
+    if (!sterowana(p.nazwa) || wkrotcePoNazwie(p.nazwa)) return { ...p, kwota, podpis_ceny: p.podpis_ceny || okres(p.cena) };
     return {
       ...p, kwota,
       tekst_zamiast_ceny: /^wkrótce$/i.test(p.tekst_zamiast_ceny) ? 'wycena' : p.tekst_zamiast_ceny,
@@ -105,7 +107,7 @@ const ukl = [[grupy[0], grupy[2]], [grupy[1], grupy[3]]];
   .koszty { display: grid; gap: 16px; padding-top: 28px; border-top: 1px solid var(--fk-obrys); }
   .koszty-naglowek { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
   .koszty-naglowek > * { margin: 0; }
-  .koszty-lista { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; }
+  .koszty-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; }
   .koszty-lista > div { display: grid; gap: 4px; align-content: start; padding: 16px; border-radius: 12px; background: var(--fk-tlo); }
   .koszty-lista dt, .koszty-lista dd { margin: 0; }
   .uwaga { margin: 0; }

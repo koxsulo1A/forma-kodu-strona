@@ -60,7 +60,7 @@
     ],
     "pasek": {
       "tytul": "Myślimy o tym, co dołożysz za rok.",
-      "opis": "Rezerwacje, bot czatowy, sklep: dołożysz je później bez stawiania strony od nowa."
+      "opis": "Rezerwacje online, bot czatowy, sklep: to płatne dodatki. Dołożysz je później bez stawiania strony od nowa."
     }
   },
   "s2b_badania": {
@@ -149,7 +149,7 @@
       {
         "nazwa": "Prowadzenie stron",
         "pytanie": "Na stronie wciąż wiszą zeszłoroczne ceny i stare godziny?",
-        "opis": "Zmieniamy treści, robimy aktualizacje i sprawdzamy, czy wszystko działa. To osobna usługa, poza budową strony.",
+        "opis": "Zmieniamy treści, robimy aktualizacje i sprawdzamy, czy wszystko działa. To osobna usługa, od {{kwota:opieka-nad-strona}} zł miesięcznie.",
         "podpozycje": [],
         "status": "na zapytanie"
       },
@@ -244,10 +244,12 @@
         "podpis_ceny": "",
         "polecany": false,
         "zawiera": [
+          "zwykle do 5 podstron, liczbę ustalamy w wycenie",
           "układ dobrany do branży i potrzeb Twoich klientów",
           "sprawdzone układy sekcji",
           "strona szybko się otwiera (porządkujemy kod i dodatki)",
           "podstawy widoczności w Google: tytuły, opisy, mapa strony",
+          "teksty piszemy my albo Ty, 2 rundy poprawek w cenie",
           "czas realizacji: 1–2 tygodnie"
         ],
         "cta": "Zapytaj o ten pakiet"
@@ -260,10 +262,12 @@
         "podpis_ceny": "",
         "polecany": true,
         "zawiera": [
+          "zwykle do 10 podstron, liczbę ustalamy w wycenie",
           "projekt graficzny tylko dla Twojej firmy",
           "układ treści pod Twoich klientów",
           "szybka strona: porządkujemy kod, dodatki i obrazy",
           "więcej dla Google: dane firmy, nagłówki, linki",
+          "teksty piszemy my albo Ty, 2 rundy poprawek w cenie",
           "czas realizacji: 2–4 tygodnie"
         ],
         "cta": "Zapytaj o ten pakiet"
@@ -276,11 +280,13 @@
         "podpis_ceny": "",
         "polecany": false,
         "zawiera": [
+          "tyle podstron, ile potrzebujesz, ustalamy w wycenie",
           "nowy wygląd strony w WordPressie, od A do Z",
           "albo Astro lub Next.js z panelem treści",
           "projekt wyglądu i wygody obsługi całej strony",
           "dbamy o szybkość strony przy każdej zmianie",
           "pełne przygotowanie pod Google i asystentów AI",
+          "teksty piszemy my albo Ty, 2 rundy poprawek w cenie",
           "czas realizacji: od 4 tygodni"
         ],
         "cta": "Zapytaj o ten pakiet"
@@ -310,7 +316,7 @@
       },
       {
         "nazwa": "Opieka i prowadzenie (opcjonalnie)",
-        "zakres": "{{koszt_opieka_zakres}}",
+        "zakres": "od {{kwota:opieka-nad-strona}} zł",
         "okres": "miesięcznie"
       }
     ],
@@ -547,12 +553,12 @@
     "zakladki": [
       {
         "etykieta": "Budujemy",
-        "podpis": "4 usługi",
+        "podpis": "5 usług",
         "uslugi": [
           {
             "nazwa": "Strony internetowe",
             "opis": "Strona podstawowa, strona szyta na miarę albo strona od A do Z: WordPress z nowym motywem lub Astro i Next.js.",
-            "ograniczenie": "strona nie zapewnia ruchu ani zapytań; domena, hosting i opieka to osobne pozycje.",
+            "ograniczenie": "rezerwacja online i asystent na stronie to płatne dodatki; domena, hosting i opieka to osobne pozycje.",
             "ceny": [
               {
                 "cena": "strony-internetowe-podstawowa",
@@ -578,7 +584,7 @@
           },
           {
             "nazwa": "Sklepy internetowe",
-            "opis": "Gotowa platforma, na przykład WooCommerce: koszyk, płatności, wysyłka.",
+            "opis": "Gotowa platforma, na przykład WooCommerce: koszyk, płatności, wysyłka. W cenie wprowadzamy do 20 produktów.",
             "ograniczenie": "Pierwsze sklepy robimy w pilotażu; regulamin przygotowuje prawnik.",
             "ceny": [
               {
@@ -603,6 +609,13 @@
               }
             ],
             "status": "wycena po rozmowie"
+          },
+          {
+            "nazwa": "Aplikacje",
+            "opis": "Aplikacja w przeglądarce albo na telefon, z funkcjami, które razem uznamy za najważniejsze.",
+            "ograniczenie": "cenę i termin podajemy po rozmowie, bo zależą od liczby funkcji.",
+            "ceny": [],
+            "status": "wycena po rozmowie"
           }
         ]
       },
@@ -619,9 +632,14 @@
           },
           {
             "nazwa": "Prowadzenie stron",
-            "opis": "Wprowadzamy uzgodnione zmiany treści, aktualizacje i sprawdzamy działanie strony.",
-            "ograniczenie": "to osobny zakres, nie część wykonania strony.",
-            "ceny": [],
+            "opis": "Aktualizacje, kopie zapasowe, kontrola działania i do 1 godziny zmian w miesiącu.",
+            "ograniczenie": "to osobna usługa dla chętnych, nie część wykonania strony.",
+            "ceny": [
+              {
+                "cena": "opieka-nad-strona",
+                "za": "za jedną stronę"
+              }
+            ],
             "status": "wycena po rozmowie"
           },
           {
