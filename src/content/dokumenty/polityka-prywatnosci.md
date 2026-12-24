@@ -1,6 +1,6 @@
 ---
 tytul: "Polityka prywatności"
-wersja: "1.5"
+wersja: "1.6"
 obowiazuje_od: "{{data_publikacji}}"
 data_przegladu: "{{data_publikacji}}"
 zatwierdzone_przez_prawnika: false
@@ -18,11 +18,11 @@ Nie wyznaczyliśmy inspektora ochrony danych (IOD).
 
 | Sytuacja | Dane | Cel | Podstawa prawna | Jak długo |
 |--|--|--|--|--|
-| Wysyłasz formularz kontaktowy lub zgłoszenie do pilotażu | imię, e-mail, telefon, treść wiadomości, wybrana usługa; w zgłoszeniu do pilotażu także preferowany sposób i godziny kontaktu oraz opis projektu (rodzaj strony, technologie, wymagania) | odpowiedź i przygotowanie oferty | art. 6 ust. 1 lit. b RODO (działania na Twoje żądanie przed zawarciem umowy); przy innych pytaniach art. 6 ust. 1 lit. f (nasz interes: obsługa korespondencji) | 12 miesięcy od ostatniej wiadomości, jeśli nie zawrzemy umowy |
-| Zapisujesz się na „Powiadom mnie” | e-mail, data i treść zgody | wysłanie jednej wiadomości o starcie usługi (zasady w §10) | art. 6 ust. 1 lit. a RODO (zgoda) | do 30 dni po wysłaniu wiadomości albo do wycofania zgody, jeśli nastąpi wcześniej |
+| Wysyłasz formularz kontaktowy lub zgłoszenie do pilotażu | imię, e-mail, telefon, treść wiadomości, wybrana usługa; w zgłoszeniu do pilotażu także preferowany sposób i godziny kontaktu oraz opis projektu (rodzaj strony, technologie, wymagania) | odpowiedź, potwierdzenie przyjęcia zgłoszenia i przygotowanie oferty | art. 6 ust. 1 lit. b RODO (działania na Twoje żądanie przed zawarciem umowy); przy innych pytaniach art. 6 ust. 1 lit. f (nasz interes: obsługa korespondencji) | 12 miesięcy od ostatniej wiadomości, jeśli nie zawrzemy umowy |
+| Zapisujesz się na „Powiadom mnie” | e-mail, data i treść zgody | wysłanie jednej wiadomości o starcie usługi (zasady w §10) | art. 6 ust. 1 lit. a RODO (zgoda) | adres usuniemy z listy do 30 dni po wysłaniu wiadomości albo po wycofaniu zgody, jeśli nastąpi wcześniej; dowód zgody (data, wersja tekstu) zachowujemy do przedawnienia ewentualnych roszczeń |
 | Zawieramy umowę | dane z umowy i faktur | wykonanie umowy, rozliczenia | art. 6 ust. 1 lit. b i c RODO | przez czas umowy, a dokumenty księgowe 5 lat od końca roku, w którym minął termin płatności podatku |
 | Możliwe roszczenia | dane z korespondencji i umowy | ustalenie, dochodzenie i obrona roszczeń | art. 6 ust. 1 lit. f RODO (nasz interes: ochrona praw) | do przedawnienia roszczeń |
-| Odwiedzasz stronę | adres IP, data, typ przeglądarki w logach serwera | bezpieczeństwo i diagnostyka | art. 6 ust. 1 lit. f RODO (nasz interes: bezpieczna strona) | do 3 dni (logi Cloudflare Workers, plan bezpłatny) |
+| Odwiedzasz stronę | adres IP, data, typ przeglądarki w logach serwera | bezpieczeństwo i diagnostyka | art. 6 ust. 1 lit. f RODO (nasz interes: bezpieczna strona) | przechowuje je Cloudflare według własnych zasad (§3) |
 | Zgadzasz się na analitykę w okienku cookies | identyfikator cookies, odwiedzone podstrony, przybliżona lokalizacja (kraj, miasto), typ urządzenia i przeglądarki, źródło wejścia | statystyki odwiedzin, żeby poprawiać stronę | art. 6 ust. 1 lit. a RODO (zgoda) i art. 399 Prawa komunikacji elektronicznej | 2 miesiące w Google Analytics (ustawienie domyślne); cookies do 2 lat albo do wycofania zgody |
 | Wypełniasz formularz chroniony testem Turnstile (Cloudflare) | adres IP, dane techniczne przeglądarki i połączenia (m.in. nagłówek User-Agent i odcisk TLS, czyli techniczne cechy szyfrowanego połączenia), adres naszej strony; Turnstile nie odczytuje treści wpisanej w formularz | sprawdzenie, czy formularz wysyła człowiek, a nie bot | art. 6 ust. 1 lit. f RODO (nasz interes: ochrona formularzy przed spamem i nadużyciami) | my nie zapisujemy danych z testu ani jego wyniku; Cloudflare przechowuje je według własnych zasad (§3) |
 | Na stronie wystąpi błąd | adres podstrony bez parametrów, opis błędu, typ i wersja przeglądarki i systemu; adres IP służy tylko do przesłania zgłoszenia i nie jest zapisywany | znalezienie i naprawa błędów strony | art. 6 ust. 1 lit. f RODO (nasz interes: działająca strona) | 30 dni (Sentry, plan bezpłatny) |
@@ -39,7 +39,7 @@ Opinie klientów wpisujemy na stronę sami, za zgodą autorów. Strona nie ładu
 
 Dane z testu Turnstile Cloudflare przetwarza w naszym imieniu, żeby wykryć boty. Do ulepszania samego Turnstile używa ich jako odrębny administrator, na podstawie własnego prawnie uzasadnionego interesu. Szczegóły: [zasady prywatności Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/).
 
-Poza tym wyjątkiem podmioty te działają na podstawie umów powierzenia. Danych nie sprzedajemy.
+Poza tym wyjątkiem podmioty te przetwarzają dane w naszym imieniu na podstawie umów lub warunków usług, które obejmują ochronę danych. Danych nie sprzedajemy.
 
 ## 4. Przekazywanie poza Europejski Obszar Gospodarczy
 Jeśli zgodzisz się na analitykę, dane z Google Analytics mogą trafić do Google LLC w USA.
@@ -67,11 +67,11 @@ Do zapisu na „Powiadom mnie” wystarczy adres e-mail.
 Nie podejmujemy wobec Ciebie decyzji, które wywołują skutki prawne albo podobnie istotne, w sposób zautomatyzowany.
 Test Turnstile może automatycznie zatrzymać wysłanie formularza, jeśli uzna je za ruch bota. Wtedy napisz na {{email}}, a odpowiemy tak samo jak na formularz.
 Google Analytics tworzy zbiorcze
-statystyki; nie łączymy ich z danymi z formularzy i nie używamy do reklam.
+statystyki; nie łączymy ich z danymi z formularzy i nie używamy ich do personalizacji reklam ani do remarketingu.
 
 ## 8. Cookies i pamięć przeglądarki
 Przy pierwszej wizycie pytamy w okienku, czy zgadzasz się na analitykę.
-Do czasu zgody strona nie ładuje żadnego kodu Google. Opinie klientów są częścią strony i nie ładują kodu ani cookies z zewnętrznych serwisów.
+Do czasu zgody strona nie ładuje żadnego kodu Google. Jeśli wejdziesz na stronę z reklamy Google, adres może zawierać znacznik kliknięcia (np. gclid); odczytujemy go w statystykach tylko wtedy, gdy zgodziłeś się na analitykę. Opinie klientów są częścią strony i nie ładują kodu ani cookies z zewnętrznych serwisów.
 Zgłaszanie błędów (Sentry) nie zapisuje cookies ani niczego w pamięci przeglądarki. Przyciski „Akceptuję” i „Odrzucam”
 są tak samo dostępne, a wybór zmienisz w każdej chwili przyciskiem „Ustawienia cookies” na dole strony.
 Skrypt Turnstile ładuje się z serwera Cloudflare dopiero wtedy, gdy zaczniesz wypełniać chroniony formularz. Służy tylko do ochrony formularza, dlatego nie pytamy o niego w okienku. Nie używamy funkcji Turnstile, która zapisuje cookie potwierdzające przejście testu.
@@ -88,7 +88,7 @@ Fonty wczytujemy z naszego serwera.
 
 Zapisy bez zgody są konieczne do działania funkcji, którą sam włączasz (art. 399 ust. 3
 Prawa komunikacji elektronicznej). Cookies Google Analytics pojawiają się tylko po Twojej zgodzie;
-po jej wycofaniu usuwamy je z przeglądarki. Wszystko usuniesz też w ustawieniach przeglądarki.
+po jej wycofaniu usuwamy je z przeglądarki. Wszystko usuniesz też w ustawieniach przeglądarki, w których możesz także zablokować lub ograniczyć zapisywanie cookies; przycisk „Ustawienia cookies” na dole strony zmienia wybór w naszym okienku.
 
 ## 9. Zmiany
 O istotnych zmianach poinformujemy na tej stronie. Poprzednie wersje prześlemy na prośbę wysłaną na {{email}}.
@@ -97,6 +97,7 @@ Wersja 1.2: dodano widżety opinii Trustpilot i Google (kategoria „treści zew
 Wersja 1.3: widżety opinii zastąpione opiniami wpisywanymi przez nas za zgodą autorów; dodano zgłaszanie błędów (Sentry); uzupełniono dane administratora (działalność nierejestrowana).
 Wersja 1.4: §2 uzupełniony o pola zgłoszenia do pilotażu, §6 zgodny z polami wymaganymi.
 Wersja 1.5: dodano test Turnstile, który chroni formularze przed botami (§2, §3, §4, §7 i §8).
+Wersja 1.6: doprecyzowano dane w logach, okres przechowywania dowodu zgody, opis dostawców, cel potwierdzenia zgłoszenia, znacznik kliknięcia z reklamy Google i ustawienia przeglądarki.
 
 ## 10. Zasady usługi „Powiadom mnie” (regulamin)
 1. Usługodawca: administrator z §1.
