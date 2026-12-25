@@ -8,11 +8,13 @@ import { realizacjeWybrane, type Tresc } from '../../lib/tresc';
 import Ikona from '../wspolne/Ikona.astro';
 import RealizacjaObraz from './RealizacjaObraz.astro';
 interface Props { t: Tresc<'strona-glowna', 's5_realizacje'> }
+type Wpis = Awaited<ReturnType<typeof realizacjeWybrane>>[number]['entry'];
+type Wybrana = Awaited<ReturnType<typeof realizacjeWybrane>>[number];
 const { t } = Astro.props;
 const lista = await realizacjeWybrane(t.realizacje);
-const status = (e) =>
+const status = (e: Wpis) =>
   `${e.typ === 'projekt własny' ? 'Projekt własny' : e.typ === 'klient' ? 'Projekt klienta' : 'Przykład układu'}, ${e.status === 'w toku' ? 'w przygotowaniu' : 'zakończony'}`;
-const link = (r) => (r.entry.typ === 'przykład układu' ? null : `/realizacje/${r.slug}`);
+const link = (r: Wybrana) => (r.entry.typ === 'przykład układu' ? null : `/realizacje/${r.slug}`);
 const kafle = lista.length;
 ---
 <section class="s5 baza segment" id="realizacje" data-segment="S5 Realizacje" aria-labelledby="s5-h">

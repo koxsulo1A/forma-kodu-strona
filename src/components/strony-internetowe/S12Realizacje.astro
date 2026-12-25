@@ -4,11 +4,13 @@
 // Telefon: jedna karta swipe w pętli bez końca (zasada mobile 28: listy realizacji = infinite loop).
 import { realizacjeWybrane, type Tresc } from '../../lib/tresc';
 interface Props { t: Tresc<'strona-strony-internetowe', 's12_realizacje'> }
+type Wpis = Awaited<ReturnType<typeof realizacjeWybrane>>[number]['entry'];
+type Wybrana = Awaited<ReturnType<typeof realizacjeWybrane>>[number];
 const { t } = Astro.props;
 const lista = await realizacjeWybrane(t.realizacje);
-const typ = (e) => (e.typ === 'klient' ? 'strona klienta' : e.typ === 'projekt własny' ? 'projekt własny' : 'przykład');
-const status = (e) => (e.status === 'w toku' ? 'w przygotowaniu' : 'zakończony');
-const link = (r) => (r.entry.typ === 'przykład układu' ? null : `/realizacje/${r.slug}`);
+const typ = (e: Wpis) => (e.typ === 'klient' ? 'strona klienta' : e.typ === 'projekt własny' ? 'projekt własny' : 'przykład');
+const status = (e: Wpis) => (e.status === 'w toku' ? 'w przygotowaniu' : 'zakończony');
+const link = (r: Wybrana) => (r.entry.typ === 'przykład układu' ? null : `/realizacje/${r.slug}`);
 ---
 {lista.length > 0 && (
   <section class="s12 baza segment" id="realizacje" data-segment="S12 Realizacje" aria-labelledby="s12-h">

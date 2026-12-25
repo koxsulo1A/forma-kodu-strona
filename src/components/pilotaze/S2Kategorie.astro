@@ -13,7 +13,7 @@ const zdjecia = ['pilotaze-s2-strony', 'pilotaze-s2-sklepy', 'pilotaze-s2-aplika
 const { t } = Astro.props;
 // Kategoria „SEO/GEO (analiza)” czyta status z panelu „Statusy usług”: „dostępna” = nabór otwarty (wszystkie miejsca wolne), przycisk „Zapytaj o pilotaż”.
 const kategorie = t.kategorie.map((k) => sterowana(k.nazwa) && !wkrotcePoNazwie(k.nazwa) && k.status === 'wkrótce' ? { ...k, status: 'nabór', wolne: k.miejsca, notka_wkrotce: '' } : k);
-const tekst = (k) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce}`.trim()
+const tekst = (k: (typeof kategorie)[number]) => k.status === 'wkrótce' ? `Wkrótce. ${k.notka_wkrotce}`.trim()
   : k.status === 'komplet' || k.wolne === 0 ? `Komplet: 0 z ${k.miejsca}. Możesz zapisać się na listę oczekujących.`
   : k.wolne >= k.miejsca ? `Nabór otwarty: do ${k.miejsca} miejsc`
   // Licznik „zostało X” tylko wtedy, gdy ktoś naprawdę zajął miejsce (R-040: bez sztucznego niedoboru).

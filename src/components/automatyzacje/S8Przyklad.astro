@@ -6,10 +6,11 @@
 // i przyciskiem), każda karta klikalna: realizacja → jej podstrona, puste miejsce → /pilotaze (pierwsza realizacja powstaje w pilotażu).
 import { realizacjeWybrane, type Tresc } from '../../lib/tresc';
 interface Props { t: Tresc<'strona-automatyzacje', 's8_przyklad'> }
+type Wpis = Awaited<ReturnType<typeof realizacjeWybrane>>[number]['entry'];
 const { t } = Astro.props;
 const lista = await realizacjeWybrane(t.realizacje);
-const typ = (e) => (e.typ === 'klient' ? 'Projekt klienta' : e.typ === 'projekt własny' ? 'Projekt własny' : 'Przykład układu');
-const status = (e) => (e.status === 'w toku' ? 'w przygotowaniu' : 'zakończony');
+const typ = (e: Wpis) => (e.typ === 'klient' ? 'Projekt klienta' : e.typ === 'projekt własny' ? 'Projekt własny' : 'Przykład układu');
+const status = (e: Wpis) => (e.status === 'w toku' ? 'w przygotowaniu' : 'zakończony');
 const wszystkie = lista.length + t.puste.length;
 ---
 <section class="s8 baza segment" id="przyklad" data-segment="S8 Przykład pracy" aria-labelledby="s8-h">
