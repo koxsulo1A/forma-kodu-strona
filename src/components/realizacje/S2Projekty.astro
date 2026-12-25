@@ -51,6 +51,11 @@ const kategorie = ['Strony', 'Automatyzacje', 'Aplikacje'].map((k) => ({ k, n: l
   .przyciski button[aria-pressed='true'] .ile { color: #fff; }
   .siatka { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 20px; margin: 0; padding: 0; list-style: none; }
   .siatka > li[hidden] { display: none; }
+  /* Niepełny ostatni rząd (np. 5 realizacji) ma być wyśrodkowany, a nie przyklejony do lewej. Tylko komputer: telefon to karuzela swipe. */
+  @media (min-width: 1024px) {
+    .siatka { display: flex; flex-wrap: wrap; justify-content: center; }
+    .siatka > li { flex: 0 0 calc((100% - 60px) / 4); min-width: 0; }
+  }
   @media (max-width: 1023.98px) {
     .s2-wnetrze { gap: 28px; }
     .lead { font-size: 17px; }

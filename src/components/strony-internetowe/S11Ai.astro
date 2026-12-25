@@ -9,9 +9,10 @@
 import type { Tresc } from '../../lib/tresc';
 interface Props { t: Tresc<'strona-strony-internetowe', 's11_ai'> }
 const { t } = Astro.props;
+type Karta = Tresc<'strona-strony-internetowe', 's11_ai'>['karty'][number];
 const nr = t.nie_robimy;
 const dostawcy: any[] = (t.dostawcy ?? []).filter((d) => d && typeof d === 'object' && d.nazwa);
-const kartyDostawcy = (d) => (d.karty ?? []).map((n: string) => t.karty[Number(n) - 1]).filter(Boolean);
+const kartyDostawcy = (d: (typeof dostawcy)[number]) => (d.karty ?? []).map((n: string) => t.karty[Number(n) - 1]).filter(Boolean);
 ---
 <section class="s11 baza segment" id="ai" data-segment="S11 Wyszukiwarki i AI" aria-labelledby="s11-h">
   <div class="kontener s11-wnetrze">
@@ -55,7 +56,7 @@ const kartyDostawcy = (d) => (d.karty ?? []).map((n: string) => t.karty[Number(n
                 <div class="roboty">
                   <p class="etykieta-robotow">Roboty w pliku robots.txt</p>
                   <dl>
-                    {d.roboty.map((r) => <div class="robot"><dt lang="en">{r.nazwa}</dt><dd>{r.rola}</dd></div>)}
+                    {d.roboty.map((r: { nazwa: string; rola: string }) => <div class="robot"><dt lang="en">{r.nazwa}</dt><dd>{r.rola}</dd></div>)}
                   </dl>
                 </div>
               )}
@@ -63,10 +64,10 @@ const kartyDostawcy = (d) => (d.karty ?? []).map((n: string) => t.karty[Number(n
             {karty.length > 0 && (
               <>
                 <ul role="list" class="karty swipe" data-swipe={`s11-wskaznik-${n}`} aria-label={`Co sprawdzamy dla: ${d.nazwa}`}>
-                  {karty.map((k) => <li class="karta w1 wyciecie"><h4 class="tytul">{k.tytul}</h4><p class="opis">{k.opis}</p></li>)}
+                  {karty.map((k: Karta) => <li class="karta w1 wyciecie"><h4 class="tytul">{k.tytul}</h4><p class="opis">{k.opis}</p></li>)}
                 </ul>
                 <div class="wskaznik-swipe" id={`s11-wskaznik-${n}`} aria-hidden="true">
-                  <ol>{karty.map((_, j) => <li aria-current={j === 0 ? 'true' : 'false'}></li>)}</ol>
+                  <ol>{karty.map((_: unknown, j: number) => <li aria-current={j === 0 ? 'true' : 'false'}></li>)}</ol>
                   <span data-licznik>1 z {karty.length}</span>
                 </div>
               </>

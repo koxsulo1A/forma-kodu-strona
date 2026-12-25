@@ -19,8 +19,10 @@ const zakladki = !seo ? t.zakladki : t.zakladki.map((z, i) => {
   uslugi.push({ ...seo, opis: seoOpis || seo.opis, ograniczenie: seoOpis ? '' : seo.ograniczenie, status: 'wycena po rozmowie' });
   return { ...z, uslugi, podpis: z.podpis.replace(/^\d+ usług\p{L}*$/u, `${uslugi.length} ${odmien(uslugi.length, ['usługa', 'usługi', 'usług'])}`) };
 }).filter((z) => z.uslugi.length);
-const ceny = (u) => {
-  const lista = (u.ceny ?? []).filter((c) => c.cena).map((c) => ({ c: cena(c.cena), za: c.za }));
+type Cena = NonNullable<Usluga['ceny']>[number];
+type Usluga = (typeof zakladki)[number]['uslugi'][number];
+const ceny = (u: Usluga) => {
+  const lista = (u.ceny ?? []).filter((c: Cena) => c.cena).map((c: Cena) => ({ c: cena(c.cena), za: c.za }));
   if (!lista.length) return { etykieta: 'Cena', tekst: u.status || 'wycena po rozmowie' };
   const nasza = lista.every((x) => x.c?.nasza_cena);
   return { etykieta: nasza ? 'Cena' : 'Przykład z rynku, nie nasz cennik', tekst: lista.map((x) => `${cenaTekst(x.c)} ${x.za}`).join(', ') };
